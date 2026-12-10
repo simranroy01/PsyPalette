@@ -1,69 +1,58 @@
-import Image from "next/image";
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight01Icon, Flower01Icon, Home01Icon, LayoutGridIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ActivityLibrary } from "@/components/studio/activity-library"
+import { Button } from "@/components/ui/button"
+import { Illustration } from "@/components/ui/illustration"
+import { NavigationLink } from "@/components/ui/navigation-link"
+import styles from "./studio.module.css"
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className={styles.shell} id="studio">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <aside className={styles.sidebar}>
+        <Link className={styles.brand} href="/" aria-label="PsyPalette home">
+          <span className={styles.brandMark}><HugeiconsIcon icon={Flower01Icon} size={21} aria-hidden="true" /></span>
+          <span>psypalette<span className={styles.brandDot}>.</span></span>
+        </Link>
+        <nav className={styles.navigation} aria-label="Studio">
+          <NavigationLink href="#studio">
+            <HugeiconsIcon icon={Home01Icon} size={20} aria-hidden="true" />
+            Studio
+          </NavigationLink>
+          <NavigationLink href="#activity-library">
+            <HugeiconsIcon icon={LayoutGridIcon} size={20} aria-hidden="true" />
+            Activity library
+          </NavigationLink>
+        </nav>
+      </aside>
+
+      <main className={styles.main} id="main-content" tabIndex={-1}>
+        <section className={styles.hero} aria-labelledby="studio-heading">
+          <div className={styles.heroCopy}>
+            <h1 id="studio-heading">Your therapy<br className={styles.heroBreak} /> studio<span className={styles.brandDot}>.</span></h1>
+            <p>Find illustrated activities to explore together in session.</p>
+            <Button nativeButton={false} render={<a href="#activity-library" />}>
+              Browse activities
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" />
+            </Button>
+          </div>
+          <Illustration className={styles.heroArt} tone="sage" organic>
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/studio-companions.webp"
+              alt=""
+              width={960}
+              height={809}
+              sizes="(max-width: 640px) 245px, (max-width: 900px) 320px, 420px"
+              preload
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </Illustration>
+        </section>
+
+        <ActivityLibrary />
       </main>
     </div>
-  );
+  )
 }

@@ -22,7 +22,16 @@
 
 # misc
 .DS_Store
+
+# local credentials and private keys
 *.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.ssh/
+id_rsa
+id_ed25519
 
 # debug
 npm-debug.log*
