@@ -10,18 +10,39 @@ type ActivityCardProps = {
   artwork: ReactNode
   tone: IllustrationTone
   href?: string
+  demonstration?: boolean
+  favourite?: ReactNode
 }
 
-export function ActivityCard({ title, category, format, artwork, tone, href }: ActivityCardProps) {
+export function ActivityCard({
+  title,
+  category,
+  format,
+  artwork,
+  tone,
+  href,
+  demonstration,
+  favourite,
+}: ActivityCardProps) {
+  const status = demonstration ? "Layout demo" : href ? "Available" : "Coming soon"
+
   return (
     <Card className="activity-card">
       <Illustration tone={tone} className="activity-card-art">
         {artwork}
       </Illustration>
       <CardContent className="activity-card-content">
-        <p className="activity-card-category">{category}</p>
-        <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
-        <p>{format}{!href && " · Coming soon"}</p>
+        <div className="activity-card-heading">
+          <div>
+            <p className="activity-card-category">{category}</p>
+            <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
+          </div>
+          {favourite && <div className="activity-card-favourite">{favourite}</div>}
+        </div>
+        <div className="activity-card-details">
+          <p>{format}</p>
+          <span className="activity-card-status">{status}</span>
+        </div>
       </CardContent>
     </Card>
   )

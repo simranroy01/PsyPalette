@@ -1,12 +1,26 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight01Icon, Flower01Icon, Home01Icon, LayoutGridIcon } from "@hugeicons/core-free-icons"
+import {
+  ArrowRight01Icon,
+  Clock01Icon,
+  FavouriteIcon,
+  Flower01Icon,
+  Home01Icon,
+  LayoutGridIcon,
+} from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ActivityLibrary } from "@/components/studio/activity-library"
 import { Button } from "@/components/ui/button"
 import { Illustration } from "@/components/ui/illustration"
 import { NavigationLink } from "@/components/ui/navigation-link"
 import styles from "./studio.module.css"
+
+const navigation = [
+  { label: "Studio", icon: Home01Icon, href: "/", current: "page" },
+  { label: "All Activities", icon: LayoutGridIcon, href: "#activity-library" },
+  { label: "Favourites", icon: FavouriteIcon },
+  { label: "Recently Used", icon: Clock01Icon },
+] as const
 
 export default function Home() {
   return (
@@ -17,22 +31,38 @@ export default function Home() {
           <span className={styles.brandMark}><HugeiconsIcon icon={Flower01Icon} size={21} aria-hidden="true" /></span>
           <span>psypalette<span className={styles.brandDot}>.</span></span>
         </Link>
-        <nav className={styles.navigation} aria-label="Studio">
-          <NavigationLink href="#studio">
-            <HugeiconsIcon icon={Home01Icon} size={20} aria-hidden="true" />
-            Studio
-          </NavigationLink>
-          <NavigationLink href="#activity-library">
-            <HugeiconsIcon icon={LayoutGridIcon} size={20} aria-hidden="true" />
-            Activity library
-          </NavigationLink>
+        <nav aria-label="Studio">
+          <ul className={styles.navigation}>
+            {navigation.map((item) => {
+              const content = (
+                <>
+                  <HugeiconsIcon icon={item.icon} size={19} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </>
+              )
+              return (
+                <li key={item.label}>
+                  {"href" in item ? (
+                    <NavigationLink href={item.href} aria-current={"current" in item ? item.current : undefined}>
+                      {content}
+                    </NavigationLink>
+                  ) : (
+                    <span className={styles.plannedNavigation}>
+                      {content}
+                      <span className={styles.plannedLabel}>Planned</span>
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
         </nav>
       </aside>
 
       <main className={styles.main} id="main-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="studio-heading">
           <div className={styles.heroCopy}>
-            <h1 id="studio-heading">Your therapy<br className={styles.heroBreak} /> studio<span className={styles.brandDot}>.</span></h1>
+            <h1 id="studio-heading">Your therapy studio<span className={styles.brandDot}>.</span></h1>
             <p>Find illustrated activities to explore together in session.</p>
             <Button nativeButton={false} render={<a href="#activity-library" />}>
               Browse activities
@@ -45,7 +75,7 @@ export default function Home() {
               alt=""
               width={960}
               height={809}
-              sizes="(max-width: 640px) 245px, (max-width: 900px) 320px, 420px"
+              sizes="(max-width: 575px) 150px, 245px"
               preload
             />
           </Illustration>
