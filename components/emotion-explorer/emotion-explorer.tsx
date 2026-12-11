@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { CategoryPill } from "@/components/ui/category-pill"
 import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
+import { useSessionView } from "@/components/studio/use-session-view"
 import { emotionExplorer } from "@/lib/activity-catalog"
 import { emotions } from "@/lib/emotion-data"
 import type { WheelLevel } from "@/lib/emotion-wheel-geometry"
@@ -20,21 +21,12 @@ export function EmotionExplorer() {
   const [path, setPath] = useState<string[]>([])
   const [intensity, setIntensity] = useState(defaultIntensity)
   const [inputMode, setInputMode] = useState<"wheel" | "list">("wheel")
-  const [sessionView, setSessionView] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+  const { sectionRef, sessionView, toggleSessionView } = useSessionView()
   const chooserRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     recordOpened(emotionExplorer.id)
   }, [recordOpened])
-
-  useEffect(() => {
-    if (!sessionView) return
-    const shell = sectionRef.current?.closest<HTMLElement>("[data-studio-shell]")
-    if (!shell) return
-    shell.dataset.sessionView = "true"
-    return () => { delete shell.dataset.sessionView }
-  }, [sessionView])
 
   const primary = emotions.find((emotion) => emotion.id === path[0])
   const related = primary?.related.find((emotion) => emotion.id === path[1])
@@ -68,7 +60,7 @@ export function EmotionExplorer() {
     <section ref={sectionRef} aria-labelledby="emotion-explorer-title">
       <SectionHeader id="emotion-explorer-title" title={emotionExplorer.title} as="h1">
         <div className={styles.headerActions}>
-          <Button type="button" variant="outline" aria-pressed={sessionView} onClick={() => setSessionView((active) => !active)}>
+          <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
           <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>

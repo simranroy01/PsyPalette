@@ -43,21 +43,23 @@ export const emotionExplorer = {
   image: { src: "/activity-emotion-explorer.webp", width: 720, height: 360 },
 } as const satisfies Activity
 
+export const flashcards = {
+  id: "flashcards",
+  title: "Flashcards",
+  category: "General Tools",
+  format: "Card deck",
+  tone: "blush",
+  availability: "available",
+  route: "/activities/flashcards",
+  featured: true,
+  demonstration: true,
+  image: { src: "/activity-flashcards.webp", width: 400, height: 400 },
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
-  {
-    id: "flashcards",
-    title: "Flashcards",
-    category: "General Tools",
-    format: "Card deck",
-    tone: "blush",
-    availability: "planned",
-    route: null,
-    featured: true,
-    demonstration: false,
-    image: { src: "/activity-flashcards.webp", width: 400, height: 400 },
-  },
+  flashcards,
   animationSample,
   {
     id: "sorting-layout",
