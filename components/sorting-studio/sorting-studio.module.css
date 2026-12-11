@@ -1,0 +1,324 @@
+.headerActions,
+.boardHeader,
+.progressRow,
+.trayHeader,
+.actions,
+.editActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.intro {
+  margin-block: var(--space-2) var(--space-5);
+  color: var(--muted-foreground);
+}
+
+.chooserTitle,
+.boardHeader h2,
+.completion h3 {
+  inline-size: fit-content;
+  font-size: clamp(var(--text-lg), 3vw, 2rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.exerciseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-inline-size: 58rem;
+  margin-block-start: var(--space-3);
+}
+
+.exerciseCard {
+  block-size: 100%;
+  gap: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.cover {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+}
+
+.cover img {
+  inline-size: min(100%, 18rem);
+  block-size: auto;
+}
+
+.exerciseContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.exerciseContent h3 {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.exerciseContent p,
+.instructions,
+.finishHint,
+.completion p {
+  color: var(--muted-foreground);
+}
+
+.exerciseContent button {
+  margin-block-start: auto;
+}
+
+.itemCount {
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.board {
+  max-inline-size: 68rem;
+}
+
+.boardHeader,
+.actions {
+  justify-content: space-between;
+}
+
+.instructions,
+.finishHint {
+  margin-block-start: var(--space-2);
+}
+
+.progressRow {
+  margin-block: var(--space-3) var(--space-1);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.progressRow progress {
+  appearance: none;
+  flex: 1;
+  min-inline-size: 5rem;
+  block-size: 0.6rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.progressRow progress::-webkit-progress-bar {
+  background: var(--muted);
+}
+
+.progressRow progress::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--action);
+}
+
+.progressRow progress::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: var(--action);
+}
+
+.feedback {
+  min-block-size: 1.5em;
+  margin-block-end: var(--space-2);
+  color: var(--action);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.collection {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.tray {
+  display: grid;
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--input);
+  border-radius: var(--radius-2xl);
+  background: color-mix(in srgb, var(--illustration-surface) 55%, var(--card));
+  transition: background-color var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft);
+}
+
+.tray[data-active="true"] {
+  border-style: solid;
+  border-color: var(--action);
+  background: color-mix(in srgb, var(--illustration-surface) 82%, var(--card));
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+
+.tray section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.trayHeader {
+  flex-wrap: nowrap;
+}
+
+.trayHeader img {
+  inline-size: clamp(1.8rem, 4.2vw, 3.45rem);
+  block-size: auto;
+  flex: none;
+}
+
+.trayHeader h3 {
+  font-size: var(--text-md);
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.trayHeader p {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 5rem), 1fr));
+  align-content: start;
+  gap: var(--space-2);
+  flex: 1;
+  min-block-size: 5.5rem;
+}
+
+.piece,
+.dragPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.piece {
+  inline-size: 100%;
+  min-block-size: 5rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-size: 0.8125rem;
+}
+
+.piece img,
+.dragPreview img {
+  inline-size: min(100%, 3.25rem);
+  block-size: auto;
+  pointer-events: none;
+}
+
+.piece[aria-pressed="true"] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+
+.piece[data-dragging="true"] {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.dragPreview {
+  position: fixed;
+  z-index: 20;
+  inline-size: 5.5rem;
+  pointer-events: none;
+  translate: -50% -85%;
+  box-shadow: var(--shadow-raised);
+}
+
+.destination {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.actions {
+  margin-block-start: var(--space-3);
+}
+
+.finishHint {
+  font-size: var(--text-sm);
+}
+
+.completion {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-3xl);
+  background: var(--hero-surface);
+  text-align: center;
+}
+
+.completion img {
+  inline-size: min(100%, 14rem);
+  block-size: auto;
+}
+
+@media (width < 56rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 35rem) {
+  .exerciseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .destinations {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4rem), 1fr));
+  }
+
+  .collection .pieces {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.5rem), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: piece-placed var(--motion-fast) var(--ease-soft) both;
+  }
+}
+
+@keyframes piece-placed {
+  from { opacity: 0.7; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}

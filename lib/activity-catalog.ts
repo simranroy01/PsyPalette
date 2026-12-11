@@ -1,5 +1,6 @@
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { gardenCover } from "./story-data"
+import { collectionsCover } from "./sorting-data"
 
 export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
 export type ActivityCategory = (typeof categories)[number]
@@ -57,23 +58,25 @@ export const flashcards = {
   image: { src: "/activity-flashcards.webp", width: 400, height: 400 },
 } as const satisfies Activity
 
+export const sortingStudio = {
+  id: "sorting-layout",
+  title: "Sorting Studio",
+  category: "General Tools",
+  format: "Illustrated sorting",
+  tone: "blue",
+  availability: "available",
+  route: "/activities/sorting-studio",
+  featured: true,
+  demonstration: true,
+  image: collectionsCover,
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
   flashcards,
   animatedStoriesActivity,
-  {
-    id: "sorting-layout",
-    title: "Sorting Layout",
-    category: "General Tools",
-    format: "Sorting preview",
-    tone: "blue",
-    availability: "planned",
-    route: null,
-    featured: false,
-    demonstration: true,
-    image: { src: "/activity-sorting.webp", width: 400, height: 400 },
-  },
+  sortingStudio,
 ]
 
 export function getActivity(id: string) {
