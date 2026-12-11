@@ -1,31 +1,37 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
-import { ActivityCard } from "@/components/ui/activity-card"
 import { Button } from "@/components/ui/button"
 import { CategoryPill } from "@/components/ui/category-pill"
 import { SearchInput } from "@/components/ui/search-input"
 import { SectionHeader } from "@/components/ui/section-header"
-import { activities, categories } from "@/lib/activity-catalog"
+import { activities, categories, type ActivityCategory } from "@/lib/activity-catalog"
+import { ActivityEmptyState } from "./activity-empty-state"
+import { ActivityGrid } from "./activity-grid"
 import styles from "@/app/studio.module.css"
 
-type Filter = "All" | (typeof categories)[number]
+type Filter = "All" | ActivityCategory
 const filters: readonly Filter[] = ["All", ...categories]
 
 export function ActivityLibrary() {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState<Filter>("All")
   const search = query.trim().toLowerCase()
-  const results = activities.filter((activity) => {
-    const matchesCategory = category === "All" || activity.category === category
-    const metadata = [activity.title, activity.category, activity.format].join(" ").toLowerCase()
-    return matchesCategory && metadata.includes(search)
-  })
+  const categoryActivities = activities.filter((activity) => category === "All" || activity.category === category)
+  const results = categoryActivities.filter((activity) =>
+    [activity.title, activity.category, activity.format].join(" ").toLowerCase().includes(search),
+  )
+  const emptyCategory = category !== "All" && categoryActivities.length === 0
+
+  function clearFilters() {
+    setQuery("")
+    setCategory("All")
+    document.getElementById("activity-search")?.focus()
+  }
 
   return (
-    <section className={styles.library} id="activity-library" aria-labelledby="library-heading" tabIndex={-1}>
-      <SectionHeader id="library-heading" title="Activity library">
+    <section aria-labelledby="library-heading">
+      <SectionHeader id="library-heading" title="Activity library" as="h1">
         <SearchInput
           id="activity-search"
           label="Search activities"
@@ -43,31 +49,23 @@ export function ActivityLibrary() {
         ))}
       </div>
 
-      <p className={styles.resultCount} role="status">
-        {results.length === 1 ? "1 activity" : `${results.length} activities`}
-      </p>
+      <div className={styles.resultBar}>
+        <p className={styles.resultCount} role="status">
+          {results.length === 1 ? "1 activity" : `${results.length} activities`}
+        </p>
+        {(query || category !== "All") && (
+          <Button type="button" variant="ghost" onClick={clearFilters}>Clear filters</Button>
+        )}
+      </div>
       {results.length > 0 ? (
-        <ul className={styles.activityGrid}>
-          {results.map(({ id, image, ...activity }) => (
-            <li key={id}>
-              <ActivityCard
-                {...activity}
-                artwork={<Image src={image.src} alt="" width={image.width} height={image.height} sizes="180px" />}
-              />
-            </li>
-          ))}
-        </ul>
+        <ActivityGrid activities={results} />
       ) : (
-        <div className={styles.emptyState}>
-          <h3>No matching activities</h3>
-          <Button variant="outline" onClick={() => {
-            setQuery("")
-            setCategory("All")
-            document.getElementById("activity-search")?.focus()
-          }}>
-            Clear filters
-          </Button>
-        </div>
+        <ActivityEmptyState
+          title={emptyCategory ? `No ${category} activities yet` : "No matching activities"}
+          description={emptyCategory
+            ? "Activities for this category haven’t been added yet."
+            : "Try a different search or clear your filters to see more activities."}
+        />
       )}
     </section>
   )

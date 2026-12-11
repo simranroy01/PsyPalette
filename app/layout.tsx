@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AppShell } from "@/components/studio/app-shell";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cn("h-full antialiased", nunito.variable)}>
       <body className="min-h-full font-sans">
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

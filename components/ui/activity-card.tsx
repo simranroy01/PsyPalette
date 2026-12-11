@@ -24,7 +24,7 @@ export function ActivityCard({
   demonstration,
   favourite,
 }: ActivityCardProps) {
-  const status = demonstration ? "Layout demo" : href ? "Available" : "Coming soon"
+  const status = href ? (demonstration ? "Playable demo" : "Available") : demonstration ? "Layout demo" : "Coming soon"
 
   return (
     <Card className="activity-card">

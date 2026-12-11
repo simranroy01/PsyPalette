@@ -1,13 +1,47 @@
-export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
+import type { IllustrationTone } from "@/components/ui/illustration"
 
-// Planned activities and neutral layout demos. Add therapeutic content only after client approval.
-export const activities = [
+export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
+export type ActivityCategory = (typeof categories)[number]
+
+export type Activity = {
+  id: string
+  title: string
+  category: ActivityCategory
+  format: string
+  tone: IllustrationTone
+  image: { src: string; width: number; height: number }
+  featured: boolean
+  demonstration: boolean
+} & (
+  | { availability: "available"; route: `/activities/${string}` }
+  | { availability: "planned"; route: null }
+)
+
+export const animationSample = {
+  id: "animation-sample",
+  title: "Animation Sample",
+  category: "General Tools",
+  format: "Animation preview",
+  tone: "butter",
+  availability: "available",
+  route: "/activities/animation-sample",
+  featured: false,
+  demonstration: true,
+  image: { src: "/activity-animation.webp", width: 400, height: 400 },
+} as const satisfies Activity
+
+// Planned activities and neutral demos. Add therapeutic content only after client approval.
+export const activities: readonly Activity[] = [
   {
     id: "emotion-explorer",
     title: "Emotion Explorer",
     category: "General Tools",
     format: "Interactive wheel",
     tone: "lavender",
+    availability: "planned",
+    route: null,
+    featured: true,
+    demonstration: false,
     image: { src: "/studio-companions.webp", width: 960, height: 809 },
   },
   {
@@ -16,24 +50,27 @@ export const activities = [
     category: "General Tools",
     format: "Card deck",
     tone: "blush",
+    availability: "planned",
+    route: null,
+    featured: true,
+    demonstration: false,
     image: { src: "/activity-flashcards.webp", width: 400, height: 400 },
   },
-  {
-    id: "animation-sample",
-    title: "Animation Sample",
-    category: "General Tools",
-    format: "Animation preview",
-    tone: "butter",
-    demonstration: true,
-    image: { src: "/activity-animation.webp", width: 400, height: 400 },
-  },
+  animationSample,
   {
     id: "sorting-layout",
     title: "Sorting Layout",
     category: "General Tools",
     format: "Sorting preview",
     tone: "blue",
+    availability: "planned",
+    route: null,
+    featured: false,
     demonstration: true,
     image: { src: "/activity-sorting.webp", width: 400, height: 400 },
   },
-] as const
+]
+
+export function getActivity(id: string) {
+  return activities.find((activity) => activity.id === id)
+}
