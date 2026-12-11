@@ -30,20 +30,22 @@ export const animationSample = {
   image: { src: "/activity-animation.webp", width: 400, height: 400 },
 } as const satisfies Activity
 
-// Planned activities and neutral demos. Add therapeutic content only after client approval.
+export const emotionExplorer = {
+  id: "emotion-explorer",
+  title: "Emotion Explorer",
+  category: "General Tools",
+  format: "Interactive wheel",
+  tone: "lavender",
+  availability: "available",
+  route: "/activities/emotion-explorer",
+  featured: true,
+  demonstration: true,
+  image: { src: "/studio-companions.webp", width: 960, height: 809 },
+} as const satisfies Activity
+
+// Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
-  {
-    id: "emotion-explorer",
-    title: "Emotion Explorer",
-    category: "General Tools",
-    format: "Interactive wheel",
-    tone: "lavender",
-    availability: "planned",
-    route: null,
-    featured: true,
-    demonstration: false,
-    image: { src: "/studio-companions.webp", width: 960, height: 809 },
-  },
+  emotionExplorer,
   {
     id: "flashcards",
     title: "Flashcards",

@@ -4,6 +4,14 @@
   min-block-size: 100dvh;
 }
 
+.shell[data-session-view="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell[data-session-view="true"] > .sidebar {
+  display: none;
+}
+
 .sidebar {
   position: sticky;
   inset-block-start: 0;
