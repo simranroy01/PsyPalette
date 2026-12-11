@@ -29,7 +29,7 @@ export function ActivityCollection({ kind, preview = false }: { kind: keyof type
   const collection = collections[kind]
   const headingId = preview ? `studio-${kind}-heading` : `${kind}-heading`
 
-  if (preview && kind === "favourites" && visible.length === 0) return null
+  if (preview && visible.length === 0) return null
 
   return (
     <section className={preview ? styles.library : undefined} aria-labelledby={headingId}>
@@ -47,7 +47,7 @@ export function ActivityCollection({ kind, preview = false }: { kind: keyof type
       </SectionHeader>
       <div className={styles.collectionBody}>
         {visible.length > 0 ? (
-          <ActivityGrid activities={visible} preview={preview} />
+          <ActivityGrid activities={visible} />
         ) : kind === "favourites" && !favouritesReady ? (
           <p role="status">Loading favourites…</p>
         ) : (

@@ -150,6 +150,7 @@
 
 .panel {
   display: grid;
+  background: var(--surface-sage);
   gap: var(--space-4);
 }
 
@@ -178,7 +179,7 @@
   aspect-ratio: 1;
   padding: var(--space-2);
   border-radius: var(--radius-organic);
-  background: color-mix(in srgb, var(--emotion-tone, var(--palette-sage)) 70%, var(--card));
+  background: radial-gradient(ellipse at center, var(--emotion-tone, var(--palette-sage)), transparent 70%);
 }
 
 .character img {
@@ -207,7 +208,7 @@
   padding: var(--space-3);
   border: 1px solid var(--hero-border);
   border-radius: var(--radius-xl);
-  background: var(--hero-surface);
+  background: var(--card);
 }
 
 .intensityHeading,
@@ -236,8 +237,7 @@
 
 .contentPending {
   padding: var(--space-3);
-  border: 1px dashed var(--input);
-  border-radius: var(--radius-xl);
+  border-block-start: 1px solid var(--hero-border);
 }
 
 .contentPending ul {

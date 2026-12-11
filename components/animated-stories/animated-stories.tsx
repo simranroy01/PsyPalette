@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Illustration } from "@/components/ui/illustration"
+import { ActivityCard } from "@/components/ui/activity-card"
 import { SectionHeader } from "@/components/ui/section-header"
 import { animatedStoriesActivity } from "@/lib/activity-catalog"
 import { animatedStories, type AnimatedStory } from "@/lib/story-data"
@@ -54,19 +53,14 @@ export function AnimatedStories() {
           <ul className={styles.storyGrid}>
             {animatedStories.map((item) => (
               <li key={item.id}>
-                <Card className={styles.storyCard}>
-                  <Illustration className={styles.cover} tone={item.tone}>
-                    <Image {...item.cover} alt="" sizes="(max-width: 600px) 240px, 310px" />
-                  </Illustration>
-                  <CardContent className={styles.storyContent}>
-                    <p className={styles.sceneCount}>{item.scenes.length} scenes</p>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    <Button type="button" aria-label={`Open story: ${item.title}`} onClick={() => setStory(item)}>
-                      Open story
-                    </Button>
-                  </CardContent>
-                </Card>
+                <ActivityCard
+                  title={item.title}
+                  category={`${item.scenes.length} scenes`}
+                  format={item.description}
+                  tone={item.tone}
+                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  action={{ onOpen: () => setStory(item), label: `Open story: ${item.title}` }}
+                />
               </li>
             ))}
           </ul>

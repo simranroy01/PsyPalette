@@ -39,47 +39,6 @@
   margin-block-start: var(--space-3);
 }
 
-.exerciseCard {
-  block-size: 100%;
-  gap: 0;
-  padding: var(--space-2);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-.cover {
-  display: grid;
-  place-items: center;
-  padding: var(--space-3);
-}
-
-.cover img {
-  inline-size: min(100%, 18rem);
-  block-size: auto;
-}
-
-.exerciseContent {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-4);
-}
-
-.exerciseContent h3 {
-  font-size: var(--text-lg);
-  font-weight: 900;
-}
-
-.exerciseContent p {
-  color: var(--muted-foreground);
-}
-
-.exerciseContent button {
-  margin-block-start: auto;
-}
-
 .boardHeader {
   justify-content: space-between;
 }
@@ -141,7 +100,7 @@
   block-size: clamp(21rem, 42vw, 35rem);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: radial-gradient(circle, var(--hero-border) 1px, transparent 1px) 0 0 / 18px 18px, var(--background);
+  background: radial-gradient(circle, var(--hero-border) 1px, transparent 1px) 0 0 / 22px 22px, var(--surface-sage);
 }
 
 .viewport[data-pan="true"] {
@@ -170,8 +129,8 @@
 
 .connections path {
   fill: none;
-  stroke: var(--brand-accent);
-  stroke-width: 2.6;
+  stroke: var(--action);
+  stroke-width: 2.4;
   stroke-linecap: round;
 }
 

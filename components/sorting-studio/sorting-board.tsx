@@ -135,7 +135,7 @@ export function SortingBoard({ exercise, onChooseExercise }: SortingBoardProps) 
           <p className={styles.instructions}>Drag a piece, or select it and choose a destination.{open && " Arrange the colours however you like."}</p>
           <div className={styles.progressRow}>
             <span>{state.placements.size} of {exercise.items.length} placed</span>
-            <progress aria-label="Pieces placed" value={state.placements.size} max={exercise.items.length} />
+            <progress className="studio-progress" aria-label="Pieces placed" value={state.placements.size} max={exercise.items.length} />
           </div>
           <p className={styles.feedback} role="status">{state.message}</p>
 

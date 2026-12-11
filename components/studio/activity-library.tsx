@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { CategoryPill } from "@/components/ui/category-pill"
 import { SearchInput } from "@/components/ui/search-input"
@@ -14,8 +15,17 @@ type Filter = "All" | ActivityCategory
 const filters: readonly Filter[] = ["All", ...categories]
 
 export function ActivityLibrary() {
-  const [query, setQuery] = useState("")
-  const [category, setCategory] = useState<Filter>("All")
+  const params = useSearchParams()
+  const query = params.get("q") ?? ""
+  const requested = categories.find((category) => category === params.get("category"))
+  const category = requested ?? "All"
+
+  return <LibraryResults key={JSON.stringify([query, category])} initialQuery={query} initialCategory={category} />
+}
+
+function LibraryResults({ initialQuery, initialCategory }: { initialQuery: string; initialCategory: Filter }) {
+  const [query, setQuery] = useState(initialQuery)
+  const [category, setCategory] = useState(initialCategory)
   const search = query.trim().toLowerCase()
   const categoryActivities = activities.filter((activity) => category === "All" || activity.category === category)
   const results = categoryActivities.filter((activity) =>

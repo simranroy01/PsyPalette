@@ -4,8 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Illustration } from "@/components/ui/illustration"
+import { ActivityCard } from "@/components/ui/activity-card"
 import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
@@ -54,19 +53,14 @@ export function SortingStudio() {
           <ul className={styles.exerciseGrid}>
             {sortingExercises.map((item) => (
               <li key={item.id}>
-                <Card className={styles.exerciseCard}>
-                  <Illustration className={styles.cover} tone={item.tone}>
-                    <Image {...item.cover} alt="" sizes="(max-width: 600px) 240px, 300px" />
-                  </Illustration>
-                  <CardContent className={styles.exerciseContent}>
-                    <p className={styles.itemCount}>{item.items.length} pieces</p>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    <Button type="button" aria-label={`Open activity: ${item.title}`} onClick={() => setExercise(item)}>
-                      Open activity
-                    </Button>
-                  </CardContent>
-                </Card>
+                <ActivityCard
+                  title={item.title}
+                  category={`${item.items.length} pieces`}
+                  format={item.description}
+                  tone={item.tone}
+                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  action={{ onOpen: () => setExercise(item), label: `Open activity: ${item.title}` }}
+                />
               </li>
             ))}
           </ul>

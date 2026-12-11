@@ -57,7 +57,7 @@ export function StoryPlayer({ story, onChooseStory }: StoryPlayerProps) {
         <>
           <div className={styles.progressRow}>
             <span>Scene {run.index + 1} of {story.scenes.length}</span>
-            <progress aria-label="Position in story" value={run.index + 1} max={story.scenes.length} />
+            <progress className="studio-progress" aria-label="Position in story" value={run.index + 1} max={story.scenes.length} />
           </div>
           <StoryStage scene={scene} paused={paused} acted={acted} replay={replay} />
           <div className={styles.sceneCopy}>

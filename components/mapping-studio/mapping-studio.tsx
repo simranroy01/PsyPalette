@@ -4,8 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Illustration } from "@/components/ui/illustration"
+import { ActivityCard } from "@/components/ui/activity-card"
 import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
@@ -54,16 +53,13 @@ export function MappingStudio() {
           <ul className={styles.exerciseGrid}>
             {mappingExercises.map((item) => (
               <li key={item.id}>
-                <Card className={styles.exerciseCard}>
-                  <Illustration tone={item.tone} className={styles.cover}>
-                    <Image {...item.cover} alt="" sizes="(max-width: 600px) 240px, 300px" />
-                  </Illustration>
-                  <CardContent className={styles.exerciseContent}>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    <Button type="button" aria-label={`Open map: ${item.title}`} onClick={() => setExercise(item)}>Open map</Button>
-                  </CardContent>
-                </Card>
+                <ActivityCard
+                  title={item.title}
+                  format={item.description}
+                  tone={item.tone}
+                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  action={{ onOpen: () => setExercise(item), label: `Open map: ${item.title}` }}
+                />
               </li>
             ))}
           </ul>

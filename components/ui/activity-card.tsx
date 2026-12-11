@@ -1,18 +1,21 @@
 import Link from "next/link"
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import type { ReactNode } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Illustration, type IllustrationTone } from "@/components/ui/illustration"
+import type { IllustrationTone } from "@/components/ui/illustration"
 
 type ActivityCardProps = {
   title: string
-  category: string
+  category?: string
   format: string
   artwork: ReactNode
   tone: IllustrationTone
-  href?: string
-  demonstration?: boolean
   favourite?: ReactNode
-}
+  status?: string
+} & (
+  | { href?: string; action?: never }
+  | { href?: never; action?: { onOpen: () => void; label: string } }
+)
 
 export function ActivityCard({
   title,
@@ -21,29 +24,27 @@ export function ActivityCard({
   artwork,
   tone,
   href,
-  demonstration,
+  action,
+  status,
   favourite,
 }: ActivityCardProps) {
-  const status = href ? (demonstration ? "Playable demo" : "Available") : demonstration ? "Layout demo" : "Coming soon"
-
   return (
-    <Card className="activity-card">
-      <Illustration tone={tone} className="activity-card-art">
-        {artwork}
-      </Illustration>
-      <CardContent className="activity-card-content">
-        <div className="activity-card-heading">
-          <div>
-            <p className="activity-card-category">{category}</p>
-            <h3>{href ? <Link className="activity-card-link" href={href}>{title}</Link> : title}</h3>
-          </div>
-          {favourite && <div className="activity-card-favourite">{favourite}</div>}
+    <div className="activity-card" data-tone={tone}>
+      <div className="activity-card-art" aria-hidden="true">{artwork}</div>
+      <div className="activity-card-content">
+        {category && <p className="activity-card-category">{category}</p>}
+        <h3>
+          {href ? <Link className="activity-card-link" href={href}>{title}</Link> :
+            action ? <button type="button" className="activity-card-link" aria-label={action.label} onClick={action.onOpen}>{title}</button> :
+              title}
+        </h3>
+        <p className="activity-card-description">{format}</p>
+        <div className="activity-card-footer">
+          {(href || action) && <span className="activity-card-arrow" aria-hidden="true"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></span>}
+          {status && <span>{status}</span>}
         </div>
-        <div className="activity-card-details">
-          <p>{format}</p>
-          <span className="activity-card-status">{status}</span>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+      {favourite && <div className="activity-card-favourite">{favourite}</div>}
+    </div>
   )
 }

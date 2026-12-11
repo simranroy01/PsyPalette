@@ -65,7 +65,7 @@ export function FlashcardPlayer({ deck, cards, onChooseDeck }: PlayerProps) {
         <>
           <div className={styles.progressRow}>
             <span>Card {run.index + 1} of {run.order.length}</span>
-            <progress aria-label="Position in deck" value={run.index + 1} max={run.order.length} />
+            <progress className="studio-progress" aria-label="Position in deck" value={run.index + 1} max={run.order.length} />
           </div>
           <Flashcard
             card={current}

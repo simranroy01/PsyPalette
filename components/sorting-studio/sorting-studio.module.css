@@ -33,56 +33,6 @@
   margin-block-start: var(--space-3);
 }
 
-.exerciseCard {
-  block-size: 100%;
-  gap: 0;
-  padding: var(--space-2);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-.cover {
-  display: grid;
-  place-items: center;
-  padding: var(--space-3);
-}
-
-.cover img {
-  inline-size: min(100%, 18rem);
-  block-size: auto;
-}
-
-.exerciseContent {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-4);
-}
-
-.exerciseContent h3 {
-  font-size: var(--text-lg);
-  font-weight: 900;
-  line-height: 1.15;
-}
-
-.exerciseContent p,
-.instructions,
-.finishHint,
-.completion p {
-  color: var(--muted-foreground);
-}
-
-.exerciseContent button {
-  margin-block-start: auto;
-}
-
-.itemCount {
-  font-size: var(--text-sm);
-  font-weight: 800;
-}
-
 .board {
   max-inline-size: 68rem;
 }
@@ -104,31 +54,6 @@
   font-weight: 800;
 }
 
-.progressRow progress {
-  appearance: none;
-  flex: 1;
-  min-inline-size: 5rem;
-  block-size: 0.6rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--muted);
-}
-
-.progressRow progress::-webkit-progress-bar {
-  background: var(--muted);
-}
-
-.progressRow progress::-webkit-progress-value {
-  border-radius: var(--radius-pill);
-  background: var(--action);
-}
-
-.progressRow progress::-moz-progress-bar {
-  border-radius: var(--radius-pill);
-  background: var(--action);
-}
-
 .feedback {
   min-block-size: 1.5em;
   margin-block-end: var(--space-2);
@@ -139,6 +64,9 @@
 
 .workspace {
   display: grid;
+  padding: var(--space-2);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-butter);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
   gap: var(--space-3);
   align-items: stretch;
@@ -218,8 +146,8 @@
   justify-content: center;
   gap: var(--space-1);
   padding: var(--space-1);
-  border: 1px solid var(--input);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
   background: var(--card);
   font-size: var(--text-sm);
   font-weight: 800;

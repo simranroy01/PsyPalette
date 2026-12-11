@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Illustration } from "@/components/ui/illustration"
+import { ActivityCard } from "@/components/ui/activity-card"
 import { SectionHeader } from "@/components/ui/section-header"
 import { flashcards } from "@/lib/activity-catalog"
 import { flashcardDecks, flashcardsByDeck, type FlashcardDeck } from "@/lib/flashcard-data"
@@ -66,21 +65,15 @@ export function FlashcardsActivity() {
 
               return (
                 <li key={deck.id}>
-                  <Card className={styles.deck}>
-                    <Illustration className={styles.cover} tone={deck.tone}>
-                      <Image {...deck.cover} alt="" sizes="(max-width: 600px) 128px, 180px" />
-                    </Illustration>
-                    <CardContent className={styles.deckContent}>
-                      <div className={styles.deckMeta}><span>{status}</span><span>{count} {count === 1 ? "card" : "cards"}</span></div>
-                      <h3>{deck.title}</h3>
-                      <p>{deck.description}</p>
-                      {open && (
-                        <Button type="button" aria-label={`Open deck: ${deck.title}`} onClick={() => setSelected(deck)}>
-                          Open deck
-                        </Button>
-                      )}
-                    </CardContent>
-                  </Card>
+                  <ActivityCard
+                    title={deck.title}
+                    category={`${count} ${count === 1 ? "card" : "cards"}`}
+                    format={deck.description}
+                    tone={deck.tone}
+                    artwork={<Image {...deck.cover} alt="" sizes="210px" />}
+                    status={status}
+                    action={open ? { onOpen: () => setSelected(deck), label: `Open deck: ${deck.title}` } : undefined}
+                  />
                 </li>
               )
             })}

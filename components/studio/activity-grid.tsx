@@ -6,15 +6,14 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ActivityCard } from "@/components/ui/activity-card"
 import { Button } from "@/components/ui/button"
 import type { Activity } from "@/lib/activity-catalog"
-import { cn } from "@/lib/utils"
 import { useActivityState } from "./activity-state"
 import styles from "@/app/studio.module.css"
 
-export function ActivityGrid({ activities, preview = false }: { activities: readonly Activity[]; preview?: boolean }) {
+export function ActivityGrid({ activities }: { activities: readonly Activity[] }) {
   const { favourites, toggleFavourite, favouritesReady } = useActivityState()
 
   return (
-    <ul className={cn(styles.activityGrid, preview && styles.previewGrid)}>
+    <ul className={styles.activityGrid}>
       {activities.map((activity) => {
         const saved = favourites.includes(activity.id)
         return (
@@ -25,7 +24,7 @@ export function ActivityGrid({ activities, preview = false }: { activities: read
               format={activity.format}
               tone={activity.tone}
               href={activity.route ?? undefined}
-              demonstration={activity.demonstration}
+              status={activity.route ? (activity.demonstration ? "Playable demo" : "Available") : (activity.demonstration ? "Layout demo" : "Coming soon")}
               artwork={<Image {...activity.image} alt="" sizes="200px" />}
               favourite={
                 <Button
