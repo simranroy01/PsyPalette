@@ -1,0 +1,402 @@
+.headerActions,
+.boardHeader,
+.actions,
+.viewportControls,
+.swatches,
+.directionButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.intro,
+.instructions,
+.canvasHelp,
+.muted {
+  color: var(--muted-foreground);
+}
+
+.intro {
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.chooserTitle,
+.boardHeader h2,
+.completion h3 {
+  inline-size: fit-content;
+  font-size: clamp(var(--text-lg), 3vw, 2rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.exerciseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-inline-size: 58rem;
+  margin-block-start: var(--space-3);
+}
+
+.exerciseCard {
+  block-size: 100%;
+  gap: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.cover {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+}
+
+.cover img {
+  inline-size: min(100%, 18rem);
+  block-size: auto;
+}
+
+.exerciseContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.exerciseContent h3 {
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.exerciseContent p {
+  color: var(--muted-foreground);
+}
+
+.exerciseContent button {
+  margin-block-start: auto;
+}
+
+.boardHeader {
+  justify-content: space-between;
+}
+
+.instructions {
+  margin-block: var(--space-1) var(--space-3);
+}
+
+.finish {
+  margin-inline-start: auto;
+}
+
+.status {
+  min-block-size: 1.5em;
+  margin-block: var(--space-2);
+  color: var(--action);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14.75rem, 18.25rem);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.canvasPanel {
+  min-inline-size: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.viewportControls {
+  padding: var(--space-1);
+}
+
+.viewportControls > span {
+  min-inline-size: 3.5ch;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvasHelp {
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.viewport {
+  position: relative;
+  overflow: clip;
+  min-inline-size: 0;
+  block-size: clamp(21rem, 42vw, 35rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle, var(--hero-border) 1px, transparent 1px) 0 0 / 18px 18px, var(--background);
+}
+
+.viewport[data-pan="true"] {
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewport[data-panning="true"] {
+  cursor: grabbing;
+}
+
+.world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: left top;
+}
+
+.connections {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connections path {
+  fill: none;
+  stroke: var(--brand-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.connections text {
+  fill: var(--foreground);
+  stroke: var(--card);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.node,
+.collection button,
+.swatches button {
+  --node-surface: var(--palette-sage);
+  border: 1px solid var(--input);
+  background: color-mix(in srgb, var(--node-surface) 57%, var(--card));
+}
+
+.node[data-tone="lavender"], .collection button[data-tone="lavender"], .swatches button[data-tone="lavender"] { --node-surface: var(--palette-lavender); }
+.node[data-tone="blush"], .collection button[data-tone="blush"], .swatches button[data-tone="blush"] { --node-surface: var(--palette-blush); }
+.node[data-tone="butter"], .collection button[data-tone="butter"], .swatches button[data-tone="butter"] { --node-surface: var(--palette-butter); }
+.node[data-tone="blue"], .collection button[data-tone="blue"], .swatches button[data-tone="blue"] { --node-surface: var(--palette-blue); }
+
+.node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transition: box-shadow var(--motion-fast) var(--ease-soft), border-color var(--motion-fast) var(--ease-soft);
+}
+
+.node[data-kind="central"] {
+  border: 2px solid var(--brand-accent);
+}
+
+.node[aria-pressed="true"],
+.node:focus-visible {
+  z-index: 1;
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action), var(--shadow-raised);
+}
+
+.node[data-dragging="true"] {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+.node img {
+  inline-size: 3.85rem;
+  block-size: auto;
+  pointer-events: none;
+}
+
+.node span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.inspector {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.panel {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+}
+
+.panel summary {
+  min-block-size: var(--control-size);
+  align-content: center;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.panelBody,
+.editorForm {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.panelBody {
+  padding-block-start: var(--space-2);
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  inline-size: 100%;
+}
+
+.collection button {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: 4rem;
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.collection img {
+  inline-size: min(100%, 2.45rem);
+  block-size: auto;
+}
+
+.editorForm label,
+.editorForm legend {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.editorForm select,
+.editorForm input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--control-size);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.swatches button {
+  inline-size: var(--control-size);
+  block-size: var(--control-size);
+  border-radius: var(--radius-pill);
+  background: var(--node-surface);
+  cursor: pointer;
+}
+
+.swatches button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+
+.nodeList,
+.linkList {
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: var(--space-2);
+}
+
+.nodeList button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.linkList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  border-block-start: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.linkList span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.completion {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-inline-size: 44rem;
+  margin: var(--space-3) auto 0;
+  padding: var(--space-5);
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-3xl);
+  background: var(--hero-surface);
+  text-align: center;
+}
+
+.completion img {
+  inline-size: min(100%, 16rem);
+  block-size: auto;
+}
+
+@media (width < 64rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 36rem) {
+  .exerciseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions button,
+  .boardHeader button,
+  .viewportControls button {
+    padding-inline: var(--space-2);
+  }
+}

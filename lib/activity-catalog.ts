@@ -1,6 +1,7 @@
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { gardenCover } from "./story-data"
 import { collectionsCover } from "./sorting-data"
+import { connectionsCover } from "./mapping-data"
 
 export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
 export type ActivityCategory = (typeof categories)[number]
@@ -71,12 +72,26 @@ export const sortingStudio = {
   image: collectionsCover,
 } as const satisfies Activity
 
+export const mappingStudio = {
+  id: "mapping-studio",
+  title: "Mapping Studio",
+  category: "General Tools",
+  format: "Illustrated visual mapping",
+  tone: "lavender",
+  availability: "available",
+  route: "/activities/mapping-studio",
+  featured: true,
+  demonstration: true,
+  image: connectionsCover,
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
   flashcards,
   animatedStoriesActivity,
   sortingStudio,
+  mappingStudio,
 ]
 
 export function getActivity(id: string) {
