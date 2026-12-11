@@ -1,0 +1,351 @@
+.headerActions,
+.storyHeader,
+.progressRow,
+.navigation,
+.utilities,
+.motionControls,
+.sceneAction {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.intro {
+  color: var(--muted-foreground);
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.pickerTitle,
+.storyHeader h2,
+.ending h3 {
+  font-size: clamp(var(--text-lg), 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-inline-size: 58rem;
+  margin-block-start: var(--space-3);
+}
+
+.storyCard {
+  block-size: 100%;
+  padding: var(--space-2);
+  gap: 0;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.cover {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+}
+
+.cover img {
+  inline-size: min(100%, 18rem);
+  block-size: auto;
+}
+
+.storyContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.storyContent h3 {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.storyContent p {
+  color: var(--muted-foreground);
+}
+
+.storyContent button {
+  margin-block-start: auto;
+}
+
+.sceneCount {
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.player {
+  max-inline-size: 54rem;
+  margin-inline: auto;
+}
+
+.storyHeader,
+.navigation,
+.utilities {
+  justify-content: space-between;
+}
+
+.progressRow {
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.progressRow progress {
+  appearance: none;
+  flex: 1;
+  min-inline-size: 5rem;
+  block-size: 0.6rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+}
+
+.progressRow progress::-webkit-progress-bar {
+  background: var(--muted);
+}
+
+.progressRow progress::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--action);
+}
+
+.progressRow progress::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: var(--action);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--hero-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.scene,
+.backdrop,
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene {
+  animation: scene-enter calc(2 * var(--motion-gentle)) var(--ease-soft) both;
+}
+
+.backdrop {
+  object-fit: cover;
+}
+
+.scene[data-atmosphere="pastel"] .atmosphere {
+  background: color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.scene[data-atmosphere="evening"] .atmosphere {
+  background: linear-gradient(
+    color-mix(in srgb, var(--palette-lavender) 70%, transparent),
+    color-mix(in srgb, var(--palette-blush) 44%, transparent)
+  );
+}
+
+.layer {
+  position: absolute;
+  translate: -50% 0;
+  transform-origin: 50% 96%;
+  pointer-events: none;
+}
+
+.layer img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform var(--motion-gentle) var(--ease-soft), opacity var(--motion-gentle) var(--ease-soft);
+}
+
+.layer[data-motion="sway"] {
+  animation-name: sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.layer[data-motion="drift"],
+.layer[data-motion="distant"] {
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.layer[data-motion="distant"] {
+  opacity: 0.66;
+  scale: -1 1;
+}
+
+.scene[data-effect="plant"] .layer img {
+  transform: translateY(16%) scale(0.78);
+  opacity: 0.38;
+}
+
+.drops,
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drops i,
+.sparkles i {
+  position: absolute;
+  display: block;
+  transform-origin: center;
+}
+
+.drops i {
+  inset-block-start: 34%;
+  inline-size: clamp(0.35rem, 1.25vw, 0.7rem);
+  aspect-ratio: 0.65;
+  border: 1px solid var(--brand-accent);
+  border-radius: 65% 65% 60% 60%;
+  background: var(--palette-blue);
+  animation: fall 700ms var(--ease-soft) both;
+}
+
+.drops i:nth-child(1) { left: 45%; }
+.drops i:nth-child(2) { left: 50%; animation-delay: 70ms; }
+.drops i:nth-child(3) { left: 55%; animation-delay: 140ms; }
+
+.sparkles i {
+  inline-size: clamp(0.4rem, 1vw, 0.65rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--palette-butter);
+  opacity: 0.76;
+  animation: sparkle 6s ease-in-out infinite;
+}
+
+.sparkles i:nth-child(1) { left: 41%; top: 29%; }
+.sparkles i:nth-child(2) { left: 56%; top: 24%; animation-delay: -2s; }
+.sparkles i:nth-child(3) { left: 60%; top: 39%; animation-delay: -4s; }
+
+.stage[data-paused="true"] .scene {
+  animation: none;
+}
+
+.stage[data-paused="true"] :is(.layer, .drops i, .sparkles i) {
+  animation-play-state: paused;
+}
+
+.stage[data-paused="true"] .layer img {
+  transition: none;
+}
+
+.sceneCopy {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+.sceneCopy h3 {
+  inline-size: fit-content;
+  font-weight: 900;
+  line-height: 1.2;
+  font-size: clamp(1.2rem, 2.5vw, var(--text-lg));
+}
+
+.sceneCopy p,
+.ending p {
+  color: var(--muted-foreground);
+}
+
+.sceneAction button[aria-disabled="true"] {
+  border-color: var(--border);
+  background: var(--hero-surface);
+  color: var(--foreground);
+}
+
+.navigation {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
+}
+
+.utilities {
+  margin-block-start: var(--space-2);
+}
+
+.ending {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-3xl);
+  background: var(--hero-surface);
+  text-align: center;
+}
+
+.ending img {
+  inline-size: min(100%, 13rem);
+  block-size: auto;
+}
+
+@keyframes scene-enter {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(7%, -4%); }
+}
+
+@keyframes sway {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1.8deg; }
+}
+
+@keyframes fall {
+  from { opacity: 0; translate: 0 -0.5rem; }
+  20% { opacity: 1; }
+  to { opacity: 0; translate: 0 3rem; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.42; scale: 0.83; }
+  50% { opacity: 0.83; scale: 1; }
+}
+
+@media (width < 37rem) {
+  .storyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    border-radius: var(--radius-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene :is(.layer, .drops i, .sparkles i),
+  .scene .layer img {
+    animation: none;
+    transition: none;
+  }
+
+  .motionControls {
+    display: none;
+  }
+}

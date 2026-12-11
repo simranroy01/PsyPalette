@@ -1,4 +1,5 @@
 import type { IllustrationTone } from "@/components/ui/illustration"
+import { gardenCover } from "./story-data"
 
 export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
 export type ActivityCategory = (typeof categories)[number]
@@ -17,17 +18,17 @@ export type Activity = {
   | { availability: "planned"; route: null }
 )
 
-export const animationSample = {
+export const animatedStoriesActivity = {
   id: "animation-sample",
-  title: "Animation Sample",
+  title: "Animated Stories",
   category: "General Tools",
-  format: "Animation preview",
-  tone: "butter",
+  format: "Interactive storytelling",
+  tone: "sage",
   availability: "available",
-  route: "/activities/animation-sample",
-  featured: false,
+  route: "/activities/animated-stories",
+  featured: true,
   demonstration: true,
-  image: { src: "/activity-animation.webp", width: 400, height: 400 },
+  image: gardenCover,
 } as const satisfies Activity
 
 export const emotionExplorer = {
@@ -60,7 +61,7 @@ export const flashcards = {
 export const activities: readonly Activity[] = [
   emotionExplorer,
   flashcards,
-  animationSample,
+  animatedStoriesActivity,
   {
     id: "sorting-layout",
     title: "Sorting Layout",

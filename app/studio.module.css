@@ -182,23 +182,6 @@
   margin-block-start: var(--space-3);
 }
 
-.animationSurface {
-  display: grid;
-  place-items: center;
-  min-block-size: 17rem;
-  padding: var(--space-5);
-}
-
-.animatedArt {
-  inline-size: min(100%, 12.5rem);
-  block-size: auto;
-  transition: transform calc(2 * var(--motion-gentle)) var(--ease-soft);
-}
-
-.animatedArt[data-raised="true"] {
-  transform: translateY(-1rem) rotate(-4deg);
-}
-
 @media (width < 64rem) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
