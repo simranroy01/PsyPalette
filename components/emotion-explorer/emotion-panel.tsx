@@ -26,7 +26,7 @@ export function EmotionPanel({ primary, trail, intensity, onIntensityChange, onB
           <h2 id={titleId}>{current?.label ?? "What are you feeling?"}</h2>
           {!current && <p>Choose a primary emotion to start exploring.</p>}
         </div>
-        <EmotionCharacter emotion={primary} />
+        <EmotionCharacter emotion={primary} selectionId={current?.id} />
       </div>
 
       {current && (

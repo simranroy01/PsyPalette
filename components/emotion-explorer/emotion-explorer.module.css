@@ -186,6 +186,23 @@
   block-size: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .characterEntrance {
+    animation: character-enter var(--motion-gentle) var(--ease-soft) both;
+  }
+}
+
+@keyframes character-enter {
+  from {
+    opacity: 0.68;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .intensity {
   padding: var(--space-3);
   border: 1px solid var(--hero-border);

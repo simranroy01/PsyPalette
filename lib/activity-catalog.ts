@@ -40,7 +40,7 @@ export const emotionExplorer = {
   route: "/activities/emotion-explorer",
   featured: true,
   demonstration: true,
-  image: { src: "/studio-companions.webp", width: 960, height: 809 },
+  image: { src: "/activity-emotion-explorer.webp", width: 720, height: 360 },
 } as const satisfies Activity
 
 // Add therapeutic content only after client approval.

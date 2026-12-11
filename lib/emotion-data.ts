@@ -22,7 +22,7 @@ export const emotions: readonly PrimaryEmotion[] = [
   {
     ...word("joy"),
     tone: "butter",
-    character: { src: "/activity-animation.webp", width: 400, height: 400 },
+    character: { src: "/emotion-joy.webp", width: 360, height: 360 },
     related: [
       related("content", word("peaceful"), word("satisfied"), word("relaxed")),
       related("excited", word("eager"), word("playful"), word("energised")),
