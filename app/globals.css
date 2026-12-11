@@ -266,6 +266,7 @@
 }
 
 .activity-card {
+  position: relative;
   container-type: inline-size;
   gap: 0;
   block-size: 100%;
@@ -273,12 +274,45 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-soft);
-  transition: box-shadow var(--motion-gentle) var(--ease-soft);
+  transition: box-shadow var(--motion-gentle) var(--ease-soft),
+    border-color var(--motion-gentle) var(--ease-soft),
+    translate var(--motion-gentle) var(--ease-soft);
 }
 
-.activity-card:has(h3 a):hover,
-.activity-card:focus-within {
+.activity-card:has(.activity-card-link) {
+  cursor: pointer;
+}
+
+/* Stretch the title link over the card. The favourite control sits above it. */
+.activity-card-link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.activity-card:has(.activity-card-link:focus-visible) {
+  border-color: var(--ring);
   box-shadow: var(--shadow-raised);
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.activity-card-link:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .activity-card:has(.activity-card-link):hover {
+    border-color: var(--brand-accent);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .activity-card:has(.activity-card-link):hover {
+    translate: 0 -2px;
+  }
 }
 
 .activity-card-art {
@@ -319,6 +353,9 @@
 }
 
 .activity-card-favourite {
+  position: relative;
+  z-index: 2;
+  cursor: default;
   flex: none;
   min-inline-size: var(--control-size);
 }
@@ -326,6 +363,10 @@
 .favourite-toggle {
   min-inline-size: var(--control-size);
   color: var(--muted-foreground);
+}
+
+.favourite-toggle:enabled {
+  cursor: pointer;
 }
 
 .favourite-toggle[aria-pressed="true"] {
@@ -362,7 +403,7 @@
   font-weight: 900;
 }
 
-.activity-card-content a {
+.activity-card-link {
   display: flex;
   align-items: center;
   min-block-size: var(--control-size);

@@ -35,7 +35,7 @@ export function ActivityCard({
         <div className="activity-card-heading">
           <div>
             <p className="activity-card-category">{category}</p>
-            <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
+            <h3>{href ? <Link className="activity-card-link" href={href}>{title}</Link> : title}</h3>
           </div>
           {favourite && <div className="activity-card-favourite">{favourite}</div>}
         </div>
