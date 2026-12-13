@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { ReactNode } from "react"
 import type { IllustrationTone } from "@/components/ui/illustration"
@@ -40,7 +40,7 @@ export function ActivityCard({
         </h3>
         <p className="activity-card-description">{format}</p>
         <div className="activity-card-footer">
-          {(href || action) && <span className="activity-card-arrow" aria-hidden="true"><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></span>}
+          {(href || action) && <span className="activity-card-arrow" aria-hidden="true"><HugeiconsIcon icon={ArrowRight02Icon} size={20} /></span>}
           {status && <span>{status}</span>}
         </div>
       </div>

@@ -369,6 +369,43 @@
   transition: translate var(--motion-gentle) var(--ease-soft);
 }
 
+.activity-card:has(.rabbit-card-art) {
+  --tile-surface: #e8def2;
+  --tile-ink: #4e415c;
+  --rabbit-accent: #705e82;
+}
+
+.activity-card-art:has(.rabbit-card-art) {
+  position: absolute;
+  grid-area: auto;
+  inset: 0 0 0 50%;
+  padding: 0;
+  overflow: hidden;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.activity-card-art > .rabbit-card-art {
+  block-size: 100%;
+  max-block-size: none;
+}
+
+.activity-card:has(.rabbit-card-art) .activity-card-category {
+  margin-block-end: 0.8rem;
+  color: var(--rabbit-accent);
+  text-transform: uppercase;
+}
+
+.activity-card:has(.rabbit-card-art) .activity-card-content h3 {
+  max-inline-size: 9ch;
+  font-family: var(--studio-font);
+  letter-spacing: -0.02em;
+}
+
+.activity-card:has(.rabbit-card-art) :is(.activity-card-description, .activity-card-arrow, .favourite-toggle:not([aria-pressed="true"])) {
+  color: var(--rabbit-accent);
+}
+
 .mascot-blob {
   opacity: 0.11;
 }
@@ -467,7 +504,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .activity-card:has(.activity-card-link):hover .activity-card-art > svg {
+  .activity-card:has(.activity-card-link):hover .activity-card-art > svg:not(.rabbit-card-art) {
     translate: 0 -3px;
   }
 }
