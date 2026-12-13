@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { PaletteMascot } from "@/components/ui/palette-mascot"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { useActivityState } from "@/components/studio/activity-state"
@@ -39,7 +39,7 @@ export function FlashcardsActivity() {
           <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
         </div>
       </SectionHeader>
       <p className={styles.intro}>Interactive prototype · Demonstration decks use nonclinical sample content.</p>
@@ -70,7 +70,7 @@ export function FlashcardsActivity() {
                     category={`${count} ${count === 1 ? "card" : "cards"}`}
                     format={deck.description}
                     tone={deck.tone}
-                    artwork={<Image {...deck.cover} alt="" sizes="210px" />}
+                    artwork={<PaletteMascot kind={deck.id === "sky-sketches" ? "owl" : "cat"} prop={deck.id === "sky-sketches" ? "cloud" : "cards"} scene />}
                     status={status}
                     action={open ? { onOpen: () => setSelected(deck), label: `Open deck: ${deck.title}` } : undefined}
                   />

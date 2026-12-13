@@ -29,7 +29,7 @@ export function ActivityCollection({ kind, preview = false }: { kind: keyof type
   const collection = collections[kind]
   const headingId = preview ? `studio-${kind}-heading` : `${kind}-heading`
 
-  if (preview && visible.length === 0) return null
+  if (preview && kind === "favourites" && visible.length === 0) return null
 
   return (
     <section className={preview ? styles.library : undefined} aria-labelledby={headingId}>
@@ -53,7 +53,7 @@ export function ActivityCollection({ kind, preview = false }: { kind: keyof type
         ) : (
           <ActivityEmptyState title={collection.emptyTitle} description={collection.description}>
             <Button variant="outline" nativeButton={false} render={<Link href="/activities" />}>
-              Browse activities
+              Browse resources
             </Button>
           </ActivityEmptyState>
         )}

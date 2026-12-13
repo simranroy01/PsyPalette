@@ -6,75 +6,67 @@ import { Button } from "@/components/ui/button"
 import { CategoryPill } from "@/components/ui/category-pill"
 import { SearchInput } from "@/components/ui/search-input"
 import { SectionHeader } from "@/components/ui/section-header"
-import { activities, categories, type ActivityCategory } from "@/lib/activity-catalog"
+import { activities, matchesResource } from "@/lib/activity-catalog"
+import { approaches, resourceTypes } from "@/lib/resource-library"
 import { ActivityEmptyState } from "./activity-empty-state"
 import { ActivityGrid } from "./activity-grid"
 import styles from "@/app/studio.module.css"
 
-type Filter = "All" | ActivityCategory
-const filters: readonly Filter[] = ["All", ...categories]
-
 export function ActivityLibrary() {
   const params = useSearchParams()
-  const query = params.get("q") ?? ""
-  const requested = categories.find((category) => category === params.get("category"))
-  const category = requested ?? "All"
-
-  return <LibraryResults key={JSON.stringify([query, category])} initialQuery={query} initialCategory={category} />
-}
-
-function LibraryResults({ initialQuery, initialCategory }: { initialQuery: string; initialCategory: Filter }) {
-  const [query, setQuery] = useState(initialQuery)
-  const [category, setCategory] = useState(initialCategory)
+  const initialQuery = params.get("q") ?? ""
+  const [searchInput, setSearchInput] = useState({ initialQuery, value: initialQuery })
+  if (searchInput.initialQuery !== initialQuery) {
+    setSearchInput({ initialQuery, value: initialQuery })
+  }
+  const query = searchInput.value
+  const type = resourceTypes.find(({ id }) => id === params.get("type"))
+  const category = approaches.find(({ id }) => id === params.get("category"))
   const search = query.trim().toLowerCase()
-  const categoryActivities = activities.filter((activity) => category === "All" || activity.category === category)
-  const results = categoryActivities.filter((activity) =>
-    [activity.title, activity.category, activity.format].join(" ").toLowerCase().includes(search),
+  const filtered = activities.filter((activity) =>
+    (!type || activity.resourceType === type.id) && (!category || activity.category === category.id),
   )
-  const emptyCategory = category !== "All" && categoryActivities.length === 0
+  const results = filtered.filter((activity) => matchesResource(activity, search))
+  const heading = type?.label ?? category?.label ?? "All Resources"
+  const emptyFilter = Boolean(!filtered.length && (type || category))
+
+  function setCategory(id?: string) {
+    const url = new URL(window.location.href)
+    if (id) url.searchParams.set("category", id)
+    else url.searchParams.delete("category")
+    window.history.replaceState(null, "", url)
+  }
 
   function clearFilters() {
-    setQuery("")
-    setCategory("All")
+    setSearchInput({ initialQuery, value: "" })
+    window.history.replaceState(null, "", "/activities")
     document.getElementById("activity-search")?.focus()
   }
 
   return (
     <section aria-labelledby="library-heading">
-      <SectionHeader id="library-heading" title="Activity library" as="h1">
-        <SearchInput
-          id="activity-search"
-          label="Search activities"
-          placeholder="Search activities"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
+      <SectionHeader id="library-heading" title={heading} as="h1">
+        <SearchInput id="activity-search" label="Search resources" placeholder="Search resources"
+          value={query} onChange={(event) => setSearchInput({ initialQuery, value: event.target.value })} />
       </SectionHeader>
 
-      <div className={styles.filters} role="group" aria-label="Filter by category">
-        {filters.map((filter) => (
-          <CategoryPill key={filter} selected={category === filter} onClick={() => setCategory(filter)}>
-            {filter}
+      <div className={styles.filters} role="group" aria-label="Filter by therapy modality">
+        <CategoryPill selected={!category} onClick={() => setCategory()}>All</CategoryPill>
+        {approaches.map((approach) => (
+          <CategoryPill key={approach.id} selected={category?.id === approach.id} onClick={() => setCategory(approach.id)}>
+            {approach.label}
           </CategoryPill>
         ))}
       </div>
 
       <div className={styles.resultBar}>
-        <p className={styles.resultCount} role="status">
-          {results.length === 1 ? "1 activity" : `${results.length} activities`}
-        </p>
-        {(query || category !== "All") && (
-          <Button type="button" variant="ghost" onClick={clearFilters}>Clear filters</Button>
-        )}
+        <p className={styles.resultCount} role="status">{results.length} {results.length === 1 ? "resource" : "resources"}</p>
+        {(query || category || type) && <Button type="button" variant="ghost" onClick={clearFilters}>Clear filters</Button>}
       </div>
-      {results.length > 0 ? (
-        <ActivityGrid activities={results} />
-      ) : (
+      {results.length > 0 ? <ActivityGrid activities={results} /> : (
         <ActivityEmptyState
-          title={emptyCategory ? `No ${category} activities yet` : "No matching activities"}
-          description={emptyCategory
-            ? "Activities for this category haven’t been added yet."
-            : "Try a different search or clear your filters to see more activities."}
+          title={emptyFilter ? "No resources here yet" : "No matching resources"}
+          description={emptyFilter ? "Resources have yet to be added to this view." : "Try a different search or clear your filters."}
         />
       )}
     </section>

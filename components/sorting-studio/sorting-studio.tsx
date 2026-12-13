@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { PaletteMascot } from "@/components/ui/palette-mascot"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -38,7 +38,7 @@ export function SortingStudio() {
           <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
         </div>
       </SectionHeader>
       <p className={styles.intro}>Nonclinical demonstrations · Arrange illustrated pieces into collections.</p>
@@ -58,7 +58,7 @@ export function SortingStudio() {
                   category={`${item.items.length} pieces`}
                   format={item.description}
                   tone={item.tone}
-                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  artwork={<PaletteMascot kind={item.id === "my-colour-palette" ? "cat" : "frog"} prop={item.id === "my-colour-palette" ? "star" : "basket"} scene />}
                   action={{ onOpen: () => setExercise(item), label: `Open activity: ${item.title}` }}
                 />
               </li>

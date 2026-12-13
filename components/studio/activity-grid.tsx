@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { ActivityArtwork } from "@/components/ui/activity-artwork"
 import { FavouriteIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ActivityCard } from "@/components/ui/activity-card"
@@ -21,11 +21,11 @@ export function ActivityGrid({ activities }: { activities: readonly Activity[] }
             <ActivityCard
               title={activity.title}
               category={activity.category}
-              format={activity.format}
+              format={activity.description}
               tone={activity.tone}
               href={activity.route ?? undefined}
               status={activity.route ? (activity.demonstration ? "Playable demo" : "Available") : (activity.demonstration ? "Layout demo" : "Coming soon")}
-              artwork={<Image {...activity.image} alt="" sizes="200px" />}
+              artwork={<ActivityArtwork mascot={activity.mascot} />}
               favourite={
                 <Button
                   type="button"

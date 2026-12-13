@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { PaletteMascot } from "@/components/ui/palette-mascot"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { useActivityState } from "@/components/studio/activity-state"
@@ -38,7 +38,7 @@ export function AnimatedStories() {
           <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
         </div>
       </SectionHeader>
       <p className={styles.intro}>Nonclinical demonstrations · Explore illustrated scenes at your own pace.</p>
@@ -58,7 +58,7 @@ export function AnimatedStories() {
                   category={`${item.scenes.length} scenes`}
                   format={item.description}
                   tone={item.tone}
-                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  artwork={<PaletteMascot kind={item.id === "cloud-journey" ? "owl" : "bear"} prop={item.id === "cloud-journey" ? "cloud" : "flower"} scene />}
                   action={{ onOpen: () => setStory(item), label: `Open story: ${item.title}` }}
                 />
               </li>

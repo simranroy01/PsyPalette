@@ -63,7 +63,7 @@ export function EmotionExplorer() {
           <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
         </div>
       </SectionHeader>
       <p className={styles.notice}>Interactive prototype · Sample emotion words awaiting client approval.</p>

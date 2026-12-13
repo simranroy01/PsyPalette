@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { PaletteMascot } from "@/components/ui/palette-mascot"
 import type { ReactNode } from "react"
 import styles from "@/app/studio.module.css"
 
@@ -11,7 +11,7 @@ type EmptyStateProps = {
 export function ActivityEmptyState({ title, description, children }: EmptyStateProps) {
   return (
     <div className={styles.emptyState}>
-      <Image src="/activity-library-empty.webp" alt="" width={360} height={360} sizes="112px" />
+      <PaletteMascot kind="bear" prop="star" />
       <div>
         <h3>{title}</h3>
         <p>{description}</p>

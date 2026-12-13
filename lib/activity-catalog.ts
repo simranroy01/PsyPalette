@@ -1,10 +1,5 @@
 import type { IllustrationTone } from "@/components/ui/illustration"
-import { gardenCover } from "./story-data"
-import { collectionsCover } from "./sorting-data"
-import { connectionsCover } from "./mapping-data"
-
-export const categories = ["CBT", "DBT", "ACT", "IFS", "EMDR", "Schema Therapy", "General Tools"] as const
-export type ActivityCategory = (typeof categories)[number]
+import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
 export type Activity = {
   id: string
@@ -12,7 +7,9 @@ export type Activity = {
   category: ActivityCategory
   format: string
   tone: IllustrationTone
-  image: { src: string; width: number; height: number }
+  description: string
+  resourceType: ResourceType
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox"
   featured: boolean
   demonstration: boolean
 } & (
@@ -30,7 +27,9 @@ export const animatedStoriesActivity = {
   route: "/activities/animated-stories",
   featured: true,
   demonstration: true,
-  image: gardenCover,
+  description: "Watch little stories come to life.",
+  resourceType: "interactive-tools",
+  mascot: "bear",
 } as const satisfies Activity
 
 export const emotionExplorer = {
@@ -43,7 +42,9 @@ export const emotionExplorer = {
   route: "/activities/emotion-explorer",
   featured: true,
   demonstration: true,
-  image: { src: "/activity-emotion-explorer.webp", width: 720, height: 360 },
+  description: "Discover your feelings.",
+  resourceType: "interactive-tools",
+  mascot: "rabbit",
 } as const satisfies Activity
 
 export const flashcards = {
@@ -56,7 +57,9 @@ export const flashcards = {
   route: "/activities/flashcards",
   featured: true,
   demonstration: true,
-  image: { src: "/activity-flashcards.webp", width: 400, height: 400 },
+  description: "Discover one card at a time.",
+  resourceType: "flashcards",
+  mascot: "cat",
 } as const satisfies Activity
 
 export const sortingStudio = {
@@ -69,7 +72,9 @@ export const sortingStudio = {
   route: "/activities/sorting-studio",
   featured: true,
   demonstration: true,
-  image: collectionsCover,
+  description: "Arrange, explore and discover.",
+  resourceType: "interactive-tools",
+  mascot: "frog",
 } as const satisfies Activity
 
 export const mappingStudio = {
@@ -77,12 +82,14 @@ export const mappingStudio = {
   title: "Mapping Studio",
   category: "General Tools",
   format: "Illustrated visual mapping",
-  tone: "lavender",
+  tone: "butter",
   availability: "available",
   route: "/activities/mapping-studio",
   featured: true,
   demonstration: true,
-  image: connectionsCover,
+  description: "Explore ideas and connections.",
+  resourceType: "interactive-tools",
+  mascot: "fox",
 } as const satisfies Activity
 
 // Add therapeutic content only after client approval.
@@ -96,4 +103,11 @@ export const activities: readonly Activity[] = [
 
 export function getActivity(id: string) {
   return activities.find((activity) => activity.id === id)
+}
+
+export function matchesResource(activity: Activity, search: string) {
+  const type = resourceTypes.find(({ id }) => id === activity.resourceType)?.label
+  const approach = approaches.find(({ id }) => id === activity.category)?.label
+  return [activity.title, activity.description, activity.category, approach, type, activity.format]
+    .join(" ").toLowerCase().includes(search)
 }

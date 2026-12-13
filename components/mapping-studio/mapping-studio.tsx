@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { PaletteMascot } from "@/components/ui/palette-mascot"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -37,7 +37,7 @@ export function MappingStudio() {
           <Button type="button" variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
         </div>
       </SectionHeader>
       <p className={styles.intro}>Nonclinical demonstrations · Arrange and connect illustrated ideas.</p>
@@ -57,7 +57,7 @@ export function MappingStudio() {
                   title={item.title}
                   format={item.description}
                   tone={item.tone}
-                  artwork={<Image {...item.cover} alt="" sizes="210px" />}
+                  artwork={<PaletteMascot kind={item.id === "my-creative-world" ? "rabbit" : "fox"} prop={item.id === "my-creative-world" ? "leaf" : "map"} scene />}
                   action={{ onOpen: () => setExercise(item), label: `Open map: ${item.title}` }}
                 />
               </li>
