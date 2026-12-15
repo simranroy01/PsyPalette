@@ -1,0 +1,294 @@
+.intro,
+.exercise,
+.completion {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 64rem;
+  margin: var(--space-4) auto 0;
+}
+
+.intro > p {
+  max-inline-size: 67ch;
+}
+
+.intro > button {
+  justify-self: start;
+}
+
+.completion {
+  text-align: center;
+}
+
+.completion > h2 {
+  font: 900 var(--text-lg) var(--heading-font);
+}
+
+.completion > .controls {
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.controls > button,
+.controls > a {
+  min-block-size: var(--control-size);
+}
+
+.streamStage,
+.tugStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.landscape {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.waterFlow {
+  animation: water-flow 7s ease-in-out infinite alternate;
+}
+
+@keyframes water-flow {
+  from { transform: translateX(-13px); opacity: .55; }
+  to { transform: translateX(14px); opacity: .85; }
+}
+
+.thoughtForm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.thoughtForm > label {
+  font-weight: 800;
+}
+
+.thoughtForm input {
+  flex: 1 1 12rem;
+  min-block-size: var(--control-size);
+  background: var(--card);
+}
+
+.caption {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.draftLeaf,
+.floatingLeaf {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  inline-size: clamp(7rem, 19vw, 12rem);
+  min-block-size: 3.9rem;
+  padding: .4rem .85rem .65rem;
+  isolation: isolate;
+  color: #304739;
+  font-size: clamp(.75rem, 1.6vw, .94rem);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.draftLeaf {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 4% 2%;
+}
+
+.draftLeaf svg,
+.floatingLeaf svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.draftLeaf span,
+.floatingLeaf span {
+  max-inline-size: 90%;
+  padding: .12rem .35rem;
+  border-radius: .7rem;
+  background: #fffdf7d9;
+}
+
+.releasedLeaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leafTrack {
+  position: absolute;
+  inset: var(--leaf-lane) 0 auto 0;
+  animation: downstream var(--leaf-duration) linear both;
+}
+
+.floatingLeaf {
+  translate: 0 -50%;
+  animation: leaf-bob 3.6s ease-in-out infinite alternate;
+}
+
+.floatingLeaf[data-shape="1"] svg {
+  scale: -1 1;
+  rotate: -7deg;
+}
+
+.streamStage[data-paused="true"] :is(.waterFlow, .leafTrack, .floatingLeaf) {
+  animation-play-state: paused;
+}
+
+@keyframes downstream {
+  0% { transform: translate(1%, 9%); }
+  18% { transform: translate(12%, -7%); }
+  58% { transform: translate(54%, -30%); }
+  100% { transform: translate(104%, -45%); }
+}
+
+@keyframes leaf-bob {
+  from { transform: translateY(-3px) rotate(-4deg); }
+  to { transform: translateY(3px) rotate(3deg); }
+}
+
+.hold {
+  touch-action: none;
+  user-select: none;
+}
+
+.frogPose,
+.monsterPose {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform var(--motion-gentle) var(--ease-soft);
+}
+
+.tugStage[data-pulling="true"] .frogPose {
+  transform: translateX(calc(-2px - var(--effort) * 1.3px)) rotate(calc(-3deg - var(--effort) * 0.8deg));
+}
+
+.tugStage[data-pulling="true"] .monsterPose {
+  transform: translateX(calc(2px + var(--effort) * 1.1px)) rotate(calc(3deg + var(--effort) * 0.65deg));
+}
+
+.tugStage[data-dropped="true"] .frogPose {
+  transform: translateX(-18px);
+}
+
+.rope {
+  transition: d 520ms var(--ease-soft);
+}
+
+.wateringCan,
+.droplets,
+.flowerBloom {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.droplets {
+  animation: watering-drops 680ms ease-out 2 both;
+}
+
+.flowerBloom {
+  animation: flower-bloom 800ms var(--ease-soft) both;
+}
+
+.tugStage[data-paused="true"] :is(.droplets, .flowerBloom) {
+  animation-play-state: paused;
+}
+
+.tugStage[data-paused="true"] :is(.frogPose, .monsterPose, .rope) {
+  transition: none;
+}
+
+@keyframes watering-drops {
+  from { transform: translateY(-2px); opacity: .82; }
+  to { transform: translateY(7px); opacity: .24; }
+}
+
+@keyframes flower-bloom {
+  from { scale: .45; }
+  to { scale: 1; }
+}
+
+@media (width < 38rem) {
+  .intro,
+  .exercise,
+  .completion {
+    gap: var(--space-3);
+  }
+
+  .streamStage,
+  .tugStage {
+    border-radius: var(--radius-2xl);
+  }
+
+  .streamStage > .landscape {
+    min-block-size: 13.5rem;
+  }
+
+  .draftLeaf,
+  .floatingLeaf {
+    inline-size: min(43vw, 10rem);
+    line-height: 1.15;
+  }
+
+  .leafTrack {
+    inset-block-start: calc(var(--leaf-lane) - 5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterFlow,
+  .leafTrack,
+  .floatingLeaf,
+  .droplets,
+  .flowerBloom {
+    animation: none;
+  }
+
+  .frogPose,
+  .monsterPose,
+  .rope {
+    transition: none;
+  }
+
+  .draftLeaf,
+  .releasedLeaves,
+  .leafTrack {
+    position: static;
+  }
+
+  .draftLeaf {
+    margin: var(--space-2);
+  }
+
+  .releasedLeaves:not(:empty) {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-block-size: 13rem;
+    padding: var(--space-2);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .floatingLeaf {
+    translate: 0;
+  }
+}

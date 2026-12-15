@@ -1,3 +1,4 @@
+import { MetaphorArtwork } from "@/components/act-metaphors/metaphor-artwork"
 import { PaletteMascot } from "@/components/ui/palette-mascot"
 
 const props = {
@@ -8,7 +9,9 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props }) {
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" }) {
+  if (mascot === "stream" || mascot === "monster") return <MetaphorArtwork kind={mascot} />
+
   if (mascot === "rabbit") {
     return (
       <svg className="palette-mascot activity-portrait rabbit-card-art" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">

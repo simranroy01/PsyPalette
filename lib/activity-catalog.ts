@@ -1,3 +1,4 @@
+import { leavesContent, tugContent } from "./act-metaphor-data"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -9,7 +10,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster"
   featured: boolean
   demonstration: boolean
 } & (
@@ -92,6 +93,36 @@ export const mappingStudio = {
   mascot: "fox",
 } as const satisfies Activity
 
+export const leavesOnAStream = {
+  id: "leaves-on-a-stream",
+  title: leavesContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "blue",
+  availability: "available",
+  route: "/activities/leaves-on-a-stream",
+  featured: true,
+  demonstration: false,
+  description: leavesContent.description,
+  resourceType: "interactive-tools",
+  mascot: "stream",
+} as const satisfies Activity
+
+export const tugOfWarWithAMonster = {
+  id: "tug-of-war-with-a-monster",
+  title: tugContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/tug-of-war-with-a-monster",
+  featured: true,
+  demonstration: false,
+  description: tugContent.description,
+  resourceType: "interactive-tools",
+  mascot: "monster",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -99,6 +130,8 @@ export const activities: readonly Activity[] = [
   animatedStoriesActivity,
   sortingStudio,
   mappingStudio,
+  leavesOnAStream,
+  tugOfWarWithAMonster,
 ]
 
 export function getActivity(id: string) {

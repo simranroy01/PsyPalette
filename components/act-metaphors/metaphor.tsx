@@ -1,0 +1,101 @@
+"use client"
+
+import Link from "next/link"
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { Button } from "@/components/ui/button"
+import { SectionHeader } from "@/components/ui/section-header"
+import { useActivityState } from "@/components/studio/activity-state"
+import { useSessionView } from "@/components/studio/use-session-view"
+import { libraryHref } from "@/lib/resource-library"
+import styles from "./metaphors.module.css"
+
+const actLibrary = libraryHref({ category: "ACT" })
+
+type MetaphorProps = {
+  id: string
+  title: string
+  introduction: string
+  preview: ReactNode
+  completedPreview?: ReactNode
+  children: (controls: { finish: () => void; restart: () => void }) => ReactNode
+}
+
+export function Metaphor({ id, title, introduction, preview, completedPreview = preview, children }: MetaphorProps) {
+  const { recordOpened } = useActivityState()
+  const { sectionRef, sessionView, toggleSessionView } = useSessionView()
+  const [phase, setPhase] = useState<"intro" | "playing" | "complete">("intro")
+  const [run, setRun] = useState(0)
+  const phaseHeading = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    // The App Router can hide the page without unmounting its state.
+    const clearRun = () => setPhase("intro")
+    window.addEventListener("pagehide", clearRun)
+    window.addEventListener("pageshow", clearRun)
+    return () => {
+      window.removeEventListener("pagehide", clearRun)
+      window.removeEventListener("pageshow", clearRun)
+      clearRun()
+    }
+  }, [])
+
+  useEffect(() => { recordOpened(id) }, [id, recordOpened])
+  useEffect(() => {
+    if (phase !== "intro") phaseHeading.current?.focus()
+  }, [phase, run])
+
+  function restart() {
+    if (window.confirm("Restart this exercise and clear this run?")) {
+      setRun((previous) => previous + 1)
+    }
+  }
+
+  return (
+    <section ref={sectionRef} aria-labelledby={`${id}-title`}>
+      <SectionHeader id={`${id}-title`} title={title} as="h1">
+        <div className={styles.controls}>
+          <Button variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
+            {sessionView ? "Exit session view" : "Session view"}
+          </Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href={actLibrary} />}>ACT activities</Button>
+        </div>
+      </SectionHeader>
+      {phase === "intro" && (
+        <div className={styles.intro}>
+          <p>{introduction}</p>
+          <Button onClick={() => setPhase("playing")}>Start exercise</Button>
+          {preview}
+        </div>
+      )}
+      {phase === "playing" && (
+        <div className={styles.exercise} key={run}>
+          <h2 className="sr-only" tabIndex={-1} ref={phaseHeading}>{title} exercise</h2>
+          {children({ finish: () => setPhase("complete"), restart })}
+        </div>
+      )}
+      {phase === "complete" && (
+        <div className={styles.completion}>
+          {completedPreview}
+          <h2 tabIndex={-1} ref={phaseHeading}>Exercise complete</h2>
+          <div className={styles.controls}>
+            <Button onClick={() => setPhase("playing")}>Replay exercise</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href={actLibrary} />}>Return to ACT activities</Button>
+            <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+export function MetaphorControls({ paused, togglePause, restart, finish }: {
+  paused: boolean; togglePause: () => void; restart: () => void; finish: () => void
+}) {
+  return (
+    <div className={styles.controls}>
+      <Button variant="outline" onClick={togglePause}>{paused ? "Resume animation" : "Pause animation"}</Button>
+      <Button variant="ghost" onClick={restart}>Restart exercise</Button>
+      <Button onClick={finish}>Finish exercise</Button>
+    </div>
+  )
+}
