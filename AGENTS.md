@@ -65,7 +65,7 @@ PsyPalette is an illustrated therapeutic activity platform for mental health pro
 
 ## Visual and interaction design
 
-- Make the experience feel cute, illustrated, comforting, and playful. Use warm cream for the canvas and sage green, lavender, blush pink, butter yellow, and powder blue for accents and activity surfaces. Pair pastels with legible foreground colors.
+- Make the experience feel cute, illustrated, comforting, and playful. Use the approved PsyPalette palette across the dashboard, activity cards, and in-app activity interfaces: warm cream `#FFFDF7`, sage `#E7EDDA`, butter yellow `#F7EDCF`, blue-grey `#E6EDF0`, peach `#F5E7DC`, and charcoal text `#49463E`. Reuse the semantic CSS variables in `app/globals.css` and derive interaction states from these colours. Avoid introducing purple as a UI accent. Preserve the meaning of activity illustrations and clinical content.
 - Use rounded typography and soft shapes with expressive illustrated characters. Artwork should help people recognize activities, understand emotion states, or orient themselves in the interface. Keep copy focused on navigation, actions, and feedback.
 - Use gentle motion for feedback and orientation, such as a card flip or wheel selection. Honor reduced-motion preferences while keeping all actions and feedback available.
 - Provide visible focus, accessible names and state, sufficient contrast, and generous touch targets. Use text or shape alongside color to communicate state. Provide an accessible text selection path for wheel segments and a non-drag interaction when introducing drag-and-drop.

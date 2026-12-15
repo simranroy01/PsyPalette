@@ -5,15 +5,13 @@ import { ActivityCollection } from "@/components/studio/activity-collection"
 import { ActivityGrid } from "@/components/studio/activity-grid"
 import { WorkspaceBrowse } from "@/components/studio/workspace-browse"
 import { Button } from "@/components/ui/button"
-import { PaletteMascot } from "@/components/ui/palette-mascot"
+import { BrowseMascot } from "@/components/studio/browse-mascot"
 import { SectionHeader } from "@/components/ui/section-header"
 import { activities } from "@/lib/activity-catalog"
 import { generalTools, libraryHref, modalities, resourceTypes } from "@/lib/resource-library"
 import styles from "./studio.module.css"
 
 const featuredActivities = activities.filter((activity) => activity.featured)
-const typeProps = ["heart", "page", "cards", "form", "leaf", "book"] as const
-const modalityProps = ["star", "leaf", "map", "flower", "star", "cards"] as const
 
 export default function Home() {
   return (
@@ -27,14 +25,14 @@ export default function Home() {
         <section className={styles.library} aria-labelledby="resource-types-heading">
           <SectionHeader id="resource-types-heading" title="Browse by resource type" />
           <ul className={styles.resourceTypes}>
-            {resourceTypes.map((type, index) => (
+            {resourceTypes.map((type) => (
               <li key={type.id}>
                 <Link href={libraryHref({ type: type.id })} className={`pastel-surface ${styles.resourceType}`} data-tone={type.tone}>
                   <span>
                     <strong>{type.label}</strong>
                     <small>{type.description}</small>
                   </span>
-                  <PaletteMascot kind={type.mascot} prop={typeProps[index]} />
+                  <BrowseMascot resource={type.id} />
                 </Link>
               </li>
             ))}
@@ -43,11 +41,11 @@ export default function Home() {
         <section className={styles.library} aria-labelledby="approaches-heading">
           <SectionHeader id="approaches-heading" title="Explore therapy modalities" />
           <ul className={styles.approaches}>
-            {modalities.map((modality, index) => (
+            {modalities.map((modality) => (
               <li key={modality.id}>
                 <Link href={libraryHref({ category: modality.id })} className={styles.approach}>
                   <span className={`pastel-surface ${styles.approachArt}`} data-tone={modality.tone}>
-                    <PaletteMascot kind={modality.mascot} prop={modalityProps[index]} />
+                    <BrowseMascot category={modality.id} />
                   </span>
                   <span>{modality.label}</span>
                 </Link>
@@ -56,7 +54,7 @@ export default function Home() {
           </ul>
           <Link href={libraryHref({ category: generalTools.id })} className={styles.generalTools}>
             <span className={`pastel-surface ${styles.approachArt}`} data-tone={generalTools.tone}>
-              <PaletteMascot kind={generalTools.mascot} prop="flower" />
+              <BrowseMascot category={generalTools.id} />
             </span>
             {generalTools.label}
             <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" />

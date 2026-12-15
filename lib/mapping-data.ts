@@ -53,7 +53,7 @@ export const mappingExercises: readonly MapExercise[] = [
     title: "My Creative World",
     description: "Build a map of creative ideas using illustrated objects and your own labels.",
     cover: artwork("world-cover", 600, 400),
-    tone: "lavender",
+    tone: "butter",
     layout: { width: 800, height: 520 },
     initial: {
       nodes: [

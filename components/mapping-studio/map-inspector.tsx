@@ -9,6 +9,14 @@ import { mapTones, type MapGraph, type MapNode, type NodeTemplate } from "@/lib/
 import { movement } from "./map-canvas"
 import styles from "./mapping-studio.module.css"
 
+const swatchLabels: Record<(typeof mapTones)[number], string> = {
+  sage: "Sage",
+  lavender: "Cream",
+  blush: "Peach",
+  butter: "Butter yellow",
+  blue: "Blue-grey",
+}
+
 type InspectorProps = {
   graph: MapGraph
   collection: readonly NodeTemplate[]
@@ -48,7 +56,7 @@ function NodeEditor({ node, graph, dispatch, onRemove }: {
           <legend>Node colour</legend>
           <div className={styles.swatches}>
             {mapTones.map((colour) => (
-              <button type="button" key={colour} data-tone={colour} aria-label={colour}
+              <button type="button" key={colour} data-tone={colour} aria-label={swatchLabels[colour]}
                 aria-pressed={draft.tone === colour} onClick={() => setDraft({ ...draft, tone: colour })} />
             ))}
           </div>

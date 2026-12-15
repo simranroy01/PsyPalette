@@ -85,12 +85,12 @@
   font-weight: 800;
 }
 
-.segment[data-tone="sage"], .character[data-tone="sage"] { --emotion-tone: var(--palette-sage); }
-.segment[data-tone="blue"], .character[data-tone="blue"] { --emotion-tone: var(--palette-blue); }
-.segment[data-tone="butter"], .character[data-tone="butter"] { --emotion-tone: var(--palette-butter); }
-.segment[data-tone="blush"], .character[data-tone="blush"] { --emotion-tone: var(--palette-blush); }
-.segment[data-tone="lavender"], .character[data-tone="lavender"] { --emotion-tone: var(--palette-lavender); }
-.segment[data-tone="peach"], .character[data-tone="peach"] { --emotion-tone: color-mix(in srgb, var(--palette-blush), var(--palette-butter)); }
+.segment[data-tone="sage"], .character[data-tone="sage"] { --emotion-tone: var(--surface-sage); }
+.segment[data-tone="blue"], .character[data-tone="blue"] { --emotion-tone: var(--surface-blue); }
+.segment[data-tone="butter"], .character[data-tone="butter"] { --emotion-tone: var(--surface-butter); }
+.segment[data-tone="blush"], .character[data-tone="blush"] { --emotion-tone: var(--surface-peach); }
+.segment[data-tone="lavender"], .character[data-tone="lavender"] { --emotion-tone: var(--palette-cream); }
+.segment[data-tone="peach"], .character[data-tone="peach"] { --emotion-tone: color-mix(in srgb, var(--surface-peach), var(--surface-butter)); }
 
 .segment {
   cursor: pointer;
@@ -98,7 +98,7 @@
 }
 
 .segment path {
-  fill: color-mix(in srgb, var(--emotion-tone, var(--palette-sage)) 73%, var(--card));
+  fill: color-mix(in srgb, var(--emotion-tone, var(--surface-sage)) 73%, var(--card));
   stroke: transparent;
   stroke-width: 3;
   stroke-linejoin: round;
@@ -106,12 +106,12 @@
 }
 
 .segment:hover path {
-  fill: var(--emotion-tone, var(--palette-sage));
+  fill: var(--emotion-tone, var(--surface-sage));
   stroke: var(--brand-accent);
 }
 
 .segment[aria-pressed="true"] path {
-  fill: var(--emotion-tone, var(--palette-sage));
+  fill: var(--emotion-tone, var(--surface-sage));
   stroke: var(--action);
 }
 
@@ -179,7 +179,7 @@
   aspect-ratio: 1;
   padding: var(--space-2);
   border-radius: var(--radius-organic);
-  background: radial-gradient(ellipse at center, var(--emotion-tone, var(--palette-sage)), transparent 70%);
+  background: radial-gradient(ellipse at center, var(--emotion-tone, var(--surface-sage)), transparent 70%);
 }
 
 .character img {

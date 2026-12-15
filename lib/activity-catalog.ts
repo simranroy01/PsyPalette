@@ -6,7 +6,7 @@ export type Activity = {
   title: string
   category: ActivityCategory
   format: string
-  tone: IllustrationTone
+  tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
   mascot: "rabbit" | "cat" | "bear" | "frog" | "fox"
@@ -37,7 +37,7 @@ export const emotionExplorer = {
   title: "Emotion Explorer",
   category: "General Tools",
   format: "Interactive wheel",
-  tone: "lavender",
+  tone: "sage",
   availability: "available",
   route: "/activities/emotion-explorer",
   featured: true,
@@ -52,7 +52,7 @@ export const flashcards = {
   title: "Flashcards",
   category: "General Tools",
   format: "Card deck",
-  tone: "blush",
+  tone: "blue",
   availability: "available",
   route: "/activities/flashcards",
   featured: true,
@@ -67,7 +67,7 @@ export const sortingStudio = {
   title: "Sorting Studio",
   category: "General Tools",
   format: "Illustrated sorting",
-  tone: "blue",
+  tone: "peach",
   availability: "available",
   route: "/activities/sorting-studio",
   featured: true,

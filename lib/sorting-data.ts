@@ -68,7 +68,7 @@ export const sortingExercises: readonly SortingExercise[] = [
     id: "my-colour-palette",
     title: "My Colour Palette",
     description: "Arrange pastel objects into collections of your own choosing.",
-    tone: "lavender",
+    tone: "blue",
     cover: artwork("palette-cover", 600, 400),
     items: [
       { id: "cup", label: "Teacup", description: "A blush-pink teacup.", artwork: artwork("cup") },

@@ -147,15 +147,15 @@
 .node,
 .collection button,
 .swatches button {
-  --node-surface: var(--palette-sage);
+  --node-surface: var(--surface-sage);
   border: 1px solid var(--input);
   background: color-mix(in srgb, var(--node-surface) 57%, var(--card));
 }
 
-.node[data-tone="lavender"], .collection button[data-tone="lavender"], .swatches button[data-tone="lavender"] { --node-surface: var(--palette-lavender); }
-.node[data-tone="blush"], .collection button[data-tone="blush"], .swatches button[data-tone="blush"] { --node-surface: var(--palette-blush); }
-.node[data-tone="butter"], .collection button[data-tone="butter"], .swatches button[data-tone="butter"] { --node-surface: var(--palette-butter); }
-.node[data-tone="blue"], .collection button[data-tone="blue"], .swatches button[data-tone="blue"] { --node-surface: var(--palette-blue); }
+.node[data-tone="lavender"], .collection button[data-tone="lavender"], .swatches button[data-tone="lavender"] { --node-surface: var(--palette-cream); }
+.node[data-tone="blush"], .collection button[data-tone="blush"], .swatches button[data-tone="blush"] { --node-surface: var(--surface-peach); }
+.node[data-tone="butter"], .collection button[data-tone="butter"], .swatches button[data-tone="butter"] { --node-surface: var(--surface-butter); }
+.node[data-tone="blue"], .collection button[data-tone="blue"], .swatches button[data-tone="blue"] { --node-surface: var(--surface-blue); }
 
 .node {
   position: absolute;

@@ -51,17 +51,17 @@
 
 .cardStack,
 .complete {
-  --deck-tone: var(--palette-sage);
+  --deck-tone: var(--surface-sage);
 }
 
 .cardStack[data-tone="blue"],
-.complete[data-tone="blue"] { --deck-tone: var(--palette-blue); }
+.complete[data-tone="blue"] { --deck-tone: var(--surface-blue); }
 .cardStack[data-tone="lavender"],
-.complete[data-tone="lavender"] { --deck-tone: var(--palette-lavender); }
+.complete[data-tone="lavender"] { --deck-tone: var(--surface-blue); }
 .cardStack[data-tone="blush"],
-.complete[data-tone="blush"] { --deck-tone: var(--palette-blush); }
+.complete[data-tone="blush"] { --deck-tone: var(--surface-peach); }
 .cardStack[data-tone="butter"],
-.complete[data-tone="butter"] { --deck-tone: var(--palette-butter); }
+.complete[data-tone="butter"] { --deck-tone: var(--surface-butter); }
 
 .cardStack {
   position: relative;

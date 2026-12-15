@@ -9,7 +9,7 @@ type ActivityCardProps = {
   category?: string
   format: string
   artwork: ReactNode
-  tone: IllustrationTone
+  tone: IllustrationTone | "peach"
   favourite?: ReactNode
   status?: string
 } & (
