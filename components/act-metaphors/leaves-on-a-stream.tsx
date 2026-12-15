@@ -1,8 +1,7 @@
 "use client"
 
-import { useRef, useState, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { leavesContent } from "@/lib/act-metaphor-data"
 import { Frog, Grass, LeafShape, Stone } from "./illustrations"
 import { Metaphor, MetaphorControls } from "./metaphor"
@@ -11,11 +10,13 @@ import styles from "./metaphors.module.css"
 const leafColours = ["#e7edda", "#f7edcf", "#f5e7dc", "#e6edf0"]
 type Leaf = { id: number; thought: string }
 
-function Stream({ paused = false, flowing = false, draft, leaves = [], remove }: {
-  paused?: boolean; flowing?: boolean; draft?: string; leaves?: Leaf[]; remove?: (id: number) => void
+function Stream({ paused = false, flowing = false, dock, narration, leaves = [], remove }: {
+  paused?: boolean; flowing?: boolean; dock?: ReactNode; narration?: string; leaves?: Leaf[]; remove?: (id: number) => void
 }) {
   return (
     <div className={styles.streamStage} data-paused={paused}>
+      {narration && <p role="status" className={styles.sceneNarration}><span key={narration}>{narration}</span></p>}
+      <div className={styles.streamPicture}>
       <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" className={styles.landscape} role="img" aria-label="A gentle blue stream curves between grassy banks. A frog sits by the water.">
         <rect width="800" height="340" fill="#e7edda" />
         <path fill="#f7edcf" d="M0 112c157 28 219 13 365-26 178-47 289-44 435-14v238c-162-22-273-24-424 1-139 24-236 28-376-10Z" />
@@ -33,7 +34,6 @@ function Stream({ paused = false, flowing = false, draft, leaves = [], remove }:
         <g transform="translate(110 34) scale(.8)"><Frog /></g>
         <g fill="#fdf9ee"><circle cx="329" cy="59" r="3" /><circle cx="683" cy="45" r="4" /><circle cx="67" cy="307" r="3" /></g>
       </svg>
-      {draft && <div className={styles.draftLeaf} aria-hidden="true"><LeafShape /><span>{draft}</span></div>}
       <ul className={styles.releasedLeaves} aria-label="Released leaves">
         {leaves.map(({ id, thought }) => (
           <li key={id} className={styles.leafTrack} style={{
@@ -44,11 +44,15 @@ function Stream({ paused = false, flowing = false, draft, leaves = [], remove }:
           }}>
             <div className={styles.floatingLeaf} data-shape={id % 2}>
               <LeafShape color={leafColours[id % leafColours.length]} rounded={id % 2 === 1} />
-              <span>{thought}</span>
+              <div className={styles.thoughtBubble}>
+                <div className={styles.thoughtText} tabIndex={0} role="region" aria-label="Thought on this leaf">{thought}</div>
+              </div>
             </div>
           </li>
         ))}
       </ul>
+      {dock}
+      </div>
     </div>
   )
 }
@@ -58,7 +62,13 @@ function StreamExercise({ restart, finish }: { restart: () => void; finish: () =
   const [leaves, setLeaves] = useState<Leaf[]>([])
   const [paused, setPaused] = useState(false)
   const [lastReleased, setLastReleased] = useState(0)
-  const input = useRef<HTMLInputElement>(null)
+  const editor = useRef<HTMLDialogElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const dock = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    const dialog = editor.current
+    return () => { dialog?.close() }
+  }, [])
   const draft = thought.trim()
 
   function release() {
@@ -67,25 +77,42 @@ function StreamExercise({ restart, finish }: { restart: () => void; finish: () =
     setLastReleased(leaf.id)
     setLeaves((current) => [...current, leaf])
     setThought("")
-    input.current?.focus()
+    editor.current?.close()
+    dock.current?.focus()
   }
 
   return (
     <>
-      <Stream flowing paused={paused} draft={draft} leaves={leaves}
+      <Stream flowing paused={paused} leaves={leaves}
+        narration={paused ? "The stream is paused. You can take a moment to read the leaves." :
+          leaves.length ? leavesContent.onRelease : lastReleased ? leavesContent.during : leavesContent.beforeWriting}
+        dock={<button type="button" ref={dock} className={styles.leafDock} onClick={() => {
+          editor.current?.showModal()
+          input.current?.focus()
+        }}>
+          <LeafShape />
+          <span>Write on a leaf</span>
+        </button>}
         remove={(id) => setLeaves((current) => current.filter((leaf) => leaf.id !== id))} />
-      <form className={styles.thoughtForm} onSubmit={(event) => { event.preventDefault(); release() }}>
-        <label htmlFor="stream-thought">{leavesContent.thoughtLabel}</label>
-        <div className={styles.controls}>
-          <Input id="stream-thought" ref={input} value={thought} maxLength={160} autoComplete="off"
-            spellCheck={false} onChange={(event) => setThought(event.target.value)} aria-describedby="stream-privacy" />
-          <Button type="submit" disabled={!draft}>{leavesContent.releaseLabel}</Button>
-        </div>
-        <p id="stream-privacy" className={styles.caption}>{leavesContent.privacy} Up to 160 characters.</p>
-      </form>
-      <p className="sr-only" role="status">
-        {lastReleased > 0 && <span key={lastReleased}>Leaf released.</span>}
-      </p>
+      <dialog ref={editor} className={styles.leafDialog} aria-labelledby="stream-editor-title"
+        onClose={() => setThought("")}>
+        <form onSubmit={(event) => { event.preventDefault(); release() }}>
+          <h2 id="stream-editor-title" className="sr-only">Write on a leaf</h2>
+          <p id="stream-editor-hint" className="sr-only">{leavesContent.editorHint}</p>
+          <div className={styles.leafPaper}>
+            <LeafShape rounded />
+            <label htmlFor="stream-thought" className="sr-only">{leavesContent.thoughtLabel}</label>
+            <textarea id="stream-thought" ref={input} value={thought} maxLength={1000} autoComplete="off"
+              spellCheck={false} placeholder="Write here?" onChange={(event) => setThought(event.target.value)}
+              aria-describedby="stream-editor-hint stream-privacy" />
+          </div>
+          <p id="stream-privacy" className="sr-only">{leavesContent.privacy} Up to 1,000 characters.</p>
+          <div className={styles.controls}>
+            <Button type="button" variant="outline" onClick={() => editor.current?.close()}>Cancel</Button>
+            <Button type="submit" disabled={!draft}>{leavesContent.releaseLabel}</Button>
+          </div>
+        </form>
+      </dialog>
       <MetaphorControls paused={paused} togglePause={() => setPaused((previous) => !previous)} restart={restart} finish={finish} />
     </>
   )

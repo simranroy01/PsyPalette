@@ -14,29 +14,29 @@ export function Grass({ x, y, size = 1, flower = false }: { x: number; y: number
   </g>
 }
 
-export function Frog({ children }: { children?: ReactNode }) {
+export function Frog({ tired = false, children }: { tired?: boolean; children?: ReactNode }) {
   return <g stroke="#61775b" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <ellipse cx="61" cy="128" rx="49" ry="7" fill="#66735d" opacity=".14" stroke="none" />
     <path fill="#bfd2a8" d="M35 77c-14 13-19 32-9 43 8 12 63 11 73-2 8-10 3-29-10-43Z" />
     <path fill="#e2ead1" stroke="none" d="M44 92c-18 9-10 30 17 30s36-21 17-30Z" />
     <path fill="#c9d9b0" d="M23 52c-4-17 8-31 22-27 9 2 12 9 16 15 4-7 8-14 17-15 15-3 26 10 22 26 13 8 18 19 12 31-8 18-35 22-52 22-23 0-46-8-51-24-4-12 2-21 14-28Z" />
-    <g fill="#4b5848" stroke="none"><ellipse cx="40" cy="61" rx="3.5" ry="4.9" /><ellipse cx="81" cy="61" rx="3.5" ry="4.9" /></g>
-    <g fill="#e7b8a9" stroke="none"><ellipse cx="24" cy="72" rx="7" ry="4" /><ellipse cx="96" cy="72" rx="7" ry="4" /></g>
-    <path d="M53 72q7 8 15 0" fill="none" />
+    {tired ? <path d="M32 62q8-7 15 0m27 0q8-7 15 0" fill="none" /> :
+      <g fill="#4b5848" stroke="none"><ellipse cx="40" cy="61" rx="3.5" ry="4.9" /><ellipse cx="81" cy="61" rx="3.5" ry="4.9" /></g>}
+    <g fill={tired ? "#d89480" : "#e7b8a9"} stroke="none"><ellipse cx="24" cy="72" rx={tired ? "11" : "7"} ry={tired ? "6" : "4"} /><ellipse cx="96" cy="72" rx={tired ? "11" : "7"} ry={tired ? "6" : "4"} /></g>
+    <path d={tired ? "M53 76q7-6 15 0" : "M53 72q7 8 15 0"} fill="none" />
     {children}
   </g>
 }
 
-export function Monster({ tired = false, children }: { tired?: boolean; children?: ReactNode }) {
-  return <g stroke="#8a6d5f" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+export function Monster({ braced = false, children }: { braced?: boolean; children?: ReactNode }) {
+  return <g stroke="#626952" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <ellipse cx="69" cy="129" rx="62" ry="7" fill="#8a6d5f" opacity=".13" stroke="none" />
-    <path fill="#e9c5ac" d="M28 36Q15 13 31 11q13-1 21 19m28-2Q91 4 104 14q9 8-4 27" />
-    <path fill="#edd4bd" d="M17 87C2 59 20 36 43 28c23-8 64-8 78 14 17 26 17 69-8 80-27 13-75 10-91-5-8-8-9-18-5-30Z" />
-    <path fill="#f8ebd5" stroke="none" d="M47 86q21-13 45 1 16 11 9 31-26 10-54 1-11-18 0-33Z" />
-    {tired ? <path d="M39 62q5 4 10 0m38 0q5 4 10 0" fill="none" /> :
-      <g fill="#5a493f" stroke="none"><ellipse cx="44" cy="63" rx="3.4" ry="4.7" /><ellipse cx="92" cy="63" rx="3.4" ry="4.7" /></g>}
-    <g fill="#e6afa1" stroke="none"><ellipse cx="29" cy="75" rx="8" ry="5" /><ellipse cx="108" cy="75" rx="8" ry="5" /></g>
-    <path d="M59 74q8 8 17 0" fill="none" />
+    <path fill="#e2d6b8" d="M29 43C13 39 12 17 21 8c4 17 16 21 30 22m30-1c13-2 23-10 27-22 10 13 4 31-9 40" />
+    <path fill="#a9ac8c" d="M10 94c0-13 8-17 7-29-2-14 11-32 25-36 11-4 15-12 23-12 7 0 9 5 13 7 15-5 29 1 35 11 14 14 25 37 21 64 4 10-1 24-13 24H23c-13-1-17-17-13-29Z" />
+    <path fill="#c8c5a3" stroke="none" d="M43 88c10-13 42-17 58 1 9 9 12 18 8 30H38c-4-10-1-22 5-31Z" />
+    <path d={braced ? "m33 52 17 7m48-7-16 7" : "m33 54 17 1m48-1-16 1"} fill="none" strokeWidth="3.2" />
+    <g fill="#41483e" stroke="none"><ellipse cx="44" cy="65" rx="3.6" ry="4.4" /><ellipse cx="91" cy="65" rx="3.6" ry="4.4" /></g>
+    <path d={braced ? "M58 81q10-7 20 0" : "M58 79q10 2 20 0"} fill="none" strokeWidth="2.6" />
     {children}
   </g>
 }

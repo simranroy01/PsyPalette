@@ -64,19 +64,77 @@
   to { transform: translateX(14px); opacity: .85; }
 }
 
-.thoughtForm {
+.leafDock {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 5% 3%;
   display: grid;
-  gap: var(--space-2);
-}
-
-.thoughtForm > label {
-  font-weight: 800;
-}
-
-.thoughtForm input {
-  flex: 1 1 12rem;
+  place-items: center;
+  padding: .4rem .9rem .65rem;
   min-block-size: var(--control-size);
-  background: var(--card);
+  inline-size: 9.25rem;
+  color: #304739;
+  font-weight: 800;
+  font-size: var(--text-sm);
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.leafDock svg,
+.leafPaper > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -1;
+}
+
+.leafDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(38rem, calc(100% - 1rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: .5rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+}
+
+.leafDialog::backdrop {
+  background: #283d30a6;
+}
+
+.leafDialog form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.leafDialog .controls {
+  justify-content: center;
+}
+
+.leafPaper {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 14rem;
+  padding: 4.25rem 30% 3.75rem 24%;
+}
+
+.leafPaper textarea {
+  display: block;
+  inline-size: 100%;
+  block-size: 6rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  resize: none;
+  background: #fffdf73b;
+  color: #304739;
+}
+
+.leafPaper textarea:focus-visible {
+  outline-offset: -2px;
 }
 
 .caption {
@@ -84,7 +142,28 @@
   font-size: var(--text-sm);
 }
 
-.draftLeaf,
+.sceneNarration {
+  position: relative;
+  z-index: 1;
+  border-block-end: 1px solid var(--hero-border);
+  background: var(--surface-sage);
+  color: var(--foreground);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.sceneNarration > span {
+  display: block;
+  padding: var(--space-4) clamp(.9rem, 3vw, 1.6rem);
+  border-inline-start: .3rem solid var(--ring);
+}
+
+.streamPicture {
+  position: relative;
+}
+
 .floatingLeaf {
   position: relative;
   display: grid;
@@ -102,13 +181,6 @@
   text-align: center;
 }
 
-.draftLeaf {
-  position: absolute;
-  z-index: 1;
-  inset: auto auto 4% 2%;
-}
-
-.draftLeaf svg,
 .floatingLeaf svg {
   position: absolute;
   z-index: -1;
@@ -118,12 +190,43 @@
   overflow: visible;
 }
 
-.draftLeaf span,
-.floatingLeaf span {
-  max-inline-size: 90%;
-  padding: .12rem .35rem;
-  border-radius: .7rem;
-  background: #fffdf7d9;
+.thoughtBubble {
+  position: absolute;
+  inset: auto auto calc(100% - .15rem) 50%;
+  translate: max(-50%, -3.5rem) 0;
+  inline-size: max-content;
+  max-inline-size: min(16rem, 55vw);
+  border: 1px solid #b1bda6;
+  border-radius: .9rem;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  pointer-events: auto;
+}
+
+.thoughtBubble::after {
+  position: absolute;
+  inset: auto auto -.31rem min(48%, 3.1rem);
+  inline-size: .58rem;
+  block-size: .58rem;
+  rotate: 45deg;
+  border-inline-end: 1px solid #b1bda6;
+  border-block-end: 1px solid #b1bda6;
+  background: var(--card);
+  content: "";
+}
+
+.thoughtText {
+  max-block-size: min(7rem, 24vh);
+  overflow: auto;
+  padding: .4rem .65rem;
+  border-radius: inherit;
+  text-align: start;
+  font-weight: 650;
+}
+
+.leafTrack:has(.thoughtBubble:is(:hover, :focus-within)),
+.leafTrack:has(.thoughtBubble:is(:hover, :focus-within)) .floatingLeaf {
+  animation-play-state: paused;
 }
 
 .releasedLeaves {
@@ -169,6 +272,76 @@
   user-select: none;
 }
 
+.tugPicture {
+  position: relative;
+}
+
+.flowerAction {
+  position: absolute;
+  inset: 54% auto auto max(.35rem, 6%);
+}
+
+.sceneActions {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-peach);
+}
+
+.tugChoices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  padding-inline: clamp(0rem, 5vw, 4.5rem);
+}
+
+.pullChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pullChoices button,
+.dropChoice {
+  min-block-size: var(--control-size);
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.tugChoices .dropChoice,
+.flowerAction > button {
+  min-block-size: 3.125rem;
+  padding-inline: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--ring);
+  font-size: var(--text-body);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sceneNarration > span {
+    animation: narration-highlight 1.6s var(--ease-soft) both;
+  }
+
+  .flowerAction > button {
+    animation: story-action-pulse 1.6s ease-in-out 3;
+  }
+
+  .dropChoice[data-prompt="true"] {
+    animation: story-action-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes narration-highlight {
+  0%, 100% { background: transparent; }
+  27% { background: var(--surface-butter); }
+}
+
+@keyframes story-action-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 .32rem color-mix(in srgb, var(--ring) 30%, transparent); }
+}
+
 .frogPose,
 .monsterPose {
   transform-box: fill-box;
@@ -188,8 +361,34 @@
   transform: translateX(-18px);
 }
 
-.rope {
-  transition: d 520ms var(--ease-soft);
+.frogHeave,
+.monsterHeave {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tugStage[data-pulling="true"] .frogHeave {
+    animation: heave 1s ease-in-out infinite alternate;
+  }
+
+  .tugStage[data-pulling="true"] .monsterHeave {
+    animation: heave 1s ease-in-out infinite alternate-reverse;
+  }
+
+  .tugStage[data-pulling="true"] .ropeTwist {
+    animation: rope-tension 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes heave {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes rope-tension {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 7; }
 }
 
 .wateringCan,
@@ -211,7 +410,7 @@
   animation-play-state: paused;
 }
 
-.tugStage[data-paused="true"] :is(.frogPose, .monsterPose, .rope) {
+.tugStage[data-paused="true"] :is(.frogPose, .monsterPose) {
   transition: none;
 }
 
@@ -241,14 +440,21 @@
     min-block-size: 13.5rem;
   }
 
-  .draftLeaf,
   .floatingLeaf {
     inline-size: min(43vw, 10rem);
     line-height: 1.15;
   }
 
   .leafTrack {
-    inset-block-start: calc(var(--leaf-lane) - 5%);
+    inset-block-start: calc(var(--leaf-lane) + 5%);
+  }
+
+  .thoughtText {
+    max-block-size: 5rem;
+  }
+
+  .flowerAction {
+    inset-block-start: 44%;
   }
 }
 
@@ -262,19 +468,13 @@
   }
 
   .frogPose,
-  .monsterPose,
-  .rope {
+  .monsterPose {
     transition: none;
   }
 
-  .draftLeaf,
   .releasedLeaves,
   .leafTrack {
     position: static;
-  }
-
-  .draftLeaf {
-    margin: var(--space-2);
   }
 
   .releasedLeaves:not(:empty) {
@@ -288,7 +488,20 @@
     pointer-events: auto;
   }
 
+  .leafDock {
+    position: relative;
+    inset: auto;
+    margin: var(--space-2);
+  }
+
   .floatingLeaf {
     translate: 0;
+  }
+
+  .thoughtBubble {
+    position: relative;
+    inset: auto;
+    translate: 0;
+    inline-size: min(17rem, 65vw);
   }
 }
