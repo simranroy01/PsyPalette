@@ -89,7 +89,7 @@ export function FlashcardPlayer({ deck, cards, onChooseDeck }: PlayerProps) {
         </>
       ) : (
         <div className={styles.complete} data-tone={deck.tone}>
-          <Image {...deck.cover} alt="" sizes="150px" />
+          {deck.cover && <Image {...deck.cover} alt="" sizes="150px" />}
           <h3 ref={completeHeading} tabIndex={-1}>Deck complete</h3>
           <p>You reached the end of {deck.title}.</p>
           <Button type="button" onClick={restart}>Review again</Button>

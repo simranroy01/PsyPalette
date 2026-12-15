@@ -13,6 +13,7 @@ export type Activity = {
   mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster"
   featured: boolean
   demonstration: boolean
+  draft?: boolean
 } & (
   | { availability: "available"; route: `/activities/${string}` }
   | { availability: "planned"; route: null }
@@ -62,6 +63,24 @@ export const flashcards = {
   resourceType: "flashcards",
   mascot: "cat",
 } as const satisfies Activity
+
+export const traumaResponses = {
+  id: "trauma-responses",
+  title: "Trauma Responses",
+  category: "General Tools",
+  format: "Flashcard collection",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/flashcards/trauma-responses",
+  featured: true,
+  demonstration: false,
+  draft: true,
+  description: "24 client-supplied cards across Fight, Flight, Freeze, Fawn, Flood and Flop.",
+  resourceType: "flashcards",
+  mascot: "cat",
+} as const satisfies Activity
+
+export const showTraumaDraft = process.env.NODE_ENV === "development"
 
 export const sortingStudio = {
   id: "sorting-layout",
@@ -127,6 +146,7 @@ export const tugOfWarWithAMonster = {
 export const activities: readonly Activity[] = [
   emotionExplorer,
   flashcards,
+  ...(showTraumaDraft ? [traumaResponses] : []),
   animatedStoriesActivity,
   sortingStudio,
   mappingStudio,

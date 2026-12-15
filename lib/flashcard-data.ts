@@ -7,6 +7,7 @@ export type Flashcard = {
   front: string
   back: string
   artwork?: FlashcardArtwork
+  faces?: { front: FlashcardArtwork; back: FlashcardArtwork }
 }
 
 export type FlashcardDeck = {
@@ -14,8 +15,8 @@ export type FlashcardDeck = {
   title: string
   description: string
   tone: IllustrationTone
-  cover: FlashcardArtwork
-  status: "demo" | "available" | "planned"
+  cover?: FlashcardArtwork
+  status: "demo" | "available" | "planned" | "draft"
 }
 
 const artwork = (name: string): FlashcardArtwork => ({

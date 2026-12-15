@@ -48,3 +48,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Client-supplied reference used locally to generate the draft review assets.
+/references/Trauma-Response-Flashcards.pdf

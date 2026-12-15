@@ -1,0 +1,386 @@
+[
+  {
+    "id": "fight-01",
+    "category": "fight",
+    "front": {
+      "file": "fight-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fight\nResponse\n\nWhen your body says, “Stand tall,\ndefend yourself.” It shows up as anger,\n\ncontrol, or pushing back."
+    },
+    "back": {
+      "file": "fight-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Step Away & Pause\n\nIf possible, excuse yourself with a calm\nphrase: “I need a moment.” \nStep into another room, or even just turn\naway for 1 minute. \nTake deep breaths, drink water, or shake\nout your body before returning.\n\nHow it works: Anger urges us to act fast and\naggressively. Taking a pause interrupts the\nautomatic fight reaction, giving your prefrontal\ncortex (the thinking brain) time to come back\nonline."
+    }
+  },
+  {
+    "id": "fight-02",
+    "category": "fight",
+    "front": {
+      "file": "fight-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fight\nResponse\n\nWhen your body says, “Stand tall,\ndefend yourself.” It shows up as anger,\n\ncontrol, or pushing back."
+    },
+    "back": {
+      "file": "fight-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "WALL PUSH RELEASE\n\nStand facing a wall. \nPlace palms firmly against it and push\nas hard as you can for 10 seconds.\n Exhale and release. \nRepeat 2–3 times.\n\nWhy it helps: Gives the body a safe way\n\nto discharge fight energy by using\n\nisometric muscle activation."
+    }
+  },
+  {
+    "id": "fight-03",
+    "category": "fight",
+    "front": {
+      "file": "fight-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fight\nResponse\n\nWhen your body says, “Stand tall,\n\ndefend yourself.” It shows up as\n\nanger, control, or pushing back."
+    },
+    "back": {
+      "file": "fight-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "WRIST TEMPERATURE RESET\n\nRun your inner wrists under cool\nwater for 30–60 seconds, or press a\nchilled cloth/ice pack gently against\nthem. \nFocus on the temperature shift and\nimagine the coolness flowing up into\nyour body and calming your mind.\nWhy it helps: The inner wrist has many\n\nblood vessels close to the surface.\n\nCooling this area lowers body\ntemperature and calms the nervous\nsystem, helping anger intensity drop\n\nfaster."
+    }
+  },
+  {
+    "id": "fight-04",
+    "category": "fight",
+    "front": {
+      "file": "fight-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fight\nResponse\n\nWhen your body says, “Stand tall,\n\ndefend yourself.” It shows up as\n\nanger, control, or pushing back."
+    },
+    "back": {
+      "file": "fight-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "ZOOM OUT” PERSPECTIVE\n\nImagine the conflict as if you were an\noutsider watching it from a distance.\n\nAsk: “How important will this be in a\nweek, month, or year?”\n\nWhy it helps: Anger narrows attention.\n\nCognitive reappraisal (“zooming out”)\nactivates the prefrontal cortex, reducing\n\nintensity."
+    }
+  },
+  {
+    "id": "flight-01",
+    "category": "flight",
+    "front": {
+      "file": "flight-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flight\nResponse\n\nWhen your body says, “Run,\nescape, get out fast.” It feels like\nrestlessness, anxiety, or needing\n\nto leave."
+    },
+    "back": {
+      "file": "flight-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Mini Exposure Step\n\nBreak the situation into steps. \nExample: If avoiding a conversation, start\nwith sending a short text instead of\nmeeting face-to-face. \nCelebrate each small step.\n\nHow it works: Avoidance reinforces fear. Taking\na small, manageable step toward the situation\nretrains the nervous system to tolerate staying."
+    }
+  },
+  {
+    "id": "flight-02",
+    "category": "flight",
+    "front": {
+      "file": "flight-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flight\nResponse\n\nWhen your body says, “Run,\nescape, get out fast.” It feels like\nrestlessness, anxiety, or needing\n\nto leave."
+    },
+    "back": {
+      "file": "flight-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "“ZOOM IN” AWARENESS\n\nChoose one neutral thing around you; a\nchair, a picture frame, a cup. \nStudy it carefully: its shape, color,\npatterns. \nStay focused until the urge to run\nlessens.\n\nWhy it helps: The flight response narrows\n\nattention to danger signals. Redirecting\n\nawareness to neutral details helps\n\nregulate and calm."
+    }
+  },
+  {
+    "id": "flight-03",
+    "category": "flight",
+    "front": {
+      "file": "flight-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flight\nResponse\n\nWhen your body says, “Run,\nescape, get out fast.” It feels like\nrestlessness, anxiety, or needing\n\nto leave."
+    },
+    "back": {
+      "file": "flight-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "LONGER EXHALE\n\nInhale through your nose for 4 →.\n Exhale slowly through your mouth for\n6–8. \nRepeat 5–10 cycles, focusing on the\nrelease.\n\nWhy it helps: The flight response makes\n\nbreathing shallow. Extending the exhale\nactivates the parasympathetic system and\n\nsignals safety."
+    }
+  },
+  {
+    "id": "flight-04",
+    "category": "flight",
+    "front": {
+      "file": "flight-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flight\nResponse\n\nWhen your body says, “Run,\nescape, get out fast.” It feels like\nrestlessness, anxiety, or needing\n\nto leave."
+    },
+    "back": {
+      "file": "flight-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "FUTURE ANCHOR\n\nVISUALIZATION\n\nImagine yourself one hour later, calm and\nsafe. \nPicture what you’ll be doing, how you’ll\nfeel. \nStay with the image until the urgency\nsoftens.\n\nWhy it helps: Flight response is stuck in fear\nof “right now.” Visualizing a safe, calm future\n\nmoment brings hope and lowers activation."
+    }
+  },
+  {
+    "id": "freeze-01",
+    "category": "freeze",
+    "front": {
+      "file": "freeze-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Freeze\nResponse\n\nWhen your body says, “Stay still,\n\ndon’t move, maybe danger will\n\npass.” You feel stuck, blank, or\n\nunable to act."
+    },
+    "back": {
+      "file": "freeze-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Wiggle & Stretch\n\nReset\n\nStart small; wiggle your fingers and\ntoes. \nThen roll your shoulders or stretch your\narms overhead. \nNotice the warmth returning to your\nbody.\n\nHow it works: Gentle, small body movements\nreawaken muscles and signal safety to the\nnervous system, breaking paralysis."
+    }
+  },
+  {
+    "id": "freeze-02",
+    "category": "freeze",
+    "front": {
+      "file": "freeze-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Freeze\nResponse\n\nWhen your body says, “Stay still,\n\ndon’t move, maybe danger will\n\npass.” You feel stuck, blank, or\n\nunable to act."
+    },
+    "back": {
+      "file": "freeze-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "HUMMING VIBRATION\n\nHum a low, steady note or sing a\nsoothing song.\n Place your hand on your chest and feel\nthe vibration.\n Continue for 2–3 minutes.\n\nWhy it helps: Vibration activates the\n\nvagus nerve and helps regulate the\nnervous system, bringing you out of freeze."
+    }
+  },
+  {
+    "id": "freeze-03",
+    "category": "freeze",
+    "front": {
+      "file": "freeze-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Freeze\nResponse\n\nWhen your body says, “Stay still,\n\ndon’t move, maybe danger will\n\npass.” You feel stuck, blank, or\n\nunable to act."
+    },
+    "back": {
+      "file": "freeze-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "“ONE SMALL ACTION” RULE\n\nPick one simple task: sip water, stand\nup, write a single word. \nRemind yourself: “Doing one thing is\nenough to get unstuck.”\n\nWhy it helps: Freeze feels like “I can’t do\n\nanything.” Choosing one micro-action\nbuilds agency and reactivates executive\n\nfunctioning."
+    }
+  },
+  {
+    "id": "freeze-04",
+    "category": "freeze",
+    "front": {
+      "file": "freeze-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Freeze\nResponse\n\nWhen your body says, “Stay still,\n\ndon’t move, maybe danger will\n\npass.” You feel stuck, blank, or\n\nunable to act."
+    },
+    "back": {
+      "file": "freeze-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "GROUNDING TOUCH\n\nPress your feet firmly into the floor.\n Rub your palms together until warm.\n Place your hands on your thighs and feel\nthe contact.\n\nWhy it helps: Physical sensation interrupts\nfreeze response by sending signals of safety\n\nand presence to the brain."
+    }
+  },
+  {
+    "id": "fawn-01",
+    "category": "fawn",
+    "front": {
+      "file": "fawn-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fawn\nResponse\n\nWhen your body says, “Keep the\n\npeace, make them happy.” You\npeople-please, over-apologize, or\n\nagree to avoid conflict."
+    },
+    "back": {
+      "file": "fawn-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Hand-to-Heart\n\nBreathing\n\nPlace one hand on your chest and the\nother on your belly. \nInhale slowly through your nose, feeling\nyour hands rise. \nExhale fully through your mouth, letting\nyour shoulders drop. \nAs you breathe, silently repeat: “I am\nallowed to take up space.”\n\nHow it works:  Self-touch activates oxytocin and\ncalms the threat system, while slow breathing\nregulates the nervous system. It reminds you: “I\nam safe, my needs matter.”"
+    }
+  },
+  {
+    "id": "fawn-02",
+    "category": "fawn",
+    "front": {
+      "file": "fawn-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fawn\nResponse\n\nWhen your body says, “Keep the\n\npeace, make them happy.” You\npeople-please, over-apologize, or\n\nagree to avoid conflict."
+    },
+    "back": {
+      "file": "fawn-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "BOUNDARY SCRIPT PRACTICE\n\nWrite down 2–3 short scripts (e.g.,\n“That doesn’t work for me,” “I’ll think\nabout it”). \nPractice saying them aloud daily until\nthey feel natural.\n\nWhy it helps: \nRehearsing assertive phrases reduces\nanxiety about conflict by building “muscle\n\nmemory” for saying no."
+    }
+  },
+  {
+    "id": "fawn-03",
+    "category": "fawn",
+    "front": {
+      "file": "fawn-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fawn\nResponse\n\nWhen your body says, “Keep the\n\npeace, make them happy.” You\npeople-please, over-apologize, or\n\nagree to avoid conflict."
+    },
+    "back": {
+      "file": "fawn-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "“THREE-SECOND PAUSE”\n\nBefore saying “yes,” silently count to\n3.\n Ask yourself: “Do I want this, or am I\nafraid to upset someone?”\n Only answer after checking in.\n\nWhy it helps: People-pleasing is\nautomatic. Pausing creates a gap for\nconscious choice, engaging the prefrontal\n\ncortex instead of autopilot."
+    }
+  },
+  {
+    "id": "fawn-04",
+    "category": "fawn",
+    "front": {
+      "file": "fawn-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Fawn\nResponse\n\nWhen your body says, “Keep the\n\npeace, make them happy.” You\npeople-please, over-apologize, or\n\nagree to avoid conflict."
+    },
+    "back": {
+      "file": "fawn-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "SAFE BODY POSTURE\n\nWhen tempted to fawn, pause, roll your\nshoulders back, and place feet firmly on the\nground. \nLift your chin gently and take a slow breath.\n Feel how your body shifts from shrinking to\nsolid and supported.\n\nWhy it helps: Slumping or shrinking makes the\nbody feel small and submissive, reinforcing the\n\nfawn response. Upright posture with open\nshoulders signals confidence to the nervous\n\nsystem, reducing submissive behaviors."
+    }
+  },
+  {
+    "id": "flood-01",
+    "category": "flood",
+    "front": {
+      "file": "flood-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flood\nResponse\n\nWhen your body says, “Too\nmuch, too fast.” Emotions pour in\n\nall at once, leaving you\n\noverwhelmed."
+    },
+    "back": {
+      "file": "flood-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "write and tear\n\nGrab a sheet of paper and write freely...\nno censoring, just let the overwhelm spill\nout. \nWhen you’re done, rip the paper into\nsmall pieces and throw it away. \nNotice the shift as your body feels\nlighter.\n\nHow it works:  Overwhelm builds when\nemotions stay bottled up. Writing them down\ngets them out of your head, and tearing the\npaper signals release to the brain."
+    }
+  },
+  {
+    "id": "flood-02",
+    "category": "flood",
+    "front": {
+      "file": "flood-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flood\nResponse\n\nWhen your body says, “Too\nmuch, too fast.” Emotions pour in\n\nall at once, leaving you\n\noverwhelmed."
+    },
+    "back": {
+      "file": "flood-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "TITRATION PRACTICE\n\nClose your eyes and notice the\noverwhelming feeling for about 10\nseconds. Then gently redirect your focus\nto a neutral detail: the color of the wall,\nthe sound in the room, or your feet on\nthe floor.\n Keep alternating back and forth until the\nemotion feels less intense.\n\nHow it works:  In somatic therapy, titration means\ntaking feelings in small, manageable doses. By\ndipping into the emotion briefly, then shifting\nattention to something neutral, the brain learns it\ncan handle the wave without being swallowed by\nit."
+    }
+  },
+  {
+    "id": "flood-03",
+    "category": "flood",
+    "front": {
+      "file": "flood-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flood\nResponse\n\nWhen your body says, “Too\nmuch, too fast.” Emotions pour in\n\nall at once, leaving you\n\noverwhelmed."
+    },
+    "back": {
+      "file": "flood-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "SHAKE IT OUT\n\nStand up and gently shake out your\narms, legs, shoulders, and torso. \nLet the movement be loose, even\nplayful. \nYou can bounce on your heels or wiggle\nlike you’re shaking water off.\n Continue for 1–2 minutes, then pause\nand notice how your body feels lighter.\n\nWhy it helps: Overwhelm can trap stress in\n\nthe body. Shaking activates the\nparasympathetic reset and helps discharge\n\nexcess energy."
+    }
+  },
+  {
+    "id": "flood-04",
+    "category": "flood",
+    "front": {
+      "file": "flood-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flood\nResponse\n\nWhen your body says, “Too\nmuch, too fast.” Emotions pour in\n\nall at once, leaving you\n\noverwhelmed."
+    },
+    "back": {
+      "file": "flood-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "BREATHE COUNTING\n\nInhale gently and count “one.” \nExhale slowly and count “two.” Continue up\nto 10, then restart. \nIf your mind wanders, simply begin again,\nletting the count bring you back to calm.\n\nWhy it helps:  During flooding, thoughts spin\n\nfast and the body feels out of control.\nCounting each breath anchors the mind,\ngiving it a simple task that interrupts spirals.\nSlow breathing activates the parasympathetic\n\nnervous system, lowering heart rate and\n\ncalming overwhelm."
+    }
+  },
+  {
+    "id": "flop-01",
+    "category": "flop",
+    "front": {
+      "file": "flop-01-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flop\nResponse\n\nWhen your body says, “Shut\ndown, conserve energy.” You go\n\nlimp, tired, or powerless. Also\n\nknown as collapse/submit."
+    },
+    "back": {
+      "file": "flop-01-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "warmth wrap\n\nWrap yourself in a soft blanket, sip\nwarm tea, or hold a heated pack close.\n As the warmth spreads, notice how your\nbody feels supported, safe, and more\nawake.\n\nHow it works:  Shutdown often leaves the body\ncold or numb. Warmth restores circulation and\nreassures the nervous system. The comfort of\nheat also mimics being cared for, which soothes\nthe nervous system."
+    }
+  },
+  {
+    "id": "flop-02",
+    "category": "flop",
+    "front": {
+      "file": "flop-02-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flop\nResponse\n\nWhen your body says, “Shut\ndown, conserve energy.” You go\n\nlimp, tired, or powerless. Also\n\nknown as collapse/submit."
+    },
+    "back": {
+      "file": "flop-02-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "TOUCH RESET\n\nRub lotion into your hands, press your\npalms together, or gently massage your\narms or calves. \nApply steady, even pressure and notice\nthe warmth and sensation returning.\n\nHow it works: Steady, gentle pressure sends\nclear signals through the skin and muscles,\nwaking up the nervous system and improving\ncirculation. It reminds your body where it begins\nand ends, helping you feel present and safe\nagain."
+    }
+  },
+  {
+    "id": "flop-03",
+    "category": "flop",
+    "front": {
+      "file": "flop-03-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flop\nResponse\n\nWhen your body says, “Shut\ndown, conserve energy.” You go\n\nlimp, tired, or powerless. Also\n\nknown as collapse/submit."
+    },
+    "back": {
+      "file": "flop-03-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "POSTURE LIFT\n\nImagine you’re wearing a delicate crown\non your head.\n To keep it from slipping, sit tall, roll your\nshoulders back, and place both feet flat\non the ground. \nTake a slow breath, holding your crown\nsteady.\n\nWhy it helps: During flop, the body folds\ninward like it’s bracing for defeat. Expanding\n\nthe chest and lifting the spine reverses this\nmessage. Upright posture improves oxygen\n\nflow and gently reawakens energy."
+    }
+  },
+  {
+    "id": "flop-04",
+    "category": "flop",
+    "front": {
+      "file": "flop-04-front.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "Flop\nResponse\n\nWhen your body says, “Shut\ndown, conserve energy.” You go\n\nlimp, tired, or powerless. Also\n\nknown as collapse/submit."
+    },
+    "back": {
+      "file": "flop-04-back.webp",
+      "width": 806,
+      "height": 1185,
+      "text": "REST AND RECHARGE\n\nClose your eyes and rest for 5 minutes.\nPlace one hand over your chest or belly. \nAs you breathe slowly, imagine your body\nas a battery being refilled with steady\nenergy, bar by bar, with each inhale.\n\nWhy it helps:   In flop, the body enters dorsal\nvagal shutdown; energy drains (like an empty\n\nbattery), heart rate slows, and you feel\nempty. Brief rest plus calming imagery helps\n\nthe nervous system conserve energy and\n\ngently recharge."
+    }
+  }
+]
