@@ -1,4 +1,7 @@
 .banner {
+  display: grid;
+  align-items: center;
+  gap: .75rem;
   margin-block-end: var(--space-4);
   border-radius: var(--radius-3xl);
   background: var(--surface-sage);
@@ -8,7 +11,7 @@
 
 .greeting h1 {
   font-family: var(--heading-font);
-  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  font-size: 1.625rem;
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -.04em;
@@ -17,10 +20,6 @@
 .intro {
   margin-block-start: .3rem;
   color: var(--muted-foreground);
-}
-
-.quote {
-  margin-block-start: .7rem;
 }
 
 .quote h2 {
@@ -39,6 +38,16 @@
 
 .quote blockquote::before { content: open-quote; }
 .quote blockquote::after { content: close-quote; }
+
+@media (width >= 48rem) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 4vw, 4.5rem);
+    min-block-size: 7.5rem;
+  }
+
+  .greeting h1 { font-size: clamp(1.75rem, 2.5vw, 2rem); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .greeting { animation: reveal 360ms var(--ease-soft) both; }
