@@ -72,6 +72,7 @@ export const traumaResponses = {
 } as const
 
 export const showTraumaDraft = process.env.NODE_ENV === "development"
+  || process.env.NEXT_PUBLIC_PSYPALETTE_TRAUMA_PREVIEW === "true"
 
 export const sortingStudio = {
   id: "sorting-layout",

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+import { showTraumaDraft } from "@/lib/activity-catalog"
 
 const faceName = /^(fight|flight|freeze|fawn|flood|flop)-0[1-4]-(front|back)\.webp$/
 
 export async function GET(_request: Request, { params }: { params: Promise<{ face: string }> }) {
-  if (process.env.NODE_ENV !== "development") return new Response(null, { status: 404 })
+  if (!showTraumaDraft) return new Response(null, { status: 404 })
 
   const { face } = await params
   if (!faceName.test(face)) return new Response(null, { status: 404 })

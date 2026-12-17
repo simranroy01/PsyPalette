@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/activities/flashcards/trauma-responses/faces/\\[face\\]": [
+      "./content/flashcards/trauma-responses/*.webp",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

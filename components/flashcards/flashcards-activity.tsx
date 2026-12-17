@@ -100,7 +100,7 @@ export function FlashcardsActivity({ collection }: { collection?: DraftCollectio
             tone={traumaResponses.tone} href={traumaResponses.route} status="Draft · therapist review"
             artwork={<PaletteMascot kind="cat" prop="cards" scene />} />
         </div>
-      ) : <p className={styles.intro}>No flashcard collections are available yet.</p>}
+      ) : <p className={styles.intro}>The Trauma Responses collection is currently in therapist review.</p>}
     </section>
   )
 }
