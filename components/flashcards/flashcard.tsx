@@ -6,13 +6,15 @@ import styles from "./flashcards.module.css"
 
 type FlashcardProps = {
   card: FlashcardData
+  previousCard?: FlashcardData
+  nextCard?: FlashcardData
   tone: FlashcardDeck["tone"]
   flipped: boolean
   onFlip: () => void
   onMove: (step: -1 | 1) => void
 }
 
-export function Flashcard({ card, tone, flipped, onFlip, onMove }: FlashcardProps) {
+export function Flashcard({ card, previousCard, nextCard, tone, flipped, onFlip, onMove }: FlashcardProps) {
   const descriptionId = useId()
   const readingTitle = useId()
   const reading = useRef<HTMLDialogElement>(null)
@@ -37,29 +39,31 @@ export function Flashcard({ card, tone, flipped, onFlip, onMove }: FlashcardProp
           }
         }}
       >
-        <span className={styles.cardTurn} key={card.id} data-flipped={flipped} aria-hidden="true">
-          {card.faces ? (
-            <>
-              <span className={styles.front}><Image {...card.faces.front} alt="" unoptimized /></span>
-              <span className={styles.back}><Image {...card.faces.back} alt="" unoptimized /></span>
-            </>
-          ) : (
-            <>
-              <span className={styles.front}>
-                <span className={styles.faceLabel}>Front</span>
-                {card.artwork && <Image {...card.artwork} alt="" sizes="(max-width: 600px) 128px, 190px" />}
-                <span className={styles.cardTitle}>{card.front}</span>
-                <span className={styles.flipHint}>Show back</span>
-              </span>
-              <span className={styles.back}>
-                <span className={styles.faceLabel}>Back</span>
-                <span className={styles.cardTitle}>{card.front}</span>
-                <span className={styles.cardText}>{card.back}</span>
-                <span className={styles.flipHint}>Show front</span>
-              </span>
-            </>
-          )}
-        </span>
+        {card.faces ? [previousCard, card, nextCard].map((entry) => {
+          if (!entry?.faces) return null
+          const active = entry.id === card.id
+          return (
+            <span className={styles.cardTurn} key={entry.id} hidden={!active} data-flipped={active && flipped} aria-hidden="true">
+              <span className={styles.front}><Image {...entry.faces.front} alt="" loading="eager" unoptimized /></span>
+              <span className={styles.back}><Image {...entry.faces.back} alt="" loading="eager" unoptimized /></span>
+            </span>
+          )
+        }) : (
+          <span className={styles.cardTurn} key={card.id} data-flipped={flipped} aria-hidden="true">
+            <span className={styles.front}>
+              <span className={styles.faceLabel}>Front</span>
+              {card.artwork && <Image {...card.artwork} alt="" sizes="(max-width: 600px) 128px, 190px" />}
+              <span className={styles.cardTitle}>{card.front}</span>
+              <span className={styles.flipHint}>Show back</span>
+            </span>
+            <span className={styles.back}>
+              <span className={styles.faceLabel}>Back</span>
+              <span className={styles.cardTitle}>{card.front}</span>
+              <span className={styles.cardText}>{card.back}</span>
+              <span className={styles.flipHint}>Show front</span>
+            </span>
+          </span>
+        )}
       </button>
       <p className="sr-only" id={descriptionId} role="status">
         {card.faces ? `${flipped ? "Back" : "Front"}. ${faceText}` :

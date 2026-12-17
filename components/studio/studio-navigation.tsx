@@ -54,6 +54,7 @@ export function StudioNavigation() {
               }>{label}</NavigationLink>
             </li>
           ))}
+          <li><NavigationLink href="/login" onNavigate={close}>Sign in</NavigationLink></li>
         </ul>
         <div role="group" aria-labelledby="resource-library-nav">
           <p id="resource-library-nav" className={styles.navLabel}>Resource Library</p>

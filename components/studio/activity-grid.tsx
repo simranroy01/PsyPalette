@@ -24,7 +24,7 @@ export function ActivityGrid({ activities }: { activities: readonly Activity[] }
               format={activity.description}
               tone={activity.tone}
               href={activity.route ?? undefined}
-              status={activity.draft ? "Draft · therapist review" : activity.route
+              status={activity.route
                 ? (activity.demonstration ? "Playable demo" : "Available")
                 : (activity.demonstration ? "Layout demo" : "Coming soon")}
               artwork={<ActivityArtwork mascot={activity.mascot} />}

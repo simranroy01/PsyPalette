@@ -67,23 +67,27 @@ export function FlashcardPlayer({ deck, cards, onChooseDeck }: PlayerProps) {
             <span>Card {run.index + 1} of {run.order.length}</span>
             <progress className="studio-progress" aria-label="Position in deck" value={run.index + 1} max={run.order.length} />
           </div>
-          <Flashcard
-            card={current}
-            tone={deck.tone}
-            flipped={run.flipped}
-            onFlip={() => setRun((previous) => ({ ...previous, flipped: !previous.flipped }))}
-            onMove={move}
-          />
-          <div className={styles.controls}>
-            <div className={styles.stepControls}>
-              <Button type="button" variant="outline" disabled={run.index === 0} onClick={() => move(-1)}>Previous</Button>
-              <Button type="button" onClick={() => move(1)}>
-                {run.index === run.order.length - 1 ? "Finish deck" : "Next card"}
-              </Button>
-            </div>
-            <div className={styles.deckControls}>
-              <Button type="button" variant="ghost" disabled={run.order.length < 2} onClick={shuffle}>Shuffle deck</Button>
-              <Button type="button" variant="ghost" onClick={restart}>Restart deck</Button>
+          <div className={styles.playArea}>
+            <Flashcard
+              card={current}
+              previousCard={run.order[run.index - 1]}
+              nextCard={run.order[run.index + 1]}
+              tone={deck.tone}
+              flipped={run.flipped}
+              onFlip={() => setRun((previous) => ({ ...previous, flipped: !previous.flipped }))}
+              onMove={move}
+            />
+            <div className={styles.controls}>
+              <div className={styles.stepControls}>
+                <Button type="button" variant="outline" disabled={run.index === 0} onClick={() => move(-1)}>Previous</Button>
+                <Button type="button" onClick={() => move(1)}>
+                  {run.index === run.order.length - 1 ? "Finish deck" : "Next card"}
+                </Button>
+              </div>
+              <div className={styles.deckControls}>
+                <Button type="button" variant="ghost" disabled={run.order.length < 2} onClick={shuffle}>Shuffle deck</Button>
+                <Button type="button" variant="ghost" onClick={restart}>Restart deck</Button>
+              </div>
             </div>
           </div>
         </>

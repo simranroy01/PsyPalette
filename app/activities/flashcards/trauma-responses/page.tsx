@@ -10,7 +10,13 @@ export const metadata: Metadata = {
 
 export default async function TraumaResponsesPage() {
   if (!showTraumaDraft) notFound()
-  const { traumaDecks, traumaCardsByDeck } = await import("@/lib/trauma-flashcard-data")
+  const { allTraumaResponsesDeckId, traumaDecks, traumaCardsByDeck } = await import("@/lib/trauma-flashcard-data")
 
-  return <FlashcardsActivity key={traumaResponses.id} collection={{ decks: traumaDecks, cardsByDeck: traumaCardsByDeck }} />
+  return (
+    <FlashcardsActivity key={traumaResponses.id} collection={{
+      decks: traumaDecks,
+      cardsByDeck: traumaCardsByDeck,
+      defaultDeckId: allTraumaResponsesDeckId,
+    }} />
+  )
 }

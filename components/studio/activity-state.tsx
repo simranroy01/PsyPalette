@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react"
-import { getActivity } from "@/lib/activity-catalog"
+import { flashcards, getActivity, traumaResponses } from "@/lib/activity-catalog"
 
 const favouritesKey = "psypalette:favourites"
 const emptyFavourites = "[]"
@@ -21,7 +21,8 @@ function parseFavourites(snapshot: string | null): string[] {
   try {
     const ids: unknown = JSON.parse(snapshot ?? emptyFavourites)
     if (Array.isArray(ids)) {
-      return [...new Set(ids.filter((id): id is string => typeof id === "string" && Boolean(getActivity(id))))]
+      const activityIds = ids.map((id: unknown) => id === traumaResponses.id ? flashcards.id : id)
+      return [...new Set(activityIds.filter((id): id is string => typeof id === "string" && Boolean(getActivity(id))))]
     }
   } catch {
     // Ignore malformed browser storage.

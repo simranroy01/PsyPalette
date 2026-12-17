@@ -13,7 +13,6 @@ export type Activity = {
   mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster"
   featured: boolean
   demonstration: boolean
-  draft?: boolean
 } & (
   | { availability: "available"; route: `/activities/${string}` }
   | { availability: "planned"; route: null }
@@ -58,7 +57,7 @@ export const flashcards = {
   availability: "available",
   route: "/activities/flashcards",
   featured: true,
-  demonstration: true,
+  demonstration: false,
   description: "Discover one card at a time.",
   resourceType: "flashcards",
   mascot: "cat",
@@ -67,18 +66,10 @@ export const flashcards = {
 export const traumaResponses = {
   id: "trauma-responses",
   title: "Trauma Responses",
-  category: "General Tools",
-  format: "Flashcard collection",
   tone: "peach",
-  availability: "available",
   route: "/activities/flashcards/trauma-responses",
-  featured: true,
-  demonstration: false,
-  draft: true,
-  description: "24 client-supplied cards across Fight, Flight, Freeze, Fawn, Flood and Flop.",
-  resourceType: "flashcards",
-  mascot: "cat",
-} as const satisfies Activity
+  description: "Fight, Flight, Freeze, Fawn, Flood and Flop.",
+} as const
 
 export const showTraumaDraft = process.env.NODE_ENV === "development"
 
@@ -146,7 +137,6 @@ export const tugOfWarWithAMonster = {
 export const activities: readonly Activity[] = [
   emotionExplorer,
   flashcards,
-  ...(showTraumaDraft ? [traumaResponses] : []),
   animatedStoriesActivity,
   sortingStudio,
   mappingStudio,
@@ -161,6 +151,7 @@ export function getActivity(id: string) {
 export function matchesResource(activity: Activity, search: string) {
   const type = resourceTypes.find(({ id }) => id === activity.resourceType)?.label
   const approach = approaches.find(({ id }) => id === activity.category)?.label
-  return [activity.title, activity.description, activity.category, approach, type, activity.format]
+  const collection = showTraumaDraft && activity.id === flashcards.id ? traumaResponses : undefined
+  return [activity.title, activity.description, activity.category, approach, type, activity.format, collection?.title, collection?.description]
     .join(" ").toLowerCase().includes(search)
 }

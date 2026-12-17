@@ -12,6 +12,18 @@
   display: none;
 }
 
+.shell:has(> .main > [data-login-page]) {
+  display: block;
+}
+
+.shell:has(> .main > [data-login-page]) > .sidebar {
+  display: none;
+}
+
+.shell > .main:has(> [data-login-page]) {
+  padding: 0;
+}
+
 .sidebar {
   position: sticky;
   inset-block-start: 0;
@@ -322,6 +334,7 @@
 
 .activityGrid {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18rem, (100% - 2 * var(--space-3)) / 3)), 1fr));
   gap: var(--space-3);
 }

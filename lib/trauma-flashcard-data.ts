@@ -25,13 +25,15 @@ const entries = manifest.map((entry) => ({
   } satisfies Flashcard,
 }))
 
+export const allTraumaResponsesDeckId = "all-trauma-responses"
+
 export const traumaDecks: readonly FlashcardDeck[] = [
-  { id: "all-trauma-responses", title: "All Trauma Responses", description: "Browse all six response categories.", tone: "sage", status: "draft" },
-  ...responseDecks.map((deck) => ({ ...deck, description: "Four original client-supplied cards.", status: "draft" as const })),
+  { id: allTraumaResponsesDeckId, title: "All Trauma Responses", description: "Browse all six response categories.", tone: "sage", status: "draft" },
+  ...responseDecks.map((deck) => ({ ...deck, description: "Four flashcards.", status: "draft" as const })),
 ]
 
 export const traumaCardsByDeck: Readonly<Partial<Record<string, readonly Flashcard[]>>> = {
-  "all-trauma-responses": entries.map(({ card }) => card),
+  [allTraumaResponsesDeckId]: entries.map(({ card }) => card),
   ...Object.fromEntries(responseDecks.map(({ id }) => [
     id, entries.filter(({ category }) => category === id).map(({ card }) => card),
   ])),
