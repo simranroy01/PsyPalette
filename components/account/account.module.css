@@ -1,0 +1,87 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface-butter);
+}
+
+.avatar svg { inline-size: 78%; block-size: 78%; }
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  inline-size: 100%;
+  padding: .4rem .6rem;
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-2xl);
+  background: var(--card);
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger:is(:hover, [data-popup-open]) { background: var(--surface-sage); }
+
+.identity {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  line-height: 1.2;
+}
+
+.identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.identity small { color: var(--muted-foreground); font-size: .75rem; }
+
+.positioner { z-index: 20; }
+
+.menu {
+  min-inline-size: 12.5rem;
+  padding: .4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--card);
+  box-shadow: var(--shadow-raised);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 2.75rem;
+  padding: .4rem .65rem;
+  border-radius: var(--radius-xl);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.item[data-highlighted] { background: var(--surface-sage); outline: none; }
+.divider { margin-block: .25rem; border-block-start: 1px solid var(--border); }
+
+.page { max-inline-size: 46rem; }
+.intro { margin-block: var(--space-2) var(--space-4); color: var(--muted-foreground); }
+
+.profileCard, .settingsCard {
+  margin-block-start: var(--space-4);
+  padding: clamp(1.1rem, 4vw, 2rem);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.settingsCard { background: var(--surface-blue); }
+.profileHead, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.profileHead .avatar { inline-size: 5rem; }
+.profileHead h2, .settingsCard h2 { font-size: var(--text-lg); font-weight: 900; overflow-wrap: anywhere; }
+.details, .editForm, .actions { margin-block-start: var(--space-4); }
+.details { margin-block-end: var(--space-4); overflow-wrap: anywhere; }
+.details dt, .editForm label { font-weight: 800; }
+.editForm { display: grid; gap: var(--space-2); max-inline-size: 26rem; }
+.editForm input { min-block-size: 2.75rem; background: var(--card); }
+.profileCard [role="status"]:not(:empty) { margin-block-start: var(--space-3); }
+
+@media (width < 60rem) {
+  .trigger { padding: .2rem; }
+  .trigger > svg, .identity { display: none; }
+}

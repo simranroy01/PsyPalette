@@ -1,0 +1,157 @@
+.page {
+  display: grid;
+  min-block-size: 100dvh;
+  place-items: center;
+  padding: clamp(.85rem, 4vw, 3.5rem);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  inline-size: min(100%, 66rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.gardenPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.1rem, 3vw, 2.4rem);
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--surface-sage);
+}
+
+.tagline {
+  color: var(--muted-foreground);
+  font-weight: 800;
+}
+
+.garden {
+  display: grid;
+  justify-items: center;
+}
+
+.scene {
+  inline-size: min(100%, 30rem);
+  max-block-size: 26rem;
+  overflow: visible;
+  animation: welcome 520ms var(--ease-soft) both;
+}
+
+.flower, .eye, .can, .butterfly {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flower { animation: sway 5s ease-in-out infinite alternate; }
+.butterfly { animation: flutter 8s ease-in-out infinite; }
+.eye { animation: blink 7s ease-in-out infinite; }
+.can { animation: water 5s ease-in-out infinite; }
+.drops { animation: drip 5s ease-in-out infinite; }
+
+.garden[data-signup="true"] .flower {
+  animation: bloom 650ms var(--ease-soft) both, sway 5s 650ms ease-in-out infinite alternate;
+}
+
+.garden[data-paused="true"] :is(.scene, .flower, .eye, .can, .drops, .butterfly) {
+  animation-play-state: paused;
+}
+
+@keyframes welcome {
+  from { opacity: .7; translate: 0 .4rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes flutter {
+  0%, 100% { translate: 0; rotate: -5deg; }
+  35% { translate: 22px -15px; rotate: 7deg; }
+  70% { translate: 9px 10px; rotate: -9deg; }
+}
+
+@keyframes sway { from { rotate: -4deg; } to { rotate: 6deg; } }
+@keyframes bloom { from { scale: .45; opacity: .45; } to { scale: 1; opacity: 1; } }
+@keyframes blink { 0%, 46%, 51%, 100% { scale: 1; } 49% { scale: 1 .12; } }
+@keyframes water { 0%, 25%, 78%, 100% { rotate: -2deg; } 45%, 62% { rotate: 8deg; } }
+@keyframes drip { 0%, 28%, 80%, 100% { opacity: 0; } 48%, 62% { opacity: 1; translate: 2px 3px; } }
+
+.content {
+  align-self: center;
+  padding: clamp(1.25rem, 5vw, 3.75rem);
+}
+
+.content h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.intro {
+  margin-block-start: var(--space-2);
+  color: var(--muted-foreground);
+}
+
+.notice {
+  margin-block-start: var(--space-4);
+  padding: .58rem .82rem;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-butter);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.form, .field { display: grid; gap: var(--space-2); }
+
+.form {
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.field label, .links { font-weight: 800; }
+
+.field input {
+  min-block-size: 2.8rem;
+  background: var(--background);
+  border-color: var(--border);
+  font-size: 1rem;
+}
+
+.password { position: relative; }
+.password input { padding-inline-end: 4.6rem; }
+.password button { position: absolute; inset-inline-end: .25rem; inset-block-start: 50%; translate: 0 -50%; }
+
+.status { color: var(--muted-foreground); }
+.status:empty { margin-block-start: calc(-1 * var(--space-3)); }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.links a { text-decoration: underline; text-underline-offset: .19em; }
+
+@media (width < 44rem) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .gardenPanel {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    border-start-end-radius: inherit;
+    border-end-start-radius: 0;
+  }
+  .scene { inline-size: 100%; max-block-size: 8rem; }
+  .garden { min-inline-size: 0; }
+  .motionButton { min-block-size: 2.75rem; font-size: .74rem; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden :is(.scene, .flower, .eye, .can, .drops, .butterfly) { animation: none; }
+  .motionButton { display: none; }
+}
