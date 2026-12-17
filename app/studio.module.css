@@ -54,7 +54,7 @@
   color: var(--wordmark-accent);
 }
 
-.tagline, .attribution, .workspaceTagline {
+.tagline, .attribution {
   color: var(--sidebar-caption);
   font-size: 0.75rem;
   font-weight: 500;
@@ -102,24 +102,6 @@
 
 .shell[data-session-view="true"] .main {
   justify-self: center;
-}
-
-.workspaceTagline {
-  margin-block-end: var(--space-3);
-  color: var(--foreground);
-}
-
-.welcome h1 {
-  font-family: var(--heading-font);
-  font-size: 1.8125rem;
-  font-weight: 900;
-  letter-spacing: -0.25px;
-  line-height: 1.08;
-}
-
-.welcome p:last-child {
-  margin-block: var(--space-2) var(--space-3);
-  color: var(--workspace-caption);
 }
 
 .heroSearch {
@@ -409,10 +391,6 @@
 
   .tagline {
     margin: 0;
-  }
-
-  .workspaceTagline {
-    display: none;
   }
 
   .menuToggle {

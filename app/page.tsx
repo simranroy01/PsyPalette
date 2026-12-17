@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ActivityCollection } from "@/components/studio/activity-collection"
 import { ActivityGrid } from "@/components/studio/activity-grid"
 import { WorkspaceBrowse } from "@/components/studio/workspace-browse"
+import { WorkspaceWelcome } from "@/components/studio/workspace-welcome"
 import { Button } from "@/components/ui/button"
 import { BrowseMascot } from "@/components/studio/browse-mascot"
 import { SectionHeader } from "@/components/ui/section-header"
@@ -16,11 +17,7 @@ const featuredActivities = activities.filter((activity) => activity.featured)
 export default function Home() {
   return (
     <>
-      <header className={styles.welcome}>
-        <p className={styles.workspaceTagline}>Bring therapy to life.</p>
-        <h1>Your therapy workspace</h1>
-        <p>Find the right resource for your next session.</p>
-      </header>
+      <WorkspaceWelcome />
       <WorkspaceBrowse>
         <section className={styles.library} aria-labelledby="resource-types-heading">
           <SectionHeader id="resource-types-heading" title="Browse by resource type" />

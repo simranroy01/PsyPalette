@@ -1,0 +1,87 @@
+.banner {
+  position: relative;
+  margin-block-end: var(--space-4);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.copy {
+  padding: clamp(1rem, 2.25vw, 1.65rem);
+  padding-block: clamp(1rem, 1.7vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+
+.greeting {
+  padding-inline-end: clamp(3rem, 9vw, 6rem);
+}
+
+.copy h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.intro {
+  margin-block-start: .3rem;
+  color: var(--muted-foreground);
+}
+
+.quote {
+  max-inline-size: 65ch;
+  margin-block-start: .85rem;
+}
+
+.quote h2 {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: 750;
+}
+
+.quote blockquote {
+  margin-block-start: .14rem;
+  font-size: clamp(.96rem, 1.45vw, 1.1rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.quote blockquote::before { content: open-quote; }
+.quote blockquote::after { content: close-quote; }
+
+.butterfly {
+  position: absolute;
+  inset-block-start: clamp(.9rem, 2.2vw, 1.65rem);
+  inset-inline-end: clamp(1.05rem, 2.6vw, 2.05rem);
+  inline-size: clamp(1.85rem, 4.5vw, 3.25rem);
+  pointer-events: none;
+  rotate: -9deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .greeting { animation: reveal 360ms var(--ease-soft) both; }
+  .quote { animation: reveal 400ms 115ms var(--ease-soft) both; }
+  .butterfly { animation: settle 1.65s var(--ease-soft) both; }
+  .leftWing, .rightWing {
+    transform-origin: 29px 24px;
+    animation: flutter 380ms ease-in-out 4;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 .25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes settle {
+  0% { opacity: 0; translate: .55rem 1.15rem; rotate: -24deg; }
+  27% { opacity: 1; translate: -.4rem .5rem; rotate: -18deg; }
+  62% { translate: -.3rem -.12rem; rotate: -3deg; }
+  100% { opacity: 1; translate: 0 0; rotate: -9deg; }
+}
+
+@keyframes flutter {
+  0%, 100% { scale: 1 1; }
+  46% { scale: .72 1; }
+}
