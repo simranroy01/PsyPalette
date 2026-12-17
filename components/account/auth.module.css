@@ -32,7 +32,6 @@
 
 .garden {
   display: grid;
-  position: relative;
   flex: 1;
   place-items: center;
 }
@@ -40,7 +39,7 @@
 .scene {
   inline-size: min(100%, 31rem);
   overflow: visible;
-  animation: welcome 520ms var(--ease-soft) both;
+  animation: welcome 650ms var(--ease-soft) both;
 }
 
 .flower, .eye, .butterfly, .newFlower {
@@ -48,44 +47,10 @@
   transform-origin: center;
 }
 
-.flower { animation: tend 8s var(--ease-soft) infinite; }
-.butterfly { animation: flutter 11s ease-in-out infinite; }
-.eye { animation: blink 7s ease-in-out infinite; }
-.can { transform-origin: 0 0; animation: water 8s ease-in-out infinite; }
-.drops { opacity: 0; animation: drip 8s ease-in-out infinite; }
-.newFlower { transform-origin: center bottom; animation: bloom 800ms var(--ease-soft) both; }
-
-.motionControl {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-end: 0;
-}
-
-.motionButton {
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  background: color-mix(in srgb, var(--card) 74%, var(--surface-sage));
-}
-
-.motionTooltip {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-end: calc(100% + .35rem);
-  visibility: hidden;
-  pointer-events: none;
-  white-space: nowrap;
-  padding: .32rem .6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--card);
-  font-size: var(--text-sm);
-}
-
-.motionControl:is(:hover, :focus-within) .motionTooltip { visibility: visible; }
-
-.garden[data-paused="true"] :is(.scene, .flower, .eye, .can, .drops, .butterfly, .newFlower) {
-  animation-play-state: paused;
-}
+.flower { transform-origin: center 75%; animation: sway 1.5s .85s var(--ease-soft); }
+.butterfly { animation: flutter 2.7s ease-in-out; }
+.eye { animation: blink 380ms .85s ease-in-out; }
+.newFlower { transform-origin: center bottom; animation: bloom 800ms .4s var(--ease-soft) both; }
 
 @keyframes welcome {
   from { opacity: .7; translate: 0 .4rem; }
@@ -93,20 +58,14 @@
 }
 
 @keyframes flutter {
-  0%, 100% { translate: 0; rotate: -5deg; }
-  35% { translate: 22px -15px; rotate: 7deg; }
-  70% { translate: 9px 10px; rotate: -9deg; }
+  0% { translate: -14px 7px; rotate: -7deg; }
+  52% { translate: 4px -6px; rotate: 5deg; }
+  100% { translate: 0; rotate: 0deg; }
 }
 
-@keyframes tend { 0%, 46%, 86%, 100% { rotate: 0deg; } 58% { rotate: 5deg; } 70% { rotate: -3deg; } }
+@keyframes sway { 0%, 100% { rotate: 0deg; } 38% { rotate: 4deg; } 72% { rotate: -2deg; } }
 @keyframes bloom { from { scale: .7; opacity: .55; } to { scale: 1; opacity: 1; } }
-@keyframes blink { 0%, 46%, 51%, 100% { scale: 1; } 49% { scale: 1 .12; } }
-@keyframes water { 0%, 18%, 70%, 100% { rotate: 0deg; } 37%, 49% { rotate: 7deg; } }
-@keyframes drip {
-  0%, 34% { opacity: 0; translate: -2px -4px; }
-  39%, 51% { opacity: 1; }
-  60%, 100% { opacity: 0; translate: 5px 7px; }
-}
+@keyframes blink { 0%, 100% { scale: 1; } 45% { scale: 1 .12; } }
 
 .content {
   align-self: center;
@@ -127,8 +86,8 @@
 }
 
 .notice {
-  margin-block-start: var(--space-4);
-  padding: .58rem .82rem;
+  margin-block-start: var(--space-3);
+  padding: .42rem .73rem;
   border-radius: var(--radius-2xl);
   background: var(--surface-butter);
   font-size: var(--text-sm);
@@ -142,7 +101,7 @@
   margin-block: var(--space-4);
 }
 
-.field label, .links { font-weight: 800; }
+.field label { font-weight: 800; }
 
 .field input {
   min-block-size: 2.8rem;
@@ -165,7 +124,19 @@
   gap: var(--space-2);
 }
 
-.links a { text-decoration: underline; text-underline-offset: .19em; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--action);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+
+.links a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
 @media (width < 44rem) {
   .panel { grid-template-columns: minmax(0, 1fr); }
@@ -178,10 +149,8 @@
   }
   .scene { inline-size: 100%; max-block-size: 9.5rem; }
   .garden { min-inline-size: 0; }
-  .motionControl { inset-inline-end: -.35rem; inset-block-end: -.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .garden :is(.scene, .flower, .eye, .can, .drops, .butterfly, .newFlower) { animation: none; }
-  .motionControl { display: none; }
+  .garden :is(.scene, .flower, .eye, .butterfly, .newFlower) { animation: none; }
 }
