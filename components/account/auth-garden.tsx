@@ -1,71 +1,84 @@
 "use client"
 
+import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { frogHead } from "@/components/ui/palette-mascot"
 import styles from "./auth.module.css"
-
-function Flower({ x, y, fill }: { x: number; y: number; fill: string }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M0 51V4m0 34c-13 1-21-7-21-15 11 0 17 5 21 15Zm1 5c14 0 21-9 22-16-11 1-18 6-22 16Z" fill="#bdcba7" stroke="#829371" strokeWidth="2" />
-      <g className={styles.flower}>
-        <path d="M0-6c-12-15-25-1-14 7-12 8 1 20 11 11 8 12 23 1 15-8 15-7 3-22-12-10Z" fill={fill} />
-        <circle r="5" cy="3" fill="#efd290" />
-      </g>
-    </g>
-  )
-}
 
 export function AuthGarden({ signup }: { signup: boolean }) {
   const [paused, setPaused] = useState(false)
+  const motionLabel = paused ? "Play garden animation" : "Pause garden animation"
+
   return (
     <div className={styles.garden} data-paused={paused} data-signup={signup}>
-      <svg className={styles.scene} viewBox="0 0 470 365" aria-hidden="true">
-        <path d="M26 249C13 198 36 140 91 125c39-11 54-8 86-48 41-52 136-66 194-27 62 42 75 132 49 194-25 61-102 69-203 69-99 0-174-10-191-64Z" fill="#f6eed6" />
-        <circle cx="345" cy="96" r="33" fill="#f1db9b" />
-        <path d="M88 107q10-19 29-5 14-6 22 8H88Zm145-32q12-21 30-5 14-5 23 8h-53Z" fill="#fff9e9" />
-        <path d="M34 253c71-68 118 7 199-35 72-36 108-42 194 5 9 35-22 60-67 68H102c-42-3-63-16-68-38Z" fill="#cfdbc0" />
-        <path d="M34 253c55-24 85-13 149 2 97 23 170-43 245-18-3 51-65 70-185 73-132 4-199-16-209-57Z" fill="#b9cba8" />
-        <path d="M61 294c50-22 123-10 173-3 81 12 132-13 178-14" fill="none" stroke="#e6ead0" strokeWidth="3" strokeLinecap="round" />
-        <ellipse cx="209" cy="265" rx="98" ry="17" fill="#8a9e7b" opacity=".24" />
-        <path d="M117 238c-22-9-31-31-20-42-9-21 5-39 24-38 2-20 24-28 41-16 16-17 43-11 52 7 22-5 41 11 36 31 21 6 27 29 15 41-25 33-121 47-148 17Z" fill="#ab846b" stroke="#816855" strokeWidth="2.6" />
-        <path d="M118 198l-9-5m27-27-9-5m40 5-7-9m23 21-6-7m-40 50-10-3m31 17-9-2" stroke="#d3ad90" strokeWidth="3" strokeLinecap="round" />
-        <path d="M161 230c-11-19-1-46 23-53 14-4 24-2 37 3 12 5 19 17 28 24l21 9c8 4 8 11 1 17-12 11-31 12-47 14-27 5-54 2-63-14Z" fill="#f5e7d1" stroke="#816855" strokeWidth="2.6" />
-        <circle cx="193" cy="183" r="12" fill="#f5e7d1" stroke="#816855" strokeWidth="2.6" />
-        <circle cx="193" cy="183" r="5" fill="#e7b9a9" />
-        <ellipse className={styles.eye} cx="235" cy="206" rx="3.5" ry="5" fill="#544639" />
-        <ellipse cx="268" cy="216" rx="5" ry="4" fill="#544639" />
-        <ellipse cx="227" cy="219" rx="8" ry="4" fill="#eab6a5" />
-        <path d="M247 224q5 5 10 2M151 247q-8 8 5 10h20m30-11q-6 8 6 10h19" fill="none" stroke="#816855" strokeWidth="2.6" strokeLinecap="round" />
-        <g className={styles.can} fill="#b8d0d6" stroke="#68878a" strokeWidth="2.5">
-          <path d="M281 233c-17-8-25 4-17 15 4 5 9 6 17 4" fill="none" />
-          <path d="m307 238 23-12 6 6-26 19m-32-23h33l-2 26q-14 12-30 1Z" />
-          <path d="M220 238q23 9 59-5" fill="none" stroke="#816855" strokeWidth="4" strokeLinecap="round" />
+      <svg className={styles.scene} viewBox="0 0 470 350" aria-hidden="true" focusable="false">
+        <path d="M67 258c-39-30-38-96 5-126 37-25 81-19 119-56 45-43 122-47 180-9 56 37 74 124 39 178-36 56-109 69-198 62-68-5-113-6-145-49Z" fill="#f7edcf" />
+        <path d="M47 264c50-19 98-7 137 2 55 13 94-28 163-26 37 1 62 10 77 24-12 37-78 54-181 54-104 0-175-20-196-54Z" fill="#cddaba" />
+        <g fill="#a9b69a">
+          <path d="M91 104q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16Zm303 24q2 9 11 11-9 2-11 11-2-9-11-11 9-2 11-11Z" />
+          <circle cx="126" cy="89" r="4" /><circle cx="358" cy="101" r="4" /><circle cx="75" cy="181" r="3" />
         </g>
-        <g className={styles.drops} stroke="#789fae" strokeWidth="3.5" strokeLinecap="round">
-          <path d="m339 238 4 5m6-4 4 4m-9 7 4 5" />
+        <ellipse cx="190" cy="296" rx="100" ry="9" fill="#657b5d" opacity=".13" />
+        <ellipse cx="365" cy="302" rx="47" ry="6" fill="#657b5d" opacity=".13" />
+
+        <g transform="translate(62 39) scale(1.65)" fill="#dbe6bc" stroke="#a58e80" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M54 119c-17 7-25 20-20 33 4 8 21 11 41 11 23 0 40-5 43-15 3-14-13-26-26-30Z" />
+          <ellipse cx="47" cy="150" rx="13" ry="8" />
+          <ellipse cx="95" cy="154" rx="14" ry="8" />
+          <path d={frogHead} />
+          <g className={styles.eye} fill="#58433e" stroke="none">
+            <ellipse cx="59" cy="91" rx="3" ry="4" /><ellipse cx="96" cy="91" rx="3" ry="4" />
+          </g>
+          <g fill="#e8ad9f" opacity=".68" stroke="none">
+            <ellipse cx="46" cy="102" rx="7" ry="4" /><ellipse cx="109" cy="102" rx="7" ry="4" />
+          </g>
+          <ellipse cx="78" cy="99" rx="3" ry="1.9" fill="#58433e" stroke="none" />
+          <path d="M78 101q-3 6-7 2m7-2q3 6 7 2" fill="none" stroke="#a58e80" />
+          <path d="M48 129c-8 3-13 11-8 15 5 4 12 0 17-5" />
         </g>
-        <Flower x={349} y={233} fill="#e7ae9e" />
-        <Flower x={388} y={207} fill="#f2d799" />
-        {signup && <Flower x={320} y={264} fill="#e6b7a6" />}
-        <path d="M70 265q-6-23-17-24m17 24q7-23 18-23m317 26q6-15 15-18" fill="none" stroke="#829371" strokeWidth="2" strokeLinecap="round" />
-        <g transform="translate(108 281)" stroke="#8e765e" strokeWidth="2">
-          <path d="M-20 14c4-6 14-5 25-6 6-1 8-8 8-13 7-6 14 2 10 13-4 10-19 10-37 10Z" fill="#e8d0b6" />
-          <circle cx="-4" cy="2" r="12" fill="#e4ae96" />
-          <path d="M-1 7c-9 4-13-9-5-10 5-1 7 4 3 5m20-8-2-6m7 7 4-5" fill="none" strokeLinecap="round" />
+
+        <g transform="translate(223 244)">
+          <g className={styles.can} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M49 0C33-8 24-3 25 8c1 8 12 12 22 10" fill="none" stroke="#7c9594" />
+            <path d="m74 5 21-17 11 1-1 11-28 20Z" fill="#bcd4d9" stroke="#7c9594" />
+            <path d="M44-4q15-4 34 0l-2 29q-15 10-29 2Z" fill="#bcd4d9" stroke="#7c9594" />
+            <path d="M50 1q12-2 23 0" fill="none" stroke="#eaf2eb" />
+            <path d="M0 1c11-8 23-6 36-4 8 1 12 8 8 13-4 6-12 5-19 2C16 9 8 12 3 14" fill="#dbe6bc" stroke="#a58e80" />
+          </g>
         </g>
+        <g className={styles.drops} fill="none" stroke="#87aeb8" strokeWidth="3.1" strokeLinecap="round">
+          <path d="m329 251 4 4m5 1 4 5m5 0 4 5" />
+        </g>
+
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M365 273v-91m0 58c-22-1-34-13-34-25 17 1 30 12 34 25Zm1 7c23-2 34-14 34-27-17 3-29 12-34 27Z" fill="#b8c99d" stroke="#879976" strokeWidth="2.3" />
+          <g className={styles.flower}>
+            <path d="M365 172c-11-22-34-7-23 8-17 11-1 30 14 17 10 20 31 7 23-7 21-6 9-28-9-20Z" fill="#e8b5a6" stroke="#c69386" strokeWidth="2.2" />
+            <circle cx="365" cy="184" r="7" fill="#efd293" />
+          </g>
+          {signup && <g className={styles.newFlower}>
+            <path d="M378 274q14-14 17-34" fill="none" stroke="#879976" strokeWidth="2.3" />
+            <path d="M395 232c-8-11-21-2-12 7-5 11 10 16 15 6 10 3 16-9 8-13-3-4-9-3-11 0Z" fill="#efd293" stroke="#c1a673" strokeWidth="1.8" />
+            <circle cx="396" cy="239" r="4" fill="#f9eed1" />
+          </g>}
+          <path d="M335 271h60l-8 27q-20 9-44 0Z" fill="#e7ba9e" stroke="#ad8d7b" strokeWidth="2.3" />
+          <rect x="332" y="265" width="66" height="10" rx="4" fill="#edccb5" stroke="#ad8d7b" strokeWidth="2.3" />
+        </g>
+
         <g className={styles.butterfly}>
-          <path d="M282 122c-18-24-32-2-7 10-20 8-4 21 8 3 15 18 30 4 10-4 25-14 10-34-11-9Z" fill="#edbfaa" stroke="#bd8f78" strokeWidth="1.5" />
-          <path d="m281 122 3 14m-3-16-4-5m5 5 4-6" stroke="#826655" strokeWidth="2" strokeLinecap="round" />
-        </g>
-        <g fill="#fff7d6">
-          <path d="M67 179q3 10 12 12-9 3-12 12-2-9-12-12 10-2 12-12Zm322-64q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z" />
-          <circle cx="57" cy="215" r="3" /><circle cx="320" cy="145" r="4" />
+          <path d="M304 130c-18-17-28 2-7 8-13 10 1 20 9 3 14 13 23-1 8-6 18-14 3-27-10-5Z" fill="#e8b5a6" stroke="#bb9484" strokeWidth="1.5" />
+          <path d="m303 129 4 13m-4-14-5-5" stroke="#886f63" strokeWidth="1.7" strokeLinecap="round" />
         </g>
       </svg>
-      <Button type="button" variant="ghost" size="sm" className={styles.motionButton} onClick={() => setPaused((value) => !value)}>
-        {paused ? "Play garden animation" : "Pause garden animation"}
-      </Button>
+      <div className={styles.motionControl}>
+        <Button type="button" variant="ghost" size="icon" className={styles.motionButton} aria-label={motionLabel}
+          onClick={() => setPaused((value) => !value)}>
+          <HugeiconsIcon icon={paused ? PlayIcon : PauseIcon} size={17} aria-hidden="true" />
+        </Button>
+        <span className={styles.motionTooltip} aria-hidden="true">{motionLabel}</span>
+      </div>
     </div>
   )
 }
