@@ -25,13 +25,48 @@
 
 .sidebarNavigation {
   flex: 1;
+  min-inline-size: 0;
   min-block-size: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+}
+
+@media (width >= 60rem) {
+  .sidebarNavigation {
+    padding: 4px;
+    margin-inline: -4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.sidebarNavigation,
+.navPanel {
+  --scroll-thumb: #adb99d;
   scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+:is(.sidebarNavigation, .navPanel):is(:hover, :focus-within) {
+  --scroll-thumb: #829573;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .sidebarNavigation, .navPanel {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  :is(.sidebarNavigation, .navPanel)::-webkit-scrollbar { width: 6px; }
+  :is(.sidebarNavigation, .navPanel)::-webkit-scrollbar-track { background: transparent; }
+  :is(.sidebarNavigation, .navPanel)::-webkit-scrollbar-button { display: none; }
+  :is(.sidebarNavigation, .navPanel)::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--scroll-thumb);
+  }
+  :is(.sidebarNavigation, .navPanel)::-webkit-scrollbar-thumb:active { background: #687e59; }
 }
 
 .sidebarAccount {
+  flex-shrink: 0;
   margin-block-start: var(--space-3);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--sidebar-border);
@@ -80,11 +115,15 @@
 
 .navigation {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.12rem;
 }
 
 .navigation a {
   inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-block-size: 2.55rem;
   font-size: var(--text-sm);
 }
@@ -415,7 +454,6 @@
 
   .navigation a {
     min-block-size: var(--control-size);
-    white-space: normal;
   }
 
   .navigation {
