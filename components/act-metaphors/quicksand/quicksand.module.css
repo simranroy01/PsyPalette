@@ -1,0 +1,74 @@
+.scene {
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.scene svg { display: block; inline-size: 100%; block-size: auto; }
+.exerciseArea { container-type: inline-size; }
+.layout { display: grid; align-items: start; gap: var(--space-3); }
+
+.panel {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.7vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-peach);
+}
+
+.panelCopy { display: grid; gap: var(--space-3); }
+.panel h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.panel p { line-height: 1.45; }
+.feedback {
+  padding: var(--space-3);
+  min-block-size: 6.5rem;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  font-weight: 700;
+}
+
+.choices { display: grid; gap: var(--space-2); }
+.choices button { min-block-size: var(--control-size); white-space: normal; block-size: auto; text-align: center; }
+.choices button[aria-pressed="true"] { background: var(--surface-sage); border-color: var(--action); }
+.finalScene { display: grid; justify-items: center; }
+.finalScene .scene { max-inline-size: clamp(24rem, calc((100dvh - 27rem) * 1.5), 45rem); }
+
+@container (width >= 48rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr); }
+  .panel { align-self: stretch; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-active="true"] .foliage {
+    transform-origin: center bottom;
+    animation: woodland-sway 6s ease-in-out infinite alternate;
+  }
+  .scene[data-active="true"] [data-fox-eyes] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: woodland-blink 7s ease-in-out infinite;
+  }
+  .scene[data-paused="true"] :is(.foliage, [data-fox-eyes]) { animation-play-state: paused; }
+}
+
+@keyframes woodland-sway {
+  from { translate: -2px 0; }
+  to { translate: 2px 0; }
+}
+
+@keyframes woodland-blink {
+  0%, 48%, 53%, 100% { scale: 1; }
+  50.5% { scale: 1 .12; }
+}

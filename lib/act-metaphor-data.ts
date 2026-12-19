@@ -55,3 +55,17 @@ export const anchorContent = {
   ],
   takeaway: "You can't always control the waves, but you can reconnect with the present moment.",
 } as const
+
+export const quicksandContent = {
+  title: "Quicksand",
+  description: "Explore a different relationship with uncomfortable thoughts and feelings.",
+  // Introductory and contextual wording based on the supplied metaphor, for client review.
+  introduction: "Imagine a fox walking along a woodland path. A patch of soft sand represents uncomfortable thoughts and feelings. Explore what happens when the fox responds in two different ways.",
+  context: "The soft sand represents difficult internal experiences.",
+  observe: "Watch the fox approach the sand. Choose either response whenever you are ready.",
+  struggling: "The fox keeps making an effort, and the ripples become more tangled. The sand is still present.",
+  settled: "The fox settles into a quieter pose. The ripples soften, and the sand remains present.",
+  struggle: "Struggle harder",
+  stop: "Stop struggling",
+  takeaway: "Constantly fighting uncomfortable thoughts and feelings can sometimes make the struggle worse.",
+} as const

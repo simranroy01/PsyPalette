@@ -1,4 +1,4 @@
-import { anchorContent, busContent, leavesContent, tugContent } from "./act-metaphor-data"
+import { anchorContent, busContent, leavesContent, quicksandContent, tugContent } from "./act-metaphor-data"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -10,7 +10,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand"
   featured: boolean
   demonstration: boolean
 } & (
@@ -164,6 +164,21 @@ export const droppingAnchor = {
   mascot: "anchor",
 } as const satisfies Activity
 
+export const quicksand = {
+  id: "quicksand",
+  title: quicksandContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/quicksand",
+  featured: false,
+  demonstration: false,
+  description: quicksandContent.description,
+  resourceType: "interactive-tools",
+  mascot: "quicksand",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -175,6 +190,7 @@ export const activities: readonly Activity[] = [
   tugOfWarWithAMonster,
   passengersOnTheBus,
   droppingAnchor,
+  quicksand,
 ]
 
 export function getActivity(id: string) {
