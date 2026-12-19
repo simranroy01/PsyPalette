@@ -27,16 +27,35 @@ export function movePose(current: RabbitPose, target: RabbitPose, blend: number)
   }
 }
 
-export function rabbitTransforms(pose: RabbitPose, elapsed = 0, ambient = false, opening = false) {
+export function rabbitTransforms(pose: RabbitPose, elapsed = 0, ambient = false, opening = false, birdTravel = 1) {
   const sway = ambient ? Math.sin(elapsed * 1.35) * 2 : 0
   const scan = ambient && opening ? Math.sin(elapsed * 1.1) * 3 : 0
+  const attention = pose.bird * (1 - birdTravel)
   return {
     body: `translate(0 ${pose.bodyY})`,
-    head: `translate(${pose.headX} ${pose.headY + pose.bodyY - 8}) rotate(${pose.headAngle + scan * .6} 74 121)`,
-    gaze: `translate(${pose.gazeX + scan} ${pose.gazeY})`,
+    head: `translate(${pose.headX} ${pose.headY + pose.bodyY - 8}) rotate(${pose.headAngle + scan * .6 - attention * 4} 74 121)`,
+    gaze: `translate(${pose.gazeX + scan - attention * 3} ${pose.gazeY - pose.bird * Math.sin(Math.PI * birdTravel) * 2})`,
     leftEar: `rotate(${pose.ears + sway} 53 63)`,
     rightEar: `rotate(${-pose.ears + sway * .7} 96 63)`,
     leftPaw: `translate(0 ${pose.bodyY}) rotate(${-pose.paws} 53 117)`,
     rightPaw: `translate(0 ${pose.bodyY}) rotate(${pose.paws} 97 117)`,
+  }
+}
+
+export const birdFlightDuration = 4.8
+
+export function birdFlightPose(travel: number) {
+  const t = travel * travel * (3 - 2 * travel)
+  const u = 1 - t
+  const x = u ** 3 * 437 + 3 * u ** 2 * t * 488 + 3 * u * t ** 2 * 577 + t ** 3 * 641
+  const y = u ** 3 * 115 + 3 * u ** 2 * t * 62 + 3 * u * t ** 2 * 76 + t ** 3 * 146
+  const envelope = travel === 0 || travel === 1 ? 0 : Math.sin(Math.PI * travel) ** .45
+  const flap = Math.sin(travel * birdFlightDuration * Math.PI * 3.6)
+  return {
+    x,
+    y,
+    nearWing: envelope * (17 + 27 * flap),
+    farWing: envelope * (28 + 19 * flap),
+    feet: Math.max(0, Math.min(1, (travel - .82) / .18)),
   }
 }

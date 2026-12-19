@@ -1,8 +1,8 @@
 "use client"
 
 import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
-import { AnchorShape, BoatAndRabbit } from "./anchor-illustration"
-import { depths, movePose, poses, rabbitTransforms, startingSnapshot, type AnchorStage, type OceanSnapshot } from "./anchor-motion"
+import { AnchorBird, AnchorShape, BoatAndRabbit } from "./anchor-illustration"
+import { birdFlightDuration, birdFlightPose, depths, movePose, poses, rabbitTransforms, startingSnapshot, type AnchorStage, type OceanSnapshot } from "./anchor-motion"
 import styles from "./anchor.module.css"
 
 export type OceanHandle = { getSnapshot: () => OceanSnapshot }
@@ -30,6 +30,9 @@ export function OceanScene({ active = false, paused = false, stage = "opening", 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
     const current = phase.current
     const parts = Array.from(canvas.current?.querySelectorAll<SVGGElement>("[data-rabbit-part]") ?? [])
+    const nearWing = bird.current?.querySelector<SVGGElement>('[data-bird-wing="near"]')
+    const farWing = bird.current?.querySelector<SVGGElement>('[data-bird-wing="far"]')
+    const feet = bird.current?.querySelector<SVGGElement>("[data-bird-feet]")
     const target = hold ? current.progress : depths[stage]
     const targetPose = hold ? { ...current.pose } : poses[stage]
     let frame = 0
@@ -50,15 +53,17 @@ export function OceanScene({ active = false, paused = false, stage = "opening", 
       anchor.current?.setAttribute("transform", `translate(${anchorX} ${anchorY})`)
       rope.current?.setAttribute("d", `M${x} ${y} Q${x + 26} ${y + (anchorY - y) * .56 + 8 * (1 - progress)} ${anchorX} ${anchorY}`)
 
-      const transforms = rabbitTransforms(pose, elapsed, moving, stage === "opening")
+      const transforms = rabbitTransforms(pose, elapsed, moving, stage === "opening", birdTravel)
       for (const part of parts) {
         const key = part.dataset.rabbitPart as keyof typeof transforms
         part.setAttribute("transform", transforms[key])
       }
-      const birdX = 455 + 170 * birdTravel
-      const birdY = 112 - 24 * Math.sin(birdTravel * Math.PI)
-      bird.current?.setAttribute("transform", `translate(${birdX} ${birdY}) rotate(${moving ? Math.sin(elapsed * 2) * 3 : 0})`)
+      const flight = birdFlightPose(birdTravel)
+      bird.current?.setAttribute("transform", `translate(${flight.x} ${flight.y})`)
       bird.current?.setAttribute("opacity", String(pose.bird))
+      nearWing?.setAttribute("transform", `rotate(${flight.nearWing})`)
+      farWing?.setAttribute("transform", `rotate(${flight.farWing})`)
+      feet?.setAttribute("opacity", String(flight.feet))
     }
 
     function draw(now: number) {
@@ -68,7 +73,7 @@ export function OceanScene({ active = false, paused = false, stage = "opening", 
       current.progress += (target - current.progress) * (1 - Math.exp(-delta * 2.5))
       if (Math.abs(target - current.progress) < .001) current.progress = target
       movePose(current.pose, targetPose, 1 - Math.exp(-delta * 3.2))
-      if (stage === "engage" && !hold) current.birdTravel = Math.min(1, current.birdTravel + delta / 3.2)
+      if (stage === "engage" && !hold) current.birdTravel = Math.min(1, current.birdTravel + delta / birdFlightDuration)
       paint()
       frame = requestAnimationFrame(draw)
     }
@@ -141,9 +146,8 @@ export function OceanScene({ active = false, paused = false, stage = "opening", 
         </g>
         <path ref={rope} data-anchor-rope="" d={`M${tie.x} ${tie.y} Q550 265 568 ${anchorStart}`} fill="none" stroke="#9b876e" strokeWidth="3.2" strokeLinecap="round" />
         <g ref={anchor} data-anchor-weight="" transform={`translate(568 ${anchorStart})`}><AnchorShape /></g>
-        <g ref={bird} data-anchor-bird="" opacity="0" stroke="#a58e80" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M-17 1q6-16 17-6 8-14 18-10-3 13-15 17-6 7-15 2Z" fill="#fff7e8" />
-          <path d="M17-9l7 3-7 2" fill="#dfbd86" /><circle cx="12" cy="-7" r="1.7" fill="#625749" stroke="none" />
+        <g ref={bird} data-anchor-bird="" opacity="0">
+          <g transform="scale(.78)"><AnchorBird /></g>
         </g>
       </svg>
     </div>

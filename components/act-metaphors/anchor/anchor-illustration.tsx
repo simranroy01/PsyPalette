@@ -57,6 +57,33 @@ export function AnchorShape() {
   )
 }
 
+export function AnchorBird() {
+  return (
+    <g stroke="#a58e80" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M-14 0q-9-8-15-5-3 3 4 8-6 3-1 6 7 2 14-3Z" fill="#c2d4db" />
+      <g transform="translate(-2 -2)">
+        <g data-bird-wing="far">
+          <path d="M0 0c-7-13-17-15-18-8-1 5 5 12 13 14Q0 6 0 0Z" fill="#b9ccd3" />
+        </g>
+      </g>
+      <g data-bird-feet="" fill="none" stroke="#b39a70" strokeWidth="1.6" opacity="0">
+        <path d="M-7 9v7m0 0-4 1m4-1 3 1M4 9v6m0 0-3 2m3-2 4 1" />
+      </g>
+      <path d="M-20 1c-1-9 8-15 18-13 12 1 20 8 18 16-2 9-12 12-22 10-9-2-14-6-14-13Z" fill="#d1e0e4" />
+      <path d="M-12 8q9 7 22 1c-4 5-12 6-19 4Z" fill="#f1f0e2" stroke="none" />
+      <g transform="translate(0 -1)">
+        <g data-bird-wing="near">
+          <path d="M0 0c-8-8-18-10-20-4-2 6 7 14 15 12C0 7 3 3 0 0Z" fill="#b4cbd3" />
+        </g>
+      </g>
+      <circle cx="15" cy="-9" r="11" fill="#dce7e8" />
+      <path d="M25-10q5 0 8 4l-8 2Z" fill="#e6c798" />
+      <circle cx="18" cy="-10" r="2.1" fill="#5e4f44" stroke="none" />
+      <ellipse cx="17" cy="-3" rx="3.5" ry="1.9" fill="#e8b5af" stroke="none" />
+    </g>
+  )
+}
+
 export function AnchorArtwork() {
   return (
     <svg className="palette-mascot activity-portrait" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
