@@ -1,4 +1,4 @@
-import { anchorContent, busContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
+import { anchorContent, busContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -10,7 +10,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap"
   featured: boolean
   demonstration: boolean
 } & (
@@ -194,6 +194,21 @@ export const unwelcomeGuest = {
   mascot: "unwelcome-guest",
 } as const satisfies Activity
 
+export const chineseFingerTrap = {
+  id: "chinese-finger-trap",
+  title: fingerTrapContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "blue",
+  availability: "available",
+  route: "/activities/chinese-finger-trap",
+  featured: false,
+  demonstration: false,
+  description: fingerTrapContent.description,
+  resourceType: "interactive-tools",
+  mascot: "finger-trap",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -207,6 +222,7 @@ export const activities: readonly Activity[] = [
   droppingAnchor,
   quicksand,
   unwelcomeGuest,
+  chineseFingerTrap,
 ]
 
 export function getActivity(id: string) {

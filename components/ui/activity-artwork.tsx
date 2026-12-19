@@ -4,6 +4,7 @@ import { BusArtwork } from "@/components/act-metaphors/bus/bus-illustration"
 import { AnchorArtwork } from "@/components/act-metaphors/anchor/anchor-illustration"
 import { QuicksandArtwork } from "@/components/act-metaphors/quicksand/quicksand-illustration"
 import { GuestArtwork } from "@/components/act-metaphors/unwelcome-guest/guest-illustration"
+import { FingerTrapArtwork } from "@/components/act-metaphors/finger-trap/trap-illustration"
 
 const props = {
   rabbit: "heart",
@@ -13,7 +14,8 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" }) {
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" }) {
+  if (mascot === "finger-trap") return <FingerTrapArtwork />
   if (mascot === "unwelcome-guest") return <GuestArtwork />
   if (mascot === "quicksand") return <QuicksandArtwork />
   if (mascot === "anchor") return <AnchorArtwork />

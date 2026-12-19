@@ -89,3 +89,17 @@ export const unwelcomeGuestContent = {
   allowing: "The guest settles quietly inside. The host returns to its friends and continues enjoying the gathering.",
   takeaway: "We can continue doing things that matter to us even when uncomfortable feelings are present.",
 } as const
+
+export const fingerTrapContent = {
+  title: "Chinese Finger Trap",
+  description: "Explore how changing our approach can change the struggle.",
+  // Introductory and contextual wording based on the supplied metaphor, for client review.
+  introduction: "This illustrated finger trap symbolizes how struggling against uncomfortable thoughts and feelings can sometimes intensify the struggle. Explore two different responses in this fully digital metaphor.",
+  context: "The weave represents our struggle with uncomfortable thoughts and feelings.",
+  neutral: "Choose either response to see how the illustrated weave changes.",
+  pull: "Pull apart",
+  together: "Move fingers together",
+  tighter: "The weave tightens. Fighting discomfort can sometimes intensify the struggle.",
+  looser: "The weave loosens. Changing our response can create flexibility while discomfort is still present.",
+  takeaway: "Trying harder to escape discomfort can sometimes intensify the struggle. Changing our approach can help.",
+} as const
