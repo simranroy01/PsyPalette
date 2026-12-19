@@ -1,7 +1,6 @@
 import { useId } from "react"
 
 const outline = "#ac9581"
-const skin = "#efd3b9"
 const ribbonColors = ["#dfb6ab", "#d5c8df", "#c3d3ad", "#efd9a4"] as const
 const ribbonOffsets = [-48, -24, 0, 24, 48] as const
 const crossings = [0, 24, 48] as const
@@ -25,19 +24,10 @@ function WeavePattern({ id }: { id: string }) {
   </pattern>
 }
 
-function Hand({ sleeve }: { sleeve: "sage" | "blue" }) {
-  const fabric = sleeve === "sage" ? "#c6d5ad" : "#c7d8de"
-  const cuff = sleeve === "sage" ? "#e0e7ce" : "#e1ebed"
-  const seam = sleeve === "sage" ? "#9dab89" : "#9bb0b6"
-
-  return <g stroke={outline} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M-149-24C-137-24-131-31-119-35C-104-40-87-38-75-30C-66-24-60-18-50-15C-36-11-27-17-16-15C-2-12 13-13 27-10C37-9 43-4 43 2C43 9 36 14 27 14C11 14 3 10-9 11C-21 12-27 16-36 15Q-44 13-50 18C-40 19-33 27-36 36C-39 44-49 48-58 44C-62 51-72 54-81 49C-88 55-101 52-107 45C-119 46-128 36-133 29C-138 25-143 25-149 26Z" fill={skin} />
-    <path d="M-50 18Q-63 15-74 22M-58 44Q-69 41-73 32M-81 49Q-92 45-96 36" fill="none" stroke="#b69984" strokeWidth="1.8" />
-    <path d="M-124 12C-113 3-103 0-93 1C-81 0-72 3-68 10C-63 18-69 25-78 26L-97 27Q-109 28-117 32" fill={skin} strokeWidth="2.2" />
-    <path d="M-82 6Q-88 9-88 14M-22-9Q-24-5-22-1" fill="none" stroke="#c9aa95" strokeWidth="1.5" />
-    <path d="M-213-40Q-180-36-151-28Q-145-26-145-19V23Q-147 29-156 31Q-185 37-213 38Q-218 36-218 29V-30Q-218-37-213-40Z" fill={fabric} stroke={seam} />
-    <path d="M-166-32L-151-28Q-145-26-145-19V23Q-147 29-156 31L-167 33Q-162 1-166-32Z" fill={cuff} stroke={seam} strokeWidth="1.9" />
-  </g>
+function Hand() {
+  // Keep the approved transparent artwork at its native 2:1 aspect ratio.
+  // Its extended index enters the woven sleeve at the local origin.
+  return <image href="/finger-trap/approved-hand.png" x="-218" y="-34" width="255" height="127.5" />
 }
 
 function SleeveRims() {
@@ -77,8 +67,8 @@ export function TrapIllustration({ tension }: { tension: number }) {
         <path d="M-72-81q32-17 66-10m21-1q34-5 58 11M-67 86q33 18 64 12m20 0q29 2 53-12" />
       </g>
       <g transform={transform}><SleeveRims /></g>
-      <g data-trap-hand="left" transform={`translate(${-end} 0)`}><Hand sleeve="sage" /></g>
-      <g data-trap-hand="right" transform={`translate(${end} 0) scale(-1 1)`}><Hand sleeve="blue" /></g>
+      <g data-trap-hand="left" transform={`translate(${-end} 0)`}><Hand /></g>
+      <g data-trap-hand="right" transform={`translate(${end} 0) scale(-1 1)`}><Hand /></g>
       <g data-trap-weave="" transform={transform}><WovenSurface patternId={patternId} /></g>
     </g>
     <g fill="#b6c3bc" opacity=".63"><path d="M100 102q3 10 13 14-10 3-13 13-3-10-13-13 10-4 13-14Z" /><circle cx="145" cy="88" r="4" /><circle cx="640" cy="336" r="4" /><path d="M669 315q3 8 11 10-8 3-11 11-3-8-11-11 8-2 11-10Z" /></g>
