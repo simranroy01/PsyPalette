@@ -9,6 +9,7 @@ export const leavesContent = {
   onRelease: "Letting the leaf drift represents watching a thought pass at its own pace.",
   releaseLabel: "Release leaf",
   privacy: "Thoughts stay on this screen and clear when you restart, finish, or leave.",
+  takeaway: "You can notice your thoughts without getting caught up in them.",
 } as const
 
 export const tugContent = {
@@ -17,6 +18,7 @@ export const tugContent = {
   introduction: "The monster represents difficult thoughts, fears or feelings. The rope represents struggling with them. Explore what happens when the character puts the rope down while the monster is still there.",
   during: "As the frog pulls harder, the monster pulls back. You can drop the rope whenever you choose.",
   pulling: "Pulling the rope portrays putting more effort into struggling with a difficult thought or feeling.",
+  takeaway: "You don't have to win the struggle to move towards what matters.",
   afterDrop: "The monster is still there, but the struggle has stopped. Difficult thoughts or feelings don’t have to disappear for you to do something that matters to you.",
   demo: {
     id: "water-flower",

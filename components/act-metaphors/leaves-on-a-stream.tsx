@@ -120,7 +120,8 @@ function StreamExercise({ restart, finish }: { restart: () => void; finish: () =
 
 export function LeavesOnAStream() {
   return (
-    <Metaphor id="leaves-on-a-stream" title={leavesContent.title} introduction={leavesContent.introduction} preview={<Stream />}>
+    <Metaphor id="leaves-on-a-stream" title={leavesContent.title} introduction={leavesContent.introduction}
+      takeaway={leavesContent.takeaway} preview={<Stream />}>
       {(controls) => <StreamExercise {...controls} />}
     </Metaphor>
   )

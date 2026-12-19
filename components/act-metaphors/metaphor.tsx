@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
 import { libraryHref } from "@/lib/resource-library"
+import { TherapeuticTakeaway } from "./therapeutic-takeaway"
 import styles from "./metaphors.module.css"
 
 const actLibrary = libraryHref({ category: "ACT" })
@@ -15,12 +16,13 @@ type MetaphorProps = {
   id: string
   title: string
   introduction: string
+  takeaway: string
   preview: ReactNode
   completedPreview?: ReactNode
   children: (controls: { finish: () => void; restart: () => void }) => ReactNode
 }
 
-export function Metaphor({ id, title, introduction, preview, completedPreview = preview, children }: MetaphorProps) {
+export function Metaphor({ id, title, introduction, takeaway, preview, completedPreview = preview, children }: MetaphorProps) {
   const { recordOpened } = useActivityState()
   const { sectionRef, sessionView, toggleSessionView } = useSessionView()
   const [phase, setPhase] = useState<"intro" | "playing" | "complete">("intro")
@@ -74,15 +76,8 @@ export function Metaphor({ id, title, introduction, preview, completedPreview = 
         </div>
       )}
       {phase === "complete" && (
-        <div className={styles.completion}>
-          {completedPreview}
-          <h2 tabIndex={-1} ref={phaseHeading}>Exercise complete</h2>
-          <div className={styles.controls}>
-            <Button onClick={() => setPhase("playing")}>Replay exercise</Button>
-            <Button variant="outline" nativeButton={false} render={<Link href={actLibrary} />}>Return to ACT activities</Button>
-            <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>All resources</Button>
-          </div>
-        </div>
+        <TherapeuticTakeaway heading="Something to remember" takeaway={takeaway} scene={completedPreview}
+          takeawayRef={phaseHeading} onReplay={() => setPhase("playing")} />
       )}
     </section>
   )

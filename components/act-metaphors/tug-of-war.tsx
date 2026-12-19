@@ -216,7 +216,7 @@ function TugExercise({ restart, finish }: { restart: () => void; finish: () => v
 
 export function TugOfWar() {
   return <Metaphor id="tug-of-war-with-a-monster" title={tugContent.title} introduction={tugContent.introduction}
-    preview={<TugScene />} completedPreview={<TugScene state={{ ...initialState, phase: "dropped" }} />}>
+    takeaway={tugContent.takeaway} preview={<TugScene />} completedPreview={<TugScene state={{ ...initialState, phase: "dropped", paused: true }} />}>
     {(controls) => <TugExercise {...controls} />}
   </Metaphor>
 }
