@@ -33,7 +33,7 @@
 .panel p { line-height: 1.45; }
 .feedback {
   padding: var(--space-3);
-  min-block-size: 6.5rem;
+  min-block-size: 9rem;
   border-radius: var(--radius-xl);
   background: var(--card);
   font-weight: 700;
@@ -48,6 +48,10 @@
 @container (width >= 48rem) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr); }
   .panel { align-self: stretch; }
+}
+
+@container (width < 48rem) {
+  .feedback { min-block-size: 7rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

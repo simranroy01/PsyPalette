@@ -4,7 +4,7 @@ const coat = "#dfb896"
 const outline = "#ac9483"
 
 export function WoodlandFox({ snapshot = startingQuicksand() }: { snapshot?: QuicksandSnapshot }) {
-  const { parts, eyebrows, mouth } = foxPose(snapshot, false)
+  const { parts, eyebrows, mouth, eyeHeight, sweat } = foxPose(snapshot, false)
 
   return (
     <g fill={coat} stroke={outline} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -41,10 +41,14 @@ export function WoodlandFox({ snapshot = startingQuicksand() }: { snapshot?: Qui
         <path d="M26 91c12-3 21 0 30 7 9 6 15 5 19 6 10-2 15-1 23-7 10-7 19-8 28-6 2 20-20 35-51 37-31-2-51-16-49-37Z" fill="#fff1dc" stroke="none" />
         <g fill="#e8ad9f" stroke="none" opacity=".75"><ellipse cx="43" cy="101" rx="7.2" ry="4" /><ellipse cx="108" cy="101" rx="7.2" ry="4" /></g>
         <g data-fox-part="gaze" transform={parts.gaze}>
-          <g fill="#58433e" stroke="none" data-fox-eyes=""><ellipse cx="57" cy="91" rx="3.5" ry="4.8" /><ellipse cx="94" cy="91" rx="3.5" ry="4.8" /></g>
+          <g fill="#58433e" stroke="none" data-fox-eyes=""><ellipse cx="57" cy="91" rx="3.5" ry={eyeHeight} /><ellipse cx="94" cy="91" rx="3.5" ry={eyeHeight} /></g>
           <path data-fox-brows="" d={eyebrows} fill="none" stroke="#967264" strokeWidth="1.6" />
           <ellipse cx="75.5" cy="100" rx="3.4" ry="2.1" fill="#58433e" stroke="none" />
           <path data-fox-mouth="" d={mouth} fill="none" stroke="#756052" strokeWidth="1.7" />
+        </g>
+        <g data-fox-sweat="" opacity={sweat} fill="#c5dce1" stroke="#89a8af" strokeWidth="1.2">
+          <path d="M111 68q-8 10-2 13c7 2 8-5 2-13Z" />
+          <path d="M34 80q-6 8-2 10c5 2 7-4 2-10Z" />
         </g>
       </g>
     </g>
@@ -59,7 +63,7 @@ export function QuicksandArtwork() {
       <g className="mascot-character">
         <path d="M0 192q66-30 126-16t84 6v36H0Z" fill="#d6dfc2" />
         <path d="M27 197q-2-13 38-17 61-9 110 10 31 12-7 22-75 13-119 0-20-6-22-15Z" fill="#e9d0a8" stroke="#c6ad86" strokeWidth="1.5" />
-        <g transform="translate(61 55) scale(.79)"><WoodlandFox snapshot={{ walk: 1, elapsed: 0, effort: 0 }} /></g>
+        <g transform="translate(61 55) scale(.79)"><WoodlandFox snapshot={{ ...startingQuicksand(), walk: 1 }} /></g>
         <path d="M55 196q18-7 31-4m51 5q18-2 29-8m-63 17q13 2 26-1" fill="none" stroke="#b6a382" strokeWidth="1.8" strokeLinecap="round" />
       </g>
     </svg>

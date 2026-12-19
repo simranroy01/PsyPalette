@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type ReactNode } from "react"
+import { useCallback, useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { quicksandContent } from "@/lib/act-metaphor-data"
 import { Metaphor, MetaphorControls } from "../metaphor"
@@ -11,23 +11,25 @@ import styles from "./quicksand.module.css"
 function QuicksandExercise({ restart, finish }: { restart: () => void; finish: (scene: ReactNode) => void }) {
   const [response, setResponse] = useState<QuicksandResponse>("observe")
   const [paused, setPaused] = useState(false)
+  const [ready, setReady] = useState(false)
+  const markReady = useCallback(() => setReady(true), [])
   const scene = useRef<QuicksandHandle>(null)
-  const feedback = response === "struggle" ? quicksandContent.struggling : response === "stop" ? quicksandContent.settled : quicksandContent.observe
+  const feedback = response === "struggle" ? quicksandContent.struggling : response === "stop" ? quicksandContent.settled : ready ? quicksandContent.encounter : quicksandContent.observe
 
   return (
     <>
       <div className={styles.exerciseArea}>
         <div className={styles.layout}>
-          <QuicksandScene ref={scene} active paused={paused} response={response} />
+          <QuicksandScene ref={scene} active paused={paused} response={response} onReady={markReady} />
           <section className={styles.panel} aria-label="Choose how the fox responds">
             <div className={styles.panelCopy}>
-              <h2>The soft sand</h2>
+              <h2>The quicksand</h2>
               <p>{quicksandContent.context}</p>
               <p className={styles.feedback} role="status">{feedback}</p>
             </div>
             <div className={styles.choices} role="group" aria-label="Response choices">
-              <Button variant="outline" aria-pressed={response === "struggle"} onClick={() => setResponse("struggle")}>{quicksandContent.struggle}</Button>
-              <Button variant="outline" aria-pressed={response === "stop"} onClick={() => setResponse("stop")}>{quicksandContent.stop}</Button>
+              <Button variant="outline" disabled={!ready} aria-pressed={response === "struggle"} onClick={() => setResponse("struggle")}>{quicksandContent.struggle}</Button>
+              <Button variant="outline" disabled={!ready} aria-pressed={response === "stop"} onClick={() => setResponse("stop")}>{quicksandContent.stop}</Button>
             </div>
           </section>
         </div>

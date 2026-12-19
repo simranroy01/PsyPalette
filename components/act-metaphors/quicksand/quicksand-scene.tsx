@@ -1,6 +1,6 @@
 "use client"
 
-import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
+import { useId, useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
 import { Grass, Stone } from "../illustrations"
 import { WoodlandFox } from "./quicksand-illustration"
 import { foxPose, startingQuicksand, type QuicksandResponse, type QuicksandSnapshot } from "./quicksand-motion"
@@ -20,12 +20,15 @@ function WoodlandTree({ x, y, size = 1, pale = false }: { x: number; y: number; 
   )
 }
 
-export function QuicksandScene({ active = false, paused = false, response = "observe", initial, ref }: {
-  active?: boolean; paused?: boolean; response?: QuicksandResponse; initial?: QuicksandSnapshot; ref?: Ref<QuicksandHandle>
+export function QuicksandScene({ active = false, paused = false, response = "observe", initial, ref, onReady }: {
+  active?: boolean; paused?: boolean; response?: QuicksandResponse; initial?: QuicksandSnapshot; ref?: Ref<QuicksandHandle>; onReady?: () => void
 }) {
+  const clipId = useId()
   const canvas = useRef<SVGSVGElement>(null)
   const fox = useRef<SVGGElement>(null)
   const sand = useRef<SVGGElement>(null)
+  const surface = useRef<SVGPathElement>(null)
+  const clip = useRef<SVGRectElement>(null)
   const current = useRef(initial ? { ...initial } : startingQuicksand())
 
   useImperativeHandle(ref, () => ({ getSnapshot: () => ({ ...current.current }) }), [])
@@ -36,6 +39,8 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
     const parts = Array.from(canvas.current?.querySelectorAll<SVGGElement>("[data-fox-part]") ?? [])
     const brows = canvas.current?.querySelector<SVGPathElement>("[data-fox-brows]")
     const mouth = canvas.current?.querySelector<SVGPathElement>("[data-fox-mouth]")
+    const eyes = canvas.current?.querySelectorAll<SVGEllipseElement>("[data-fox-eyes] ellipse")
+    const sweat = canvas.current?.querySelector<SVGGElement>("[data-fox-sweat]")
     let last = performance.now()
     let frame = 0
 
@@ -48,6 +53,11 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
       }
       brows?.setAttribute("d", pose.eyebrows)
       mouth?.setAttribute("d", pose.mouth)
+      for (const eye of eyes ?? []) eye.setAttribute("ry", String(pose.eyeHeight))
+      sweat?.setAttribute("opacity", String(pose.sweat))
+      clip.current?.setAttribute("height", String(480 - 114 * pose.surface))
+      surface.current?.setAttribute("opacity", String(pose.surface))
+      fox.current?.setAttribute("data-depth", String(state.depth))
       sand.current?.setAttribute("opacity", String(pose.ripples))
       sand.current?.setAttribute("transform", `rotate(${Math.sin(state.elapsed * 2.8) * state.effort * 2.5} 445 359)`)
     }
@@ -57,9 +67,20 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
       last = now
       state.elapsed += delta
       state.walk = Math.min(1, state.walk + delta / 3.4)
-      const target = state.walk === 1 && response === "struggle" ? 1 : 0
+      if (state.walk === 1) {
+        const wasReady = state.encounter >= 1.5
+        state.encounter += delta
+        if (!wasReady && state.encounter >= 1.5) onReady?.()
+      }
+      const instinct = response === "observe" && state.encounter > 0 && state.encounter < 2.2
+      const struggling = state.walk === 1 && response === "struggle"
+      const target = struggling ? 1 : instinct ? .75 : 0
       state.effort += (target - state.effort) * (1 - Math.exp(-delta * 3))
       if (Math.abs(target - state.effort) < .001) state.effort = target
+      const settleTarget = state.walk === 1 && response === "stop" ? 1 : 0
+      state.settle += (settleTarget - state.settle) * (1 - Math.exp(-delta * 2.5))
+      if (Math.abs(settleTarget - state.settle) < .001) state.settle = settleTarget
+      if (struggling || instinct) state.depth = Math.min(struggling ? 48 : 12, state.depth + delta * (struggling ? 8 : 5))
       paint()
       frame = requestAnimationFrame(draw)
     }
@@ -68,7 +89,11 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
       cancelAnimationFrame(frame)
       if (active && reducedMotion.matches) {
         state.walk = 1
-        state.effort = response === "struggle" ? 1 : 0
+        state.encounter = 2.2
+        state.effort = response === "struggle" ? 1 : response === "observe" ? .55 : 0
+        state.depth = response === "struggle" ? 48 : Math.max(12, state.depth)
+        state.settle = response === "stop" ? 1 : 0
+        onReady?.()
       }
       paint()
       if (active && !paused && !reducedMotion.matches) {
@@ -83,16 +108,17 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
       cancelAnimationFrame(frame)
       reducedMotion.removeEventListener("change", syncMotion)
     }
-  }, [active, paused, response, initial])
+  }, [active, paused, response, initial, onReady])
 
   const description = response === "struggle"
-    ? "A little fox on a woodland path with tangled symbolic ripples around the patch of soft sand."
-    : response === "stop" ? "The fox settles beside the soft sand. Gentle ripples and the sand remain visible."
-      : "A little fox walks along a woodland path towards a patch of soft sand."
+    ? "The fox struggles, visibly sinks into the symbolic quicksand and grows tired."
+    : response === "stop" ? "The fox reclines and becomes still on the surface. The quicksand remains present."
+      : "A little fox walks along a woodland path and is startled by a patch of symbolic quicksand."
 
   return (
     <div className={styles.scene} data-active={active} data-paused={paused} data-quicksand-response={response}>
       <svg ref={canvas} viewBox="0 0 720 480" role="img" aria-label={description}>
+        <defs><clipPath id={clipId}><rect ref={clip} width="720" height="480" /></clipPath></defs>
         <rect width="720" height="480" fill="#f8f0d9" />
         <circle cx="572" cy="72" r="42" fill="#f1db9b" />
         <g fill="#fffdf7" opacity=".9"><path d="M73 73q8-20 31-14 17-23 41-1 24-1 31 15ZM433 38q5-16 23-13 14-15 32 0 19-2 23 13Z" /></g>
@@ -117,7 +143,10 @@ export function QuicksandScene({ active = false, paused = false, response = "obs
         <Grass x={238} y={235} size={.65} /><Grass x={572} y={438} flower size={.9} />
         <Stone x={40} y={431} size={.8} /><Stone x={650} y={432} size={1.2} /><Stone x={672} y={439} size={.6} />
         <g fill="#fdf8e8"><circle cx="171" cy="267" r="3" /><circle cx="588" cy="272" r="4" /><circle cx="95" cy="347" r="3" /></g>
-        <g ref={fox} data-quicksand-fox="" transform={foxPose(initial ?? startingQuicksand(), false).position}><WoodlandFox snapshot={initial} /></g>
+        <g clipPath={`url(#${clipId})`}>
+          <g ref={fox} data-quicksand-fox="" transform={foxPose(initial ?? startingQuicksand(), false).position}><WoodlandFox snapshot={initial} /></g>
+        </g>
+        <path ref={surface} d="M373 366q15-4 29 0t29 0t29 0t29 0t29 0" fill="none" stroke="#c4a47f" strokeWidth="2.5" strokeLinecap="round" opacity="0" />
       </svg>
     </div>
   )
