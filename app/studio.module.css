@@ -207,7 +207,7 @@
 
 .approaches {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--space-2);
   margin-block-start: var(--space-2);
 }
@@ -218,18 +218,21 @@
   align-content: start;
   gap: var(--space-2);
   block-size: 100%;
+  min-inline-size: 0;
   padding: var(--space-1);
   border-radius: var(--radius-xl);
   text-align: center;
   font-size: var(--text-sm);
   font-weight: 800;
   line-height: 1.2;
+  cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .approachArt {
   display: grid;
   place-items: center;
-  inline-size: clamp(4.2rem, 7.45vw, 6rem);
+  inline-size: min(100%, clamp(4.2rem, 7.45vw, 6rem));
   aspect-ratio: 1;
   padding: 0.45rem;
   border-radius: 50%;
@@ -241,37 +244,35 @@
   max-block-size: 100%;
 }
 
-.generalTools {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block-start: var(--space-3);
-  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+.approach::after {
+  inline-size: 1.6rem;
+  block-size: .2rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--card);
-  font-size: var(--text-sm);
-  font-weight: 800;
-  transition: scale var(--motion-gentle) var(--ease-soft),
-    box-shadow var(--motion-gentle) var(--ease-soft);
+  background: transparent;
+  content: "";
 }
 
-.generalTools > svg {
-  margin-inline-start: auto;
+.approach[aria-selected="true"] {
+  color: var(--action);
+  font-weight: 900;
 }
 
-.generalTools .approachArt {
-  inline-size: 2.9rem;
-  padding: 0.2rem;
+.approach[aria-selected="true"] .approachArt {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
-.approach:hover, .generalTools:hover {
+.approach[aria-selected="true"]::after {
+  background: var(--action);
+}
+
+.approach:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .resourceType:hover, .generalTools:hover {
+  .resourceType:hover {
     scale: 1.01;
     box-shadow: var(--shadow-raised);
   }
@@ -280,13 +281,13 @@
     translate: 0 -2px;
   }
 
-  :is(.approach, .generalTools):hover :global(.mascot-paw) {
+  .approach:hover :global(.mascot-paw) {
     transform-box: fill-box;
     transform-origin: left bottom;
     animation: modality-wave 780ms var(--ease-soft) both;
   }
 
-  :is(.approach, .generalTools):hover :global(.mascot-eyes) {
+  .approach:hover :global(.mascot-eyes) {
     transform-box: fill-box;
     transform-origin: center;
     animation: resource-blink 780ms ease-in-out both;
@@ -365,6 +366,15 @@
 
 .collectionBody {
   margin-block-start: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modalityResults { animation: modality-reveal 240ms var(--ease-soft) both; }
+}
+
+@keyframes modality-reveal {
+  from { opacity: .55; }
+  to { opacity: 1; }
 }
 
 .emptyState {
@@ -468,8 +478,10 @@
   }
 
   .approaches {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .approach { scroll-margin-block-start: 5rem; }
 
   .resourceTypes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -483,4 +495,8 @@
   .resourceType small {
     display: none;
   }
+}
+
+@media (width < 20rem) {
+  .approaches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

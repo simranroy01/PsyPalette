@@ -1,18 +1,12 @@
 import Link from "next/link"
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { ActivityCollection } from "@/components/studio/activity-collection"
-import { ActivityGrid } from "@/components/studio/activity-grid"
+import { ModalityTabs } from "@/components/studio/modality-tabs"
 import { WorkspaceBrowse } from "@/components/studio/workspace-browse"
 import { WorkspaceWelcome } from "@/components/studio/workspace-welcome"
-import { Button } from "@/components/ui/button"
 import { BrowseMascot } from "@/components/studio/browse-mascot"
 import { SectionHeader } from "@/components/ui/section-header"
-import { activities } from "@/lib/activity-catalog"
-import { generalTools, libraryHref, modalities, resourceTypes } from "@/lib/resource-library"
+import { libraryHref, resourceTypes } from "@/lib/resource-library"
 import styles from "./studio.module.css"
-
-const featuredActivities = activities.filter((activity) => activity.featured)
 
 export default function Home() {
   return (
@@ -35,39 +29,7 @@ export default function Home() {
             ))}
           </ul>
         </section>
-        <section className={styles.library} aria-labelledby="approaches-heading">
-          <SectionHeader id="approaches-heading" title="Explore therapy modalities" />
-          <ul className={styles.approaches}>
-            {modalities.map((modality) => (
-              <li key={modality.id}>
-                <Link href={libraryHref({ category: modality.id })} className={styles.approach}>
-                  <span className={`pastel-surface ${styles.approachArt}`} data-tone={modality.tone}>
-                    <BrowseMascot category={modality.id} />
-                  </span>
-                  <span>{modality.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href={libraryHref({ category: generalTools.id })} className={styles.generalTools}>
-            <span className={`pastel-surface ${styles.approachArt}`} data-tone={generalTools.tone}>
-              <BrowseMascot category={generalTools.id} />
-            </span>
-            {generalTools.label}
-            <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" />
-          </Link>
-        </section>
-        <section className={styles.library} aria-labelledby="featured-heading">
-          <SectionHeader id="featured-heading" title="Featured interactive activities">
-            <Button variant="ghost" nativeButton={false} render={<Link href="/activities" />}>
-              All resources
-              <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" />
-            </Button>
-          </SectionHeader>
-          <div className={styles.collectionBody}>
-            <ActivityGrid activities={featuredActivities} />
-          </div>
-        </section>
+        <ModalityTabs />
         <ActivityCollection kind="recent" preview />
         <ActivityCollection kind="favourites" preview />
       </WorkspaceBrowse>
