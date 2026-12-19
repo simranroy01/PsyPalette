@@ -2,56 +2,84 @@
 
 import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
 import { AnchorShape, BoatAndRabbit } from "./anchor-illustration"
+import { depths, movePose, poses, rabbitTransforms, startingSnapshot, type AnchorStage, type OceanSnapshot } from "./anchor-motion"
 import styles from "./anchor.module.css"
 
-export type OceanHandle = { getProgress: () => number }
+export type OceanHandle = { getSnapshot: () => OceanSnapshot }
 
-const tie = { x: 551, y: 189 }
+const scale = 1.16
+const origin = { x: 150, y: 89 }
+const tie = { x: origin.x + 326 * scale, y: origin.y + 144 * scale }
+const pivot = { x: 360, y: tie.y }
+const anchorStart = 260
+const anchorEnd = 432
 
-export function OceanScene({ active = false, paused = false, target = 0, initialProgress = 0, ref }: {
-  active?: boolean; paused?: boolean; target?: number; initialProgress?: number; ref?: Ref<OceanHandle>
+export function OceanScene({ active = false, paused = false, stage = "opening", initial, hold = false, ref }: {
+  active?: boolean; paused?: boolean; stage?: AnchorStage; initial?: OceanSnapshot; hold?: boolean; ref?: Ref<OceanHandle>
 }) {
+  const canvas = useRef<SVGSVGElement>(null)
   const boat = useRef<SVGGElement>(null)
   const rope = useRef<SVGPathElement>(null)
   const anchor = useRef<SVGGElement>(null)
-  const phase = useRef({ progress: initialProgress, elapsed: 0 })
+  const bird = useRef<SVGGElement>(null)
+  const phase = useRef(initial ? { ...initial, pose: { ...initial.pose } } : startingSnapshot("opening"))
 
-  useImperativeHandle(ref, () => ({ getProgress: () => phase.current.progress }), [])
+  useImperativeHandle(ref, () => ({ getSnapshot: () => ({ ...phase.current, pose: { ...phase.current.pose } }) }), [])
 
   useLayoutEffect(() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
     const current = phase.current
+    const parts = Array.from(canvas.current?.querySelectorAll<SVGGElement>("[data-rabbit-part]") ?? [])
+    const target = hold ? current.progress : depths[stage]
+    const targetPose = hold ? { ...current.pose } : poses[stage]
     let frame = 0
     let last = performance.now()
 
     function paint() {
-      const { progress, elapsed } = current
+      const { progress, elapsed, pose, birdTravel } = current
       const moving = active && !reducedMotion.matches
-      const angle = moving ? Math.sin(elapsed / 1.05) * (3.1 * (1 - progress) + .45) : 0
-      const bob = moving ? Math.sin(elapsed / .82) * (4.5 * (1 - progress) + 1.3) : 0
-      boat.current?.setAttribute("transform", `translate(0 ${bob}) rotate(${angle} 400 189)`)
+      const angle = moving ? Math.sin(elapsed / 1.05) * (3.4 * (1 - progress) + .35) : 0
+      const bob = moving ? Math.sin(elapsed / .82) * (5.5 * (1 - progress) + 1.1) : 0
+      const drift = moving ? Math.sin(elapsed / 2.4) * (6 * (1 - progress) + .8) : 0
+      boat.current?.setAttribute("transform", `translate(${drift} ${bob}) rotate(${angle} ${pivot.x} ${pivot.y})`)
       const radians = angle * Math.PI / 180
-      const x = 400 + (tie.x - 400) * Math.cos(radians)
-      const y = tie.y + (tie.x - 400) * Math.sin(radians) + bob
-      const anchorX = 582 + (x - tie.x) * (1 - progress)
-      const anchorY = 190 + 111 * progress + (y - tie.y) * (1 - progress)
+      const x = pivot.x + (tie.x - pivot.x) * Math.cos(radians) + drift
+      const y = tie.y + (tie.x - pivot.x) * Math.sin(radians) + bob
+      const anchorX = 568 + (x - tie.x) * (1 - progress)
+      const anchorY = anchorStart + (anchorEnd - anchorStart) * progress + (y - tie.y) * (1 - progress)
       anchor.current?.setAttribute("transform", `translate(${anchorX} ${anchorY})`)
-      rope.current?.setAttribute("d", `M${x} ${y} Q${x + 21} ${y + (anchorY - y) * .58 + 7} ${anchorX} ${anchorY}`)
+      rope.current?.setAttribute("d", `M${x} ${y} Q${x + 26} ${y + (anchorY - y) * .56 + 8 * (1 - progress)} ${anchorX} ${anchorY}`)
+
+      const transforms = rabbitTransforms(pose, elapsed, moving, stage === "opening")
+      for (const part of parts) {
+        const key = part.dataset.rabbitPart as keyof typeof transforms
+        part.setAttribute("transform", transforms[key])
+      }
+      const birdX = 455 + 170 * birdTravel
+      const birdY = 112 - 24 * Math.sin(birdTravel * Math.PI)
+      bird.current?.setAttribute("transform", `translate(${birdX} ${birdY}) rotate(${moving ? Math.sin(elapsed * 2) * 3 : 0})`)
+      bird.current?.setAttribute("opacity", String(pose.bird))
     }
 
     function draw(now: number) {
       const delta = Math.max(0, Math.min(.05, (now - last) / 1000))
       last = now
       current.elapsed += delta
-      current.progress += (target - current.progress) * (1 - Math.exp(-delta * 3.8))
+      current.progress += (target - current.progress) * (1 - Math.exp(-delta * 2.5))
       if (Math.abs(target - current.progress) < .001) current.progress = target
+      movePose(current.pose, targetPose, 1 - Math.exp(-delta * 3.2))
+      if (stage === "engage" && !hold) current.birdTravel = Math.min(1, current.birdTravel + delta / 3.2)
       paint()
       frame = requestAnimationFrame(draw)
     }
 
     function syncMotion() {
       cancelAnimationFrame(frame)
-      if (reducedMotion.matches) current.progress = target
+      if (reducedMotion.matches) {
+        current.progress = target
+        current.pose = { ...targetPose }
+        if (stage === "engage" && !hold) current.birdTravel = 1
+      }
       paint()
       if (active && !paused && !reducedMotion.matches) {
         last = performance.now()
@@ -65,39 +93,58 @@ export function OceanScene({ active = false, paused = false, target = 0, initial
       cancelAnimationFrame(frame)
       reducedMotion.removeEventListener("change", syncMotion)
     }
-  }, [active, paused, target])
+  }, [active, paused, stage, hold])
+
+  const sceneDescription = {
+    opening: "A rabbit sits in a small wooden boat, looking out at the waves with the anchor raised beside it.",
+    acknowledge: "The rabbit turns towards the waves while the anchor begins to lower.",
+    connect: "The rabbit looks down and settles its paws in its lap as the anchor lowers further.",
+    engage: "The rabbit lifts its attention towards the horizon and a small bird. The anchor settles below while waves remain present.",
+  }[stage]
 
   return (
-    <div className={styles.ocean} data-active={active} data-paused={paused}>
-      <svg viewBox="0 0 800 360" role="img" aria-label={target === 0
-        ? "A rabbit sits in a wooden boat on the ocean, with the anchor raised beside the boat."
-        : "The rabbit sits in the boat with the anchor below the water. Waves remain around the boat."}>
-        <rect width="800" height="360" fill="#e6edf0" />
-        <circle cx="650" cy="66" r="40" fill="#f7edcf" />
+    <div className={styles.ocean} data-active={active} data-paused={paused} data-anchor-stage={stage}>
+      <svg ref={canvas} viewBox="0 0 720 500" role="img" aria-label={hold ? "The rabbit and anchor remain at the stage reached when the exercise finished. Waves are still present." : sceneDescription}>
+        <rect width="720" height="500" fill="#e6edf0" />
+        <circle cx="615" cy="81" r="43" fill="#f7edcf" />
         <g fill="#fffdf7" opacity=".9">
-          <path d="M72 63q7-18 28-13 15-21 37-1 23-1 27 14ZM468 44q5-16 23-13 14-15 32 0 19-2 23 13Z" />
+          <path d="M68 77q8-20 31-14 17-23 41-1 24-1 31 15ZM405 44q5-16 23-13 14-15 32 0 19-2 23 13Z" />
+          <path d="M574 129q5-12 21-10 13-13 26 0 16 1 19 10Z" opacity=".72" />
         </g>
-        <path d="M0 133c88-52 141-32 210 6h590v46H0Z" fill="#d5dfc9" />
-        <path d="M0 149q82-15 166 0t166 0 166 0 166 0 136 0V360H0Z" fill="#bcd5de" />
-        <g className={styles.waveBack} fill="#cce1e7">
-          <path d="M-70 172q62-19 124 0t124 0 124 0 124 0 124 0 124 0 124 0 124 0v70H-70Z" />
+        <path d="M0 199c67-24 120-80 196-42 33 17 65 30 102 42Zm720-12c-86-54-150-37-228 12h228Z" fill="#d8e1cc" />
+        <path d="M0 199c68-31 110-31 163-8 43 19 85 18 129 23H0Zm720-19c-69-17-123-3-181 34h181Z" fill="#c5d6bc" />
+        <path d="M0 205h720v295H0Z" fill="#a9cbd2" />
+        <path d="M0 211q77-12 150 0t150 0 150 0 150 0 120 0v100H0Z" fill="#bdd7df" />
+        <g className={styles.waveBack} fill="#d0e4e8">
+          <path d="M-100 238q70-23 140-2t140-3 140 0 140-5 140 0 140-5 140 0v87H-100Z" />
         </g>
-        <path d="M0 242q107-15 204 4t206-1 196 0 194-3v118H0Z" fill="#aecfd4" />
-        <g className={styles.waveFront} fill="#c3dce0" opacity=".85">
-          <path d="M-100 251q82-19 164 0t164 0 164 0 164 0 164 0 164 0v88H-100Z" />
+        <path d="M0 314c105-32 193 20 278 5s150-35 237-10 134 16 205-1v192H0Z" fill="#b3d2d7" />
+        <g className={styles.waveFront} fill="#c1dce0" opacity=".7">
+          <path d="M-100 351q90-22 180 0t180 0 180 0 180 0 180 0v96H-100Z" />
         </g>
-        <path d="M0 338q140-18 280 0t260-3 260 1v24H0Z" fill="#e7e2cc" opacity=".84" />
-        <g fill="none" stroke="#eef7f4" strokeWidth="3" strokeLinecap="round" className={styles.waveLines}>
-          <path d="M35 186q22-4 46 0m40 29q29 5 59 0m480-17q26 4 49-1m18 48q21-4 46 0M65 280q30-6 62-1m155 26q33 4 64 0m268-27q32-5 65-1" />
+        <path d="M0 465c134-20 218 11 328 5s194-28 282-9 89 6 110 3v36H0Z" fill="#e5e2ca" />
+        <g fill="#c2cbb9" stroke="#a6b1a1" strokeWidth="1.5">
+          <path d="M110 472q-4-10 9-12 15-2 18 10-11 5-27 2Z" /><path d="M614 477q-5-8 7-11 13-2 16 9-9 4-23 2Z" />
+        </g>
+        <g stroke="#8da99c" fill="#adc8b5" strokeWidth="1.8" strokeLinecap="round">
+          <path d="M76 476q-10-14-5-29 12 7 8 26 4-20 15-22-1 17-17 25Z" />
+          <path d="M662 469q-7-12-6-23 11 4 10 20 5-16 13-18-1 14-17 21Z" />
+        </g>
+        <g fill="none" stroke="#eff7f3" strokeWidth="3" strokeLinecap="round" className={styles.waveLines}>
+          <path d="M23 258q28-6 55 0m38-21q21 3 43 0m410-5q30-4 56 0m43 52q19-4 35 0M48 367q31-6 57-1m150 28q30 3 59-2m302-16q29-5 58-1" />
         </g>
         <g ref={boat} data-anchor-boat="">
-          <g transform="translate(225 45)"><BoatAndRabbit attentive={target > 0} /></g>
+          <g transform={`translate(${origin.x} ${origin.y}) scale(${scale})`}><BoatAndRabbit pose={initial?.pose ?? poses.opening} /></g>
         </g>
-        <g className={styles.hullWave} fill="#bcd5de" opacity=".48">
-          <path d="M-80 239q72-9 144 0t144 0 144 0 144 0 144 0 144 0 144 0v8H-80Z" />
+        <g className={styles.hullWave} fill="#c1dce0" opacity=".52">
+          <path d="M-100 315q76-13 152 0t152 0 152 0 152 0 152 0 152 0v12H-100Z" />
         </g>
-        <path ref={rope} data-anchor-rope="" d="M551 189Q572 194 582 190" fill="none" stroke="#9b876e" strokeWidth="3" strokeLinecap="round" />
-        <g ref={anchor} data-anchor-weight="" transform="translate(582 190)"><AnchorShape /></g>
+        <path ref={rope} data-anchor-rope="" d={`M${tie.x} ${tie.y} Q550 265 568 ${anchorStart}`} fill="none" stroke="#9b876e" strokeWidth="3.2" strokeLinecap="round" />
+        <g ref={anchor} data-anchor-weight="" transform={`translate(568 ${anchorStart})`}><AnchorShape /></g>
+        <g ref={bird} data-anchor-bird="" opacity="0" stroke="#a58e80" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M-17 1q6-16 17-6 8-14 18-10-3 13-15 17-6 7-15 2Z" fill="#fff7e8" />
+          <path d="M17-9l7 3-7 2" fill="#dfbd86" /><circle cx="12" cy="-7" r="1.7" fill="#625749" stroke="none" />
+        </g>
       </svg>
     </div>
   )

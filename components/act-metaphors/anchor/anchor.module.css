@@ -1,4 +1,7 @@
 .ocean {
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  justify-self: center;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-3xl);
@@ -21,7 +24,7 @@
 
 .panel {
   display: grid;
-  align-content: center;
+  grid-template-rows: auto 1fr auto;
   justify-items: start;
   gap: var(--space-3);
   min-inline-size: 0;
@@ -29,6 +32,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-3xl);
   background: var(--surface-sage);
+}
+
+.panelCopy {
+  align-self: center;
+  display: grid;
+  gap: var(--space-3);
 }
 
 .ace {
@@ -78,11 +87,14 @@
   gap: var(--space-2);
 }
 
-.completedOcean > .ocean { inline-size: 100%; }
+.completedOcean > .ocean {
+  inline-size: 100%;
+  max-inline-size: clamp(24rem, calc((100dvh - 30rem) * 1.44), 43rem);
+}
 
 @container (width >= 48rem) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr); }
-  .panel { align-self: stretch; min-block-size: 21rem; }
+  .panel { align-self: stretch; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

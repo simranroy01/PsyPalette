@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button"
 import { anchorContent } from "@/lib/act-metaphor-data"
 import { Metaphor, MetaphorControls } from "../metaphor"
 import { OceanScene, type OceanHandle } from "./ocean-scene"
+import { startingSnapshot, type AnchorStage, type OceanSnapshot } from "./anchor-motion"
 import styles from "./anchor.module.css"
 
-const depths = [0, .3, .65, 1] as const
 type Step = -1 | 0 | 1 | 2
+const stages: readonly AnchorStage[] = ["opening", "acknowledge", "connect", "engage"]
 
-function AcePanel({ step, next }: { step: Step; next: () => void }) {
+function AcePanel({ step, next, finish }: { step: Step; next: () => void; finish: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const instruction = step === -1 ? undefined : anchorContent.steps[step]
 
@@ -25,23 +26,27 @@ function AcePanel({ step, next }: { step: Step; next: () => void }) {
           <li key={item.id} aria-current={step === index ? "step" : undefined} aria-label={`${item.letter} — ${item.title}`}>{item.letter}</li>
         ))}
       </ol>
-      {instruction ? (
-        <>
+      <div className={styles.panelCopy}>
+        {instruction ? <>
           <p className={styles.counter}>Step {step + 1} of {anchorContent.steps.length}</p>
           <h2 tabIndex={-1} ref={heading} aria-describedby="ace-instruction">{instruction.letter} — {instruction.title}</h2>
           <p id="ace-instruction" className={styles.instruction}>{instruction.instruction}</p>
-          {step < 2 && <Button onClick={next}>Next step</Button>}
-        </>
-      ) : <Button onClick={next}>{anchorContent.drop}</Button>}
+        </> : <>
+          <h2>The boat and the waves</h2>
+          <p className={styles.instruction}>{anchorContent.opening}</p>
+        </>}
+      </div>
+      {step === 2 ? <Button onClick={finish}>Finish exercise</Button> :
+        <Button onClick={next}>{step === -1 ? anchorContent.drop : "Next step"}</Button>}
     </section>
   )
 }
 
-function CompletedOcean({ progress, anchored, initiallyPaused }: { progress: number; anchored: boolean; initiallyPaused: boolean }) {
+function CompletedOcean({ snapshot, stage, initiallyPaused }: { snapshot: OceanSnapshot; stage: AnchorStage; initiallyPaused: boolean }) {
   const [paused, setPaused] = useState(initiallyPaused)
   return (
     <div className={styles.completedOcean}>
-      <OceanScene active paused={paused} target={anchored ? 1 : progress} initialProgress={progress} />
+      <OceanScene active paused={paused} stage={stage} initial={snapshot} hold={stage !== "engage"} />
       <Button variant="outline" onClick={() => setPaused((value) => !value)}>{paused ? "Resume animation" : "Pause animation"}</Button>
     </div>
   )
@@ -51,25 +56,25 @@ function AnchorExercise({ restart, finish }: { restart: () => void; finish: (sce
   const [step, setStep] = useState<Step>(-1)
   const [paused, setPaused] = useState(false)
   const ocean = useRef<OceanHandle>(null)
-  const target = depths[step + 1]
+  const stage = stages[step + 1]
 
   function next() {
     setStep((previous) => previous === 2 ? previous : (previous + 1) as Step)
   }
 
   function complete() {
-    finish(<CompletedOcean progress={ocean.current?.getProgress() ?? target} anchored={step === 2} initiallyPaused={paused} />)
+    finish(<CompletedOcean snapshot={ocean.current?.getSnapshot() ?? startingSnapshot(stage)} stage={stage} initiallyPaused={paused} />)
   }
 
   return (
     <>
       <div className={styles.exerciseArea}>
         <div className={styles.layout}>
-          <OceanScene ref={ocean} active paused={paused} target={target} />
-          <AcePanel step={step} next={next} />
+          <OceanScene ref={ocean} active paused={paused} stage={stage} />
+          <AcePanel step={step} next={next} finish={complete} />
         </div>
       </div>
-      <MetaphorControls paused={paused} togglePause={() => setPaused((value) => !value)} restart={restart} finish={complete} />
+      <MetaphorControls paused={paused} togglePause={() => setPaused((value) => !value)} restart={restart} finish={step === 2 ? undefined : complete} />
     </>
   )
 }

@@ -45,6 +45,8 @@ export const anchorContent = {
   description: "Explore reconnecting with the present through three ACE steps.",
   // Introductory wording for client review, based on the supplied metaphor.
   introduction: "Imagine sitting in a boat surrounded by waves that represent difficult thoughts and feelings. Explore three guided steps for reconnecting with the present moment while the waves remain.",
+  // Opening panel wording for client review, based on the supplied metaphor.
+  opening: "The boat represents you, the waves represent thoughts and feelings, and the anchor represents reconnecting with the present moment.",
   drop: "Drop the anchor",
   steps: [
     { id: "acknowledge", letter: "A", title: "Acknowledge", instruction: "Notice the thoughts, feelings and sensations that are present." },
