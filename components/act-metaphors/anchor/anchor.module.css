@@ -1,0 +1,111 @@
+.ocean {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-blue);
+}
+
+.ocean svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.exerciseArea { container-type: inline-size; }
+
+.layout {
+  display: grid;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.7vw, 1.7rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.ace {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ace li {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-weight: 850;
+}
+
+.ace li[aria-current="step"] {
+  background: var(--action);
+  color: var(--primary-foreground);
+  border-color: var(--action);
+}
+
+.counter {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+
+.panel h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(1.25rem, 1.7vw, 1.575rem);
+  font-weight: 900;
+  line-height: 1.13;
+  border-radius: var(--radius-md);
+}
+
+.instruction { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.45; }
+
+.panel button { min-block-size: var(--control-size); }
+
+.completedOcean {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.completedOcean > .ocean { inline-size: 100%; }
+
+@container (width >= 48rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr); }
+  .panel { align-self: stretch; min-block-size: 21rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ocean[data-active="true"] .waveBack { animation: tide 6.5s ease-in-out infinite alternate; }
+  .ocean[data-active="true"] .waveFront { animation: tide 8s ease-in-out -2s infinite alternate-reverse; }
+  .ocean[data-active="true"] .hullWave { animation: tide 5.5s ease-in-out -1s infinite alternate; }
+  .ocean[data-active="true"] .waveLines { animation: tide 9s ease-in-out infinite alternate; }
+  .ocean[data-active="true"] [data-anchor-eyes] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anchor-blink 8s ease-in-out infinite;
+  }
+  .ocean[data-paused="true"] :is(.waveBack, .waveFront, .hullWave, .waveLines, [data-anchor-eyes]) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tide {
+  from { translate: -16px 0; }
+  to { translate: 16px 0; }
+}
+
+@keyframes anchor-blink {
+  0%, 52%, 57%, 100% { scale: 1; }
+  54.5% { scale: 1 .12; }
+}

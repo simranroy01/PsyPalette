@@ -39,3 +39,17 @@ export const busContent = {
   stopped: "The driver's attention has shifted to the passengers and the bus comes to a stop.",
   takeaway: "Difficult thoughts and feelings don't have to determine the direction we take in life.",
 } as const
+
+export const anchorContent = {
+  title: "Dropping Anchor",
+  description: "Explore reconnecting with the present through three ACE steps.",
+  // Introductory wording for client review, based on the supplied metaphor.
+  introduction: "Imagine sitting in a boat surrounded by waves that represent difficult thoughts and feelings. Explore three guided steps for reconnecting with the present moment while the waves remain.",
+  drop: "Drop the anchor",
+  steps: [
+    { id: "acknowledge", letter: "A", title: "Acknowledge", instruction: "Notice the thoughts, feelings and sensations that are present." },
+    { id: "connect", letter: "C", title: "Connect", instruction: "Notice your feet, gently move your hands and become aware of your posture." },
+    { id: "engage", letter: "E", title: "Engage", instruction: "Notice your surroundings and reconnect with what you are doing." },
+  ],
+  takeaway: "You can't always control the waves, but you can reconnect with the present moment.",
+} as const

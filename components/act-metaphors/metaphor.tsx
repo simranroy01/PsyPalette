@@ -19,7 +19,7 @@ type MetaphorProps = {
   takeaway: string
   preview: ReactNode
   completedPreview?: ReactNode
-  children: (controls: { finish: () => void; restart: () => void }) => ReactNode
+  children: (controls: { finish: (scene?: ReactNode) => void; restart: () => void }) => ReactNode
 }
 
 export function Metaphor({ id, title, introduction, takeaway, preview, completedPreview = preview, children }: MetaphorProps) {
@@ -27,11 +27,15 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
   const { sectionRef, sessionView, toggleSessionView } = useSessionView()
   const [phase, setPhase] = useState<"intro" | "playing" | "complete">("intro")
   const [run, setRun] = useState(0)
+  const [finishedScene, setFinishedScene] = useState<ReactNode>()
   const phaseHeading = useRef<HTMLHeadingElement>(null)
 
   useLayoutEffect(() => {
     // The App Router can hide the page without unmounting its state.
-    const clearRun = () => setPhase("intro")
+    const clearRun = () => {
+      setPhase("intro")
+      setFinishedScene(undefined)
+    }
     window.addEventListener("pagehide", clearRun)
     window.addEventListener("pageshow", clearRun)
     return () => {
@@ -72,12 +76,18 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
       {phase === "playing" && (
         <div className={styles.exercise} key={run}>
           <h2 className="sr-only" tabIndex={-1} ref={phaseHeading}>{title} exercise</h2>
-          {children({ finish: () => setPhase("complete"), restart })}
+          {children({ finish: (scene) => {
+            setFinishedScene(scene)
+            setPhase("complete")
+          }, restart })}
         </div>
       )}
       {phase === "complete" && (
-        <TherapeuticTakeaway heading="Something to remember" takeaway={takeaway} scene={completedPreview}
-          takeawayRef={phaseHeading} onReplay={() => setPhase("playing")} />
+        <TherapeuticTakeaway heading="Something to remember" takeaway={takeaway} scene={finishedScene ?? completedPreview}
+          takeawayRef={phaseHeading} onReplay={() => {
+            setFinishedScene(undefined)
+            setPhase("playing")
+          }} />
       )}
     </section>
   )
@@ -90,7 +100,7 @@ export function MetaphorControls({ paused, togglePause, restart, finish }: {
     <div className={styles.controls}>
       <Button variant="outline" onClick={togglePause}>{paused ? "Resume animation" : "Pause animation"}</Button>
       <Button variant="ghost" onClick={restart}>Restart exercise</Button>
-      <Button onClick={finish}>Finish exercise</Button>
+      <Button onClick={() => finish()}>Finish exercise</Button>
     </div>
   )
 }
