@@ -184,7 +184,7 @@ export const unwelcomeGuest = {
   title: unwelcomeGuestContent.title,
   category: "ACT",
   format: "Animated metaphor",
-  tone: "peach",
+  tone: "butter",
   availability: "available",
   route: "/activities/the-unwelcome-guest",
   featured: false,
