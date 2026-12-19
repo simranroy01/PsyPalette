@@ -534,6 +534,22 @@
     animation: mascot-scoot 700ms var(--ease-soft) both;
   }
 
+  .activity-card .act-card-art .mascot-character {
+    transform-box: fill-box;
+    transform-origin: center 80%;
+    transition: scale var(--motion-gentle) var(--ease-soft),
+      translate var(--motion-gentle) var(--ease-soft);
+  }
+
+  .activity-card:has(.activity-card-link):hover .act-card-art .mascot-character {
+    animation: none;
+    scale: var(--act-card-hover-scale, 1.12);
+    translate: var(--act-card-hover-shift, -8px) 0;
+  }
+
+  .bus-card-art { --act-card-hover-scale: 1.06; --act-card-hover-shift: -4px; }
+  .anchor-card-art { --act-card-hover-scale: 1.16; }
+
   .activity-card:has(.activity-card-link):hover .activity-card-art > svg:not(.activity-portrait) {
     translate: 0 -3px;
   }

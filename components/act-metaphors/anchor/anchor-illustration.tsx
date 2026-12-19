@@ -86,14 +86,16 @@ export function AnchorBird() {
 
 export function AnchorArtwork() {
   return (
-    <svg className="palette-mascot activity-portrait" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="palette-mascot activity-portrait act-card-art anchor-card-art" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <path className="mascot-blob" d="M210 102C159 83 99 93 68 113 29 138 17 181 41 218h169Z" />
       <g className="mascot-sparkle"><path d="M28 65q3 11 14 14-11 3-14 14-3-11-14-14 11-3 14-14Z" /><circle cx="65" cy="45" r="4" /><circle cx="184" cy="85" r="3" /></g>
       <path d="M0 163q51-16 105 1t105-4v58H0Z" fill="#bcd5e1" />
-      <g className="mascot-character" transform="translate(9 65) scale(.51)"><BoatAndRabbit /></g>
-      <path d="M0 176q53-8 103 4t107-5v43H0Z" fill="#d2e5e9" opacity=".6" />
-      <path d="M175 138q12 20 6 39" stroke="#a39276" strokeWidth="2" fill="none" />
-      <g transform="translate(181 177) scale(.6)"><AnchorShape /></g>
+      <g className="mascot-character">
+        <g transform="translate(9 65) scale(.51)"><BoatAndRabbit /></g>
+        <path d="M0 176q53-8 103 4t107-5v43H0Z" fill="#d2e5e9" opacity=".6" />
+        <path d="M175 138q12 20 6 39" stroke="#a39276" strokeWidth="2" fill="none" />
+        <g transform="translate(181 177) scale(.6)"><AnchorShape /></g>
+      </g>
       <path d="M20 195q21-3 36 0m43 12q17-3 35-2" stroke="#f4f8f5" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )

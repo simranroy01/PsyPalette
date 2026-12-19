@@ -2,7 +2,7 @@ import { Frog, Grass, LeafShape, Monster } from "./illustrations"
 
 export function MetaphorArtwork({ kind }: { kind: "stream" | "monster" }) {
   return (
-    <svg className="palette-mascot activity-portrait" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="palette-mascot activity-portrait act-card-art" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <path className="mascot-blob" d="M210 96c-45-22-113-20-149 17-34 34-21 78-6 105h155Z" />
       <g className="mascot-sparkle">
         <path d="M31 80q2 10 12 12-10 1-12 11-1-10-11-11 10-2 11-12Z" />

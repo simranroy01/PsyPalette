@@ -98,12 +98,12 @@ export function BusVehicle({ distracted = false }: { distracted?: boolean }) {
 
 export function BusArtwork() {
   return (
-    <svg className="palette-mascot activity-portrait" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="palette-mascot activity-portrait act-card-art bus-card-art" viewBox="0 0 210 218" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <path className="mascot-blob" d="M210 100C159 83 99 93 68 113 29 138 17 181 41 218h169Z" />
       <g className="mascot-sparkle"><path d="M25 54q2 10 14 14-12 3-14 14-3-11-14-14 11-4 14-14Z" /><circle cx="59" cy="41" r="4" /><circle cx="184" cy="87" r="3" /></g>
       <path d="M6 178q103-28 204-7v47H6Z" fill="#d1c9b8" />
       <path d="M8 195l28-3m100-1 28 1" stroke="#fbf6e7" strokeWidth="3" strokeLinecap="round" />
-      <g className="mascot-character" transform="translate(4 99) scale(.337)"><BusVehicle /></g>
+      <g className="mascot-character"><g transform="translate(4 99) scale(.337)"><BusVehicle /></g></g>
     </svg>
   )
 }
