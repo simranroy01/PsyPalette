@@ -27,3 +27,15 @@ export const tugContent = {
     meaning: "Watering the flower represents choosing to do something that matters to you, even while a difficult thought or feeling is still present.",
   },
 } as const
+
+export const busContent = {
+  title: "Passengers on the Bus",
+  description: "Drive with thoughts and feelings on board.",
+  introduction: "Imagine a bus travelling in the direction you want to take in life. You are the driver, and the passengers represent difficult thoughts, feelings and fears. Explore how you can respond to the passengers as you travel.",
+  passengers: ["What if you fail?", "You're not good enough", "Turn around!"],
+  argue: "Argue with the passengers",
+  continue: "Continue driving",
+  driving: "The driver is paying attention to the road. The passengers are still on the bus.",
+  stopped: "The driver's attention has shifted to the passengers and the bus comes to a stop.",
+  takeaway: "Difficult thoughts and feelings don't have to determine the direction we take in life.",
+} as const

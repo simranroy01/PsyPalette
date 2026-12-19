@@ -1,0 +1,115 @@
+.stage {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-blue);
+}
+
+.narration {
+  padding: var(--space-3) clamp(.9rem, 3vw, 1.6rem);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-sage);
+  color: var(--foreground);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  font-weight: 800;
+}
+
+.picture {
+  position: relative;
+}
+
+.bubbleArea {
+  position: absolute;
+  inset: clamp(.2rem, calc(8vw - 1.8rem), 3.4rem) 0 auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  inset-block-start: 0;
+  translate: -50% 0;
+  inline-size: clamp(8rem, 25%, 14rem);
+  padding: .45rem .65rem;
+  border: 1px solid #a5ac99;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--foreground);
+  text-align: center;
+  font-size: clamp(.875rem, 1.5vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.bubble::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  inline-size: .65rem;
+  block-size: .65rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-inline-end: 1px solid #a5ac99;
+  border-block-end: 1px solid #a5ac99;
+  background: var(--card);
+  content: "";
+}
+
+.landscape {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.choices button {
+  min-block-size: var(--control-size);
+  block-size: auto;
+  white-space: normal;
+  text-align: center;
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--surface-sage);
+  border-color: var(--action);
+}
+
+.stage [data-driver-head] {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.stage [data-driver-head="true"] { rotate: -5deg; }
+
+@media (width < 40rem) {
+  .bubble { font-size: .875rem; padding: .3rem .4rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble { animation: passenger-speech 4.6s ease-in-out both; }
+  .stage[data-active="true"] [data-bus-eyes] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: character-blink 7.8s ease-in-out infinite;
+  }
+  .stage [data-bus-eyes="owl"] { animation-delay: -2.6s; }
+  .stage [data-bus-eyes="fox"] { animation-delay: -5s; }
+  .stage [data-bus-eyes="bear"] { animation-delay: -6.3s; }
+  .stage[data-paused="false"] [data-driver-head] { transition: rotate 420ms var(--ease-soft); }
+  .stage[data-paused="true"] :is(.bubble, [data-bus-eyes]) { animation-play-state: paused; }
+}
+
+@keyframes passenger-speech {
+  0% { opacity: 0; transform: translateY(.2rem); }
+  8%, 91% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-.12rem); }
+}
+
+@keyframes character-blink {
+  0%, 52%, 57%, 100% { scale: 1 1; }
+  54.5% { scale: 1 .1; }
+}

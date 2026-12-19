@@ -1,5 +1,6 @@
 import { MetaphorArtwork } from "@/components/act-metaphors/metaphor-artwork"
 import { PaletteMascot } from "@/components/ui/palette-mascot"
+import { BusArtwork } from "@/components/act-metaphors/bus/bus-illustration"
 
 const props = {
   rabbit: "heart",
@@ -9,7 +10,8 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" }) {
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" }) {
+  if (mascot === "bus") return <BusArtwork />
   if (mascot === "stream" || mascot === "monster") return <MetaphorArtwork kind={mascot} />
 
   if (mascot === "rabbit") {
