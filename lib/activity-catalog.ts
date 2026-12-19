@@ -1,4 +1,4 @@
-import { anchorContent, busContent, leavesContent, quicksandContent, tugContent } from "./act-metaphor-data"
+import { anchorContent, busContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -10,7 +10,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest"
   featured: boolean
   demonstration: boolean
 } & (
@@ -179,6 +179,21 @@ export const quicksand = {
   mascot: "quicksand",
 } as const satisfies Activity
 
+export const unwelcomeGuest = {
+  id: "the-unwelcome-guest",
+  title: unwelcomeGuestContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/the-unwelcome-guest",
+  featured: false,
+  demonstration: false,
+  description: unwelcomeGuestContent.description,
+  resourceType: "interactive-tools",
+  mascot: "unwelcome-guest",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -191,6 +206,7 @@ export const activities: readonly Activity[] = [
   passengersOnTheBus,
   droppingAnchor,
   quicksand,
+  unwelcomeGuest,
 ]
 
 export function getActivity(id: string) {

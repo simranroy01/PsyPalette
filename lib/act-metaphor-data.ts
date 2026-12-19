@@ -70,3 +70,22 @@ export const quicksandContent = {
   stop: "Stop struggling",
   takeaway: "Constantly fighting uncomfortable thoughts and feelings can sometimes make the struggle worse.",
 } as const
+
+export const unwelcomeGuestContent = {
+  title: "The Unwelcome Guest",
+  description: "Explore making room for uncomfortable feelings while doing what matters.",
+  // Introductory and contextual wording based on the supplied metaphor, for client review.
+  introduction: "A cat is enjoying a small gathering with friends when an unexpected guest arrives. The guest symbolizes uncomfortable thoughts and feelings. Explore two ways the host responds.",
+  context: "The guest symbolizes uncomfortable thoughts and feelings. The party represents meaningful experiences. Personal boundaries with people still matter.",
+  opening: "The cat and its friends are enjoying their gathering.",
+  knock: "Someone knocks. The cat goes to see who is at the door.",
+  arrival: "An unexpected guest is waiting outside. Explore either response.",
+  keep: "Keep the guest out",
+  allow: "Allow the guest inside",
+  doorway: "The scene shifts back to the doorway while the party continues.",
+  keeping: "The host stays occupied at the doorway while its friends continue enjoying the party.",
+  entering: "The host steps aside and the unexpected guest enters the room.",
+  returning: "The guest settles on a cushion, and the host turns back towards its friends.",
+  allowing: "The guest settles quietly inside. The host returns to its friends and continues enjoying the gathering.",
+  takeaway: "We can continue doing things that matter to us even when uncomfortable feelings are present.",
+} as const
