@@ -1,0 +1,42 @@
+.scene {
+  inline-size: 100%;
+  max-inline-size: 54rem;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-sage);
+}
+
+.scene svg { display: block; inline-size: 100%; block-size: auto; }
+.exerciseArea { container-type: inline-size; }
+.layout { display: grid; align-items: start; gap: var(--space-3); }
+
+.panel {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-peach);
+}
+
+.panelCopy { display: grid; gap: var(--space-3); }
+.panel h2 { font-family: var(--heading-font); font-size: clamp(1.4rem, 2.3vw, 1.8rem); font-weight: 900; line-height: 1.15; }
+.panel p { line-height: 1.5; }
+.feedback { min-block-size: 8rem; padding: var(--space-3); border-radius: var(--radius-xl); background: var(--card); font-weight: 700; }
+.question { font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 800; line-height: 1.4; }
+.panel button { min-block-size: var(--control-size); white-space: normal; block-size: auto; text-align: center; }
+.finalScene { display: grid; justify-items: center; }
+.finalScene .scene { max-inline-size: clamp(24rem, calc((100dvh - 23rem) * 1.52), 48rem); }
+
+@container (width >= 48rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr); }
+  .panel { align-self: stretch; }
+}
+
+@container (width < 48rem) {
+  .feedback { min-block-size: 5rem; }
+}

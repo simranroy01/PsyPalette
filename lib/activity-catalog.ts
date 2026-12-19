@@ -1,4 +1,4 @@
-import { anchorContent, busContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
+import { anchorContent, busContent, chessboardContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -10,7 +10,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard"
   featured: boolean
   demonstration: boolean
 } & (
@@ -209,6 +209,21 @@ export const chineseFingerTrap = {
   mascot: "finger-trap",
 } as const satisfies Activity
 
+export const chessboard = {
+  id: "the-chessboard",
+  title: chessboardContent.title,
+  category: "ACT",
+  format: "Animated metaphor",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/the-chessboard",
+  featured: false,
+  demonstration: false,
+  description: chessboardContent.description,
+  resourceType: "interactive-tools",
+  mascot: "chessboard",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -223,6 +238,7 @@ export const activities: readonly Activity[] = [
   quicksand,
   unwelcomeGuest,
   chineseFingerTrap,
+  chessboard,
 ]
 
 export function getActivity(id: string) {

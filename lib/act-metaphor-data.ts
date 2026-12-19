@@ -103,3 +103,19 @@ export const fingerTrapContent = {
   looser: "The weave loosens. Changing our response can create flexibility while discomfort is still present.",
   takeaway: "Trying harder to escape discomfort can sometimes intensify the struggle. Changing our approach can help.",
 } as const
+
+export const chessboardContent = {
+  title: "The Chessboard",
+  description: "Discover a different perspective on your thoughts and feelings.",
+  // Introductory and stage-specific wording based on the supplied metaphor, for client review.
+  introduction: "Imagine that the light and dark chess pieces represent different thoughts, feelings and internal experiences. Watch how the pieces move and explore a different perspective on the board that holds them.",
+  notice: "Notice the pieces",
+  observing: "Watch the different pieces move. Each represents a thought, feeling or internal experience.",
+  reflect: "Consider a different perspective",
+  question: "What if you are not the chess pieces, but the chessboard itself?",
+  reveal: "See the bigger picture",
+  revealing: "Notice what comes into view as the perspective expands.",
+  steady: "Observe the board",
+  steadyDescription: "The pieces continue moving, while the board remains steady beneath them. There is room for every experience.",
+  takeaway: "You are more than the thoughts and feelings you experience.",
+} as const
