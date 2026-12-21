@@ -1,6 +1,7 @@
-.scene { inline-size: 100%; max-inline-size: 55rem; justify-self: center; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-3xl); background: var(--surface-butter); }
+.scene { position: relative; inline-size: 100%; max-inline-size: 55rem; justify-self: center; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-3xl); background: #fbf5e9; }
 .scene svg { display: block; inline-size: 100%; block-size: auto; }
 .scene [role="button"]:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.scene [data-container-slip][role="button"]:hover { filter: brightness(1.06) drop-shadow(0 0 3px #718766); }
 .exerciseArea { container-type: inline-size; }
 .layout { display: grid; align-items: start; gap: var(--space-3); }
 .panel { display: grid; align-content: start; gap: var(--space-3); min-inline-size: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border-radius: var(--radius-3xl); border: 1px solid var(--border); background: var(--surface-sage); }
@@ -8,19 +9,26 @@
 .panel h3 { font-size: 1rem; font-weight: 800; }
 .panel p { line-height: 1.45; }
 .status { min-block-size: 2.7em; font-size: var(--text-sm); font-weight: 700; }
-.writeForm, .readPanel, .listArea { display: grid; gap: var(--space-2); min-inline-size: 0; }
-.writeForm label { font-size: var(--text-sm); font-weight: 700; }
-.writeForm textarea, .readPaper { width: 100%; min-inline-size: 0; min-block-size: 7rem; padding: var(--space-3); border: 1px solid #bba99b; border-radius: var(--radius-lg); color: var(--foreground); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.writeForm textarea { resize: vertical; }
-.writeForm textarea:disabled { opacity: .68; }
+.writeForm, .listArea { display: grid; gap: var(--space-2); min-inline-size: 0; }
+.paperLayer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: .75rem; background: rgb(73 70 62 / .13); }
+.paperSheet { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; width: min(100%, max(58%, 19rem)); min-width: 0; height: min(100%, max(55%, 15rem)); min-height: 0; max-height: 100%; padding: clamp(.65rem, 2vw, 1.25rem); border: 1.5px solid #bba99b; border-radius: .55rem; box-shadow: 0 7px 20px #62574726; color: var(--foreground); }
+.paperSheet label, .paperSheet h3 { font-size: var(--text-sm); font-weight: 800; }
+.writeSheet { grid-template-rows: auto minmax(0, 1fr) auto auto; animation: paper-appear .35s cubic-bezier(.2,.8,.2,1) both; }
+.readSheet { animation: paper-reveal .2s ease-out both; }
+.paperSheet textarea, .readPaper { width: 100%; min-width: 0; min-height: 0; padding: .45rem; border: 1px solid #bba99b; border-radius: .35rem; background: repeating-linear-gradient(transparent 0, transparent calc(1.5em - 1px), #8e75652b calc(1.5em - 1px), #8e75652b 1.5em) local; color: inherit; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.paperSheet textarea { resize: none; }
+.paperActions { display: flex; flex-wrap: wrap; justify-content: end; gap: .45rem; }
+.paperActions button { flex: 1 1 auto; min-block-size: var(--control-size); white-space: normal; block-size: auto; }
+@keyframes paper-appear { from { opacity: 0; transform: scale(.3) rotate(-5deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes paper-reveal { from { opacity: .4; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .writeSheet, .readSheet { animation: none; } }
 .counter { justify-self: end; font-size: .75rem; color: var(--muted-foreground); }
 .colours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; align-items: center; }
 .swatch { inline-size: 100%; aspect-ratio: 1; max-inline-size: 2.75rem; justify-self: center; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--border); font-weight: 900; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ring); }
 .swatch:disabled { opacity: .55; cursor: default; }
-.panel > button, .management button, .writeForm > button { min-block-size: var(--control-size); white-space: normal; block-size: auto; }
-.management { display: grid; gap: var(--space-2); }
-.readPaper { max-block-size: 13rem; overflow-y: auto; }
+.panel > button, .writeForm > button { min-block-size: var(--control-size); white-space: normal; block-size: auto; }
+.readPaper { overflow-y: auto; }
 .listArea { border-block-start: 1px solid var(--border); padding-block-start: var(--space-2); }
 .slipList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; max-block-size: 10rem; overflow: auto; padding: 2px; }
 .slipList button { display: flex; align-items: center; gap: .45rem; width: 100%; padding: .45rem .6rem; min-block-size: var(--control-size); text-align: start; border-radius: var(--radius-lg); background: var(--card); font-size: .85rem; font-weight: 700; }
@@ -36,4 +44,8 @@
 @container (width >= 47rem) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, .47fr); }
   .panel { align-self: stretch; }
+}
+@container (width < 35rem) {
+  .layout .scene { min-height: 20rem; display: grid; align-items: center; }
+  .paperSheet { width: 100%; height: min(100%, 17rem); }
 }

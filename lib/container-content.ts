@@ -3,9 +3,11 @@ export const containerContent = {
   title: "Container Exercise",
   description: "A space to set things aside for now.",
   introduction: "This container offers a space to temporarily set something aside and return to it when you feel ready.",
+  writingLabel: "Write a thought, feeling or memory (optional)",
+  writingPlaceholder: "Write a fictional or neutral example, or leave the slip blank…",
   demoNotice: "Demonstration only. Use fictional or neutral example text, or leave a slip blank. Avoid personal or patient information.",
   privacy: "Slips exist only during this demo and are cleared when you finish, restart, leave or reload.",
-  future: "Secure cross-session saving is planned for a future version.",
+  future: "Optional saving and reopening in future therapy sessions is planned, with privacy protections and authorized client-specific access.",
   completionNotice: "The illustration is symbolic. Your written slips have been cleared.",
   takeaway: "You can set this aside for now and return to it when you're ready.",
 } as const

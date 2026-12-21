@@ -3,7 +3,7 @@ import type { ContainerOperation } from "./container-state"
 export type PaperPose = { x: number; y: number; rotation: number; fold: number; crossing: boolean }
 
 const openingX = 384
-const staging = { x: 114, y: 295 }
+const staging = { x: 380, y: 255 }
 
 function ease(value: number) {
   const t = Math.max(0, Math.min(1, value))
@@ -20,7 +20,7 @@ export function settledPaper(slot: number): PaperPose {
 
 function dropPose(slot: number, progress: number): PaperPose {
   const target = settledPaper(slot)
-  if (progress < .24) return { ...staging, rotation: -8, fold: ease(progress / .24), crossing: false }
+  if (progress < .24) return { ...staging, rotation: mix(0, -8, ease(progress / .24)), fold: ease(progress / .24), crossing: false }
   if (progress < .4) {
     const rise = ease((progress - .24) / .16)
     return { x: staging.x, y: mix(staging.y, 82, rise), rotation: mix(-8, -3, rise), fold: 1, crossing: false }

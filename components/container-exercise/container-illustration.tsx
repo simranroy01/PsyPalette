@@ -8,16 +8,25 @@ const vessel = `${vesselOutline}Z`
 
 function Paper({ colour, pose, highlighted = false }: { colour: PaperColour; pose: PaperPose; highlighted?: boolean }) {
   const fill = paperColours.find((paper) => paper.id === colour)?.value ?? paperColours[0].value
-  const width = 114 - 36 * pose.fold
-  const height = 76 - 44 * pose.fold
+  const expansion = Math.max(0, 1 - pose.fold / .75)
+  const flapOpening = Math.min(1, (1 - pose.fold) / .25)
+  const width = 72 + 368 * expansion
+  const height = 24 + 256 * expansion
   const left = -width / 2
   const top = -height / 2
   return <g transform={`translate(${pose.x} ${pose.y}) rotate(${pose.rotation})`} strokeLinecap="round" strokeLinejoin="round">
-    <rect x={left + 2} y={top + 4} width={width} height={height} rx="5" fill="#807760" opacity=".12" />
-    <rect x={left} y={top} width={width} height={height} rx="5" fill={fill} stroke={highlighted ? "#718766" : "#b4a18c"} strokeWidth={highlighted ? 3 : 1.7} />
-    <path d={`M${left + 3} ${top + 3}H${-left - 3}L${-left - 8} ${top + height * .34}Q0 ${top + height * .53} ${left + 8} ${top + height * .34}Z`} fill="#fffdf7" opacity={pose.fold * .38} />
-    <path d={`M${left + 5} ${top + height * .35}Q0 ${top + height * .49} ${-left - 5} ${top + height * .35}`} fill="none" stroke="#a68e79" strokeWidth="1.4" opacity={.25 + pose.fold * .45} />
-    <g opacity={(1 - pose.fold) * .5} stroke="#b7a99a" strokeWidth="1.6"><path d="M-39-12H39M-39 1H33M-39 14H24" /></g>
+    <g opacity={1 - expansion} stroke={highlighted ? "#718766" : "#a68e79"} strokeWidth="1.5">
+      <rect x="-39" y="-16" width="78" height="32" rx="5" fill={fill} />
+      <path d="M-37 14L0 -3L37 14" fill="none" />
+    </g>
+    <g opacity={Math.min(1, flapOpening + expansion)}>
+      <rect x={left + 2} y={top + 4} width={width} height={height} rx="5" fill="#807760" opacity=".12" />
+      <rect x={left} y={top} width={width} height={height} rx="5" fill={fill} stroke={highlighted ? "#718766" : "#b4a18c"} strokeWidth={highlighted ? 2.5 : 1.7} />
+      <g opacity={expansion * .45} stroke="#b7a99a" strokeWidth="1.6">
+        {[-.23, -.08, .07, .22].map((line) => <path key={line} d={`M${left + width * .12} ${height * line}H${-left - width * .12}`} />)}
+      </g>
+    </g>
+    <path d={`M-37 -15L-4 ${6 - flapOpening * 43}Q0 ${9 - flapOpening * 43} 4 ${6 - flapOpening * 43}L37 -15Z`} fill={fill} stroke="#a68e79" strokeWidth="1.3" opacity={1 - expansion} />
   </g>
 }
 
@@ -41,7 +50,6 @@ export function JarIllustration({ slips = [], open = true, operation = null, sel
   const above = `${id}-above`
   const moving = operation && "id" in operation ? slips.find((slip) => slip.id === operation.id) : undefined
   const motion = moving && operation && "id" in operation ? movingPaper(moving.slot, operation.kind, operation.progress) : undefined
-  const selected = slips.find((slip) => slip.id === selectedId)
   const lid = lidPose(open, operation)
   const selectable = Boolean(onSelect && open && !operation && selectedId === null)
   const resting = slips.filter((slip) => slip.id !== moving?.id && slip.id !== selectedId).sort((a, b) => a.slot - b.slot)
@@ -80,7 +88,6 @@ export function JarIllustration({ slips = [], open = true, operation = null, sel
       <path d="M276 145Q384 164 492 145" stroke="#f3faf3" strokeWidth="2.3" />
     </g>
     {moving && motion && (motion.crossing ? <g clipPath={`url(#${above})`}><Paper colour={moving.colour} pose={motion} highlighted={operation?.kind === "retrieve"} /></g> : <Paper colour={moving.colour} pose={motion} highlighted={operation?.kind === "retrieve"} />)}
-    {selected && <Paper colour={selected.colour} pose={{ x: 114, y: 295, rotation: -8, fold: 0, crossing: false }} highlighted />}
     <g data-container-lid="" transform={`translate(${lid.x} ${lid.y}) rotate(${lid.rotation})`}><Cork x={0} y={0} rotation={0} /></g>
   </g>
 }
