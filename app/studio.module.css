@@ -105,12 +105,30 @@
 }
 
 .navLabel {
-  margin: var(--space-4) var(--space-3) var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: var(--control-size);
+  margin-block-start: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-xl);
   color: var(--sidebar-caption);
   font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-align: start;
+  cursor: pointer;
+}
+
+.navLabel:hover { background: var(--sidebar-accent); }
+.navLabel svg { flex-shrink: 0; }
+.navLabel[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .navLabel svg { transition: transform var(--motion-gentle) var(--ease-soft); }
 }
 
 .navigation {
@@ -118,6 +136,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.12rem;
 }
+
+.navigation[hidden] { display: none; }
 
 .navigation a {
   inline-size: 100%;

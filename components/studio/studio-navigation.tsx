@@ -1,9 +1,9 @@
 "use client"
 
-import { Menu01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { usePathname, useSearchParams } from "next/navigation"
-import { useRef, useState } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { NavigationLink } from "@/components/ui/navigation-link"
 import { approaches, libraryHref, resourceTypes } from "@/lib/resource-library"
@@ -15,6 +15,19 @@ const primary = [
   { label: "Favourites", href: "/favourites" },
   { label: "Recently Used", href: "/recent" },
 ] as const
+
+function NavigationGroup({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+
+  return <div role="group" aria-labelledby={id}>
+    <button type="button" id={id} className={styles.navLabel} aria-expanded={open} aria-controls={`${id}-links`}
+      onClick={() => setOpen((value) => !value)}>
+      {label}
+      <HugeiconsIcon icon={ArrowDown01Icon} size={16} aria-hidden="true" />
+    </button>
+    <ul id={`${id}-links`} className={styles.navigation} hidden={!open}>{children}</ul>
+  </div>
+}
 
 export function StudioNavigation() {
   const path = usePathname()
@@ -55,32 +68,26 @@ export function StudioNavigation() {
             </li>
           ))}
         </ul>
-        <div role="group" aria-labelledby="resource-library-nav">
-          <p id="resource-library-nav" className={styles.navLabel}>Resource Library</p>
-          <ul className={styles.navigation}>
-            {resourceTypes.map((type) => (
-              <li key={type.id}>
-                <NavigationLink href={libraryHref({ type: type.id })} onNavigate={close}
-                  aria-current={activeType === type.id && !activeCategory ? "page" : undefined}>
-                  {type.label}
-                </NavigationLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div role="group" aria-labelledby="modalities-nav">
-          <p id="modalities-nav" className={styles.navLabel}>Therapy Modalities</p>
-          <ul className={styles.navigation}>
-            {approaches.map((approach) => (
-              <li key={approach.id}>
-                <NavigationLink href={libraryHref({ category: approach.id })} onNavigate={close}
-                  aria-current={activeCategory === approach.id ? "page" : undefined}>
-                  {approach.label}
-                </NavigationLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <NavigationGroup id="resource-library-nav" label="Resource Library">
+          {resourceTypes.map((type) => (
+            <li key={type.id}>
+              <NavigationLink href={libraryHref({ type: type.id })} onNavigate={close}
+                aria-current={activeType === type.id && !activeCategory ? "page" : undefined}>
+                {type.label}
+              </NavigationLink>
+            </li>
+          ))}
+        </NavigationGroup>
+        <NavigationGroup id="modalities-nav" label="Therapy Modalities">
+          {approaches.map((approach) => (
+            <li key={approach.id}>
+              <NavigationLink href={libraryHref({ category: approach.id })} onNavigate={close}
+                aria-current={activeCategory === approach.id ? "page" : undefined}>
+                {approach.label}
+              </NavigationLink>
+            </li>
+          ))}
+        </NavigationGroup>
         <p className={styles.attribution}>by ScienceBasedHealings</p>
       </nav>
     </div>
