@@ -101,6 +101,7 @@ export const fingerTrapContent = {
   together: "Move fingers together",
   tighter: "The weave tightens. Fighting discomfort can sometimes intensify the struggle.",
   looser: "The weave loosens. Changing our response can create flexibility while discomfort is still present.",
+  released: "The illustrated hands are free. The weave remains present, symbolizing a change in our relationship with discomfort.",
   takeaway: "Trying harder to escape discomfort can sometimes intensify the struggle. Changing our approach can help.",
 } as const
 

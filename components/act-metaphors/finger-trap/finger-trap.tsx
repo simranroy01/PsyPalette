@@ -4,18 +4,20 @@ import { useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { fingerTrapContent as content } from "@/lib/act-metaphor-data"
 import { Metaphor, MetaphorControls } from "../metaphor"
-import { TrapScene, type TrapChoice } from "./trap-scene"
+import { TrapScene } from "./trap-scene"
+import type { TrapChoice } from "./trap-motion"
 import styles from "./finger-trap.module.css"
 
 function TrapExercise({ restart, finish }: { restart: () => void; finish: (scene?: ReactNode) => void }) {
   const [choice, setChoice] = useState<TrapChoice>("neutral")
   const [paused, setPaused] = useState(false)
-  const feedback = choice === "pull" ? content.tighter : choice === "together" ? content.looser : content.neutral
+  const [released, setReleased] = useState(false)
+  const feedback = choice === "pull" ? content.tighter : choice === "together" ? released ? content.released : content.looser : content.neutral
 
   return <>
     <div className={styles.exerciseArea}>
       <div className={styles.layout}>
-        <TrapScene active paused={paused} choice={choice} />
+        <TrapScene active paused={paused} choice={choice} onReleased={setReleased} />
         <section className={styles.panel} aria-label="Explore the woven trap">
           <div className={styles.panelCopy}>
             <h2>The woven trap</h2>

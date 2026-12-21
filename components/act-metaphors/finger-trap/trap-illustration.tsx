@@ -1,4 +1,5 @@
 import { useId } from "react"
+import { trapPose } from "./trap-motion"
 
 const outline = "#ac9581"
 const ribbonColors = ["#dfb6ab", "#d5c8df", "#c3d3ad", "#efd9a4"] as const
@@ -25,9 +26,8 @@ function WeavePattern({ id }: { id: string }) {
 }
 
 function Hand() {
-  // Keep the approved transparent artwork at its native 2:1 aspect ratio.
-  // Its extended index enters the woven sleeve at the local origin.
-  return <image href="/finger-trap/approved-hand.png" x="-218" y="-34" width="255" height="127.5" />
+  // Preserve the new hand's proportions. Its fingertip extends just beyond the local origin.
+  return <image href="/finger-trap/refined-hand.png" x="-238" y="-45" width="295" height="147.5" />
 }
 
 function SleeveRims() {
@@ -41,34 +41,40 @@ function SleeveRims() {
 function WovenSurface({ patternId }: { patternId: string }) {
   return <g stroke={outline} strokeLinecap="round" strokeLinejoin="round">
     <path d={shell} fill={`url(#${patternId})`} strokeWidth="2.4" />
+    <path d="M-113 33Q0 38 113 33L120 48Q0 52-120 48Z" fill="#b59b80" opacity=".15" stroke="none" />
     <path d="M-116-44Q0-48 116-44M-116 44Q0 48 116 44" stroke="#f9efd9" strokeWidth="4" opacity=".8" fill="none" />
     <path d="M-120-48Q-107 0-120 48M120-48Q107 0 120 48" fill="none" stroke="#a58e78" strokeWidth="5" />
     <path d="M-118-46Q-106 0-118 46M118-46Q106 0 118 46" fill="none" stroke="#ead6b4" strokeWidth="2.2" />
   </g>
 }
 
-export function TrapIllustration({ tension }: { tension: number }) {
+export function TrapIllustration({ tension, release = 0 }: { tension: number; release?: number }) {
   const patternId = useId()
-  const length = 214 + tension * 58
-  const radius = 46 - tension * 17
-  const end = length / 2
-  const transform = `scale(${length / 240} ${radius / 48})`
-  return <svg viewBox="0 0 760 440" role="img" aria-label={tension > .15 ? "The woven sleeve is longer and narrower, with the illustrated hands farther apart." : tension < -.15 ? "The woven sleeve is wider and shorter, with the illustrated hands closer together." : "Two illustrated hands meet a colourful woven sleeve in a neutral state."}>
+  const { length, radius, end, separation, drop, settling } = trapPose({ tension, release })
+  const transform = `translate(0 ${drop}) scale(${length / 240} ${radius / 48})`
+  const description = release === 1 ? "The illustrated hands are free beside the woven sleeve, which remains present."
+    : release > 0 ? "The illustrated fingers gently separate from the loosened woven sleeve."
+      : tension > .15 ? "The woven sleeve is longer and snug around the illustrated fingers."
+        : tension < -.15 ? "The woven sleeve loosens as the illustrated hands move closer."
+          : "Two illustrated index fingers meet a small, colourful woven sleeve."
+
+  return <svg viewBox="0 0 760 440" role="img" aria-label={description}>
     <defs><WeavePattern id={patternId} /></defs>
     <rect width="760" height="440" fill="#f9f4e8" />
     <path d="M61 179C92 82 236 50 380 61c148-11 293 12 322 112 31 106-72 198-230 207-154 18-322-12-385-77-39-38-44-78-26-124Z" fill="#e6edf0" />
     <path d="M0 382q165-44 325 8 192 54 435-24v74H0Z" fill="#e7edda" opacity=".75" />
     <ellipse cx="380" cy="310" rx="285" ry="14" fill="#a7a397" opacity=".11" />
+    <ellipse cx="380" cy="310" rx={end + 8} ry="8" fill="#8b867a" opacity={settling * .15} />
     <g transform="translate(380 208)">
       <g opacity={Math.max(0, tension)} stroke="#c1a88d" strokeLinecap="round" strokeWidth="2.8" fill="none">
-        <path d={`M${-end - 22} -65l-18-12m${end * 2 + 58} 12 18-12M${-end - 22} 69l-18 12m${end * 2 + 58} -12 18 12`} />
+        <path d={`M${-end - 6} -30l-10-8M${end + 6} -30l10-8M${-end - 6} 30l-10 8M${end + 6} 30l10 8`} />
       </g>
-      <g opacity={Math.max(0, -tension)} stroke="#a9b99b" strokeWidth="3" strokeLinecap="round" fill="none">
-        <path d="M-72-81q32-17 66-10m21-1q34-5 58 11M-67 86q33 18 64 12m20 0q29 2 53-12" />
+      <g opacity={Math.max(0, -tension) * (1 - release)} stroke="#a9b99b" strokeWidth="2.5" strokeLinecap="round" fill="none">
+        <path d="M-39-31q18-8 34-5m12 0q18-3 34 5M-39 31q18 8 34 5m12 0q18 3 34-5" />
       </g>
       <g transform={transform}><SleeveRims /></g>
-      <g data-trap-hand="left" transform={`translate(${-end} 0)`}><Hand /></g>
-      <g data-trap-hand="right" transform={`translate(${end} 0) scale(-1 1)`}><Hand /></g>
+      <g data-trap-hand="left" transform={`translate(${-end - separation} 0)`}><Hand /></g>
+      <g data-trap-hand="right" transform={`translate(${end + separation} 0) scale(-1 1)`}><Hand /></g>
       <g data-trap-weave="" transform={transform}><WovenSurface patternId={patternId} /></g>
     </g>
     <g fill="#b6c3bc" opacity=".63"><path d="M100 102q3 10 13 14-10 3-13 13-3-10-13-13 10-4 13-14Z" /><circle cx="145" cy="88" r="4" /><circle cx="640" cy="336" r="4" /><path d="M669 315q3 8 11 10-8 3-11 11-3-8-11-11 8-2 11-10Z" /></g>
