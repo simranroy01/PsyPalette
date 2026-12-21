@@ -6,6 +6,7 @@ import { QuicksandArtwork } from "@/components/act-metaphors/quicksand/quicksand
 import { GuestArtwork } from "@/components/act-metaphors/unwelcome-guest/guest-illustration"
 import { FingerTrapArtwork } from "@/components/act-metaphors/finger-trap/trap-illustration"
 import { ChessboardArtwork } from "@/components/act-metaphors/chessboard/chessboard-illustration"
+import { ContainerArtwork } from "@/components/container-exercise/container-illustration"
 
 const props = {
   rabbit: "heart",
@@ -15,7 +16,8 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" }) {
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" }) {
+  if (mascot === "container") return <ContainerArtwork />
   if (mascot === "chessboard") return <ChessboardArtwork />
   if (mascot === "finger-trap") return <FingerTrapArtwork />
   if (mascot === "unwelcome-guest") return <GuestArtwork />

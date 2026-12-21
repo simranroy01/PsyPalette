@@ -1,0 +1,22 @@
+// Introductory and demonstration wording for client review.
+export const containerContent = {
+  title: "Container Exercise",
+  description: "A space to set things aside for now.",
+  introduction: "This container offers a space to temporarily set something aside and return to it when you feel ready.",
+  demoNotice: "Demonstration only. Use fictional or neutral example text, or leave a slip blank. Avoid personal or patient information.",
+  privacy: "Slips exist only during this demo and are cleared when you finish, restart, leave or reload.",
+  future: "Secure cross-session saving is planned for a future version.",
+  completionNotice: "The illustration is symbolic. Your written slips have been cleared.",
+  takeaway: "You can set this aside for now and return to it when you're ready.",
+} as const
+
+export const paperColours = [
+  { id: "pink", label: "Soft pink", value: "#efccca" },
+  { id: "lavender", label: "Lavender", value: "#ddd1e8" },
+  { id: "sage", label: "Sage green", value: "#d7e3c2" },
+  { id: "blue", label: "Pastel blue", value: "#d0e1e8" },
+  { id: "peach", label: "Peach", value: "#efcdb8" },
+  { id: "butter", label: "Butter yellow", value: "#f1e2b8" },
+] as const
+
+export type PaperColour = (typeof paperColours)[number]["id"]

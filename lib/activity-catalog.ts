@@ -1,4 +1,5 @@
 import { anchorContent, busContent, chessboardContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
+import { containerContent } from "./container-content"
 import type { IllustrationTone } from "@/components/ui/illustration"
 import { approaches, resourceTypes, type ActivityCategory, type ResourceType } from "./resource-library"
 
@@ -10,7 +11,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container"
   featured: boolean
   demonstration: boolean
 } & (
@@ -224,6 +225,21 @@ export const chessboard = {
   mascot: "chessboard",
 } as const satisfies Activity
 
+export const containerExercise = {
+  id: "container-exercise",
+  title: containerContent.title,
+  category: "EMDR",
+  format: "Interactive exercise",
+  tone: "sage",
+  availability: "available",
+  route: "/activities/container-exercise",
+  featured: false,
+  demonstration: true,
+  description: containerContent.description,
+  resourceType: "interactive-tools",
+  mascot: "container",
+} as const satisfies Activity
+
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -239,6 +255,7 @@ export const activities: readonly Activity[] = [
   unwelcomeGuest,
   chineseFingerTrap,
   chessboard,
+  containerExercise,
 ]
 
 export function getActivity(id: string) {

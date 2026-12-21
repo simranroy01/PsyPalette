@@ -6,11 +6,9 @@ import { Button } from "@/components/ui/button"
 import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
-import { libraryHref } from "@/lib/resource-library"
+import { libraryHref, type ActivityCategory } from "@/lib/resource-library"
 import { TherapeuticTakeaway } from "./therapeutic-takeaway"
 import styles from "./metaphors.module.css"
-
-const actLibrary = libraryHref({ category: "ACT" })
 
 type MetaphorProps = {
   id: string
@@ -19,10 +17,13 @@ type MetaphorProps = {
   takeaway: string
   preview: ReactNode
   completedPreview?: ReactNode
+  category?: ActivityCategory
+  introNotice?: string
+  completionNotice?: string
   children: (controls: { finish: (scene?: ReactNode) => void; restart: () => void }) => ReactNode
 }
 
-export function Metaphor({ id, title, introduction, takeaway, preview, completedPreview = preview, children }: MetaphorProps) {
+export function Metaphor({ id, title, introduction, takeaway, preview, completedPreview = preview, category = "ACT", introNotice, completionNotice, children }: MetaphorProps) {
   const { recordOpened } = useActivityState()
   const { sectionRef, sessionView, toggleSessionView } = useSessionView()
   const [phase, setPhase] = useState<"intro" | "playing" | "complete">("intro")
@@ -63,12 +64,13 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
           <Button variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>
             {sessionView ? "Exit session view" : "Session view"}
           </Button>
-          <Button variant="ghost" nativeButton={false} render={<Link href={actLibrary} />}>ACT activities</Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href={libraryHref({ category })} />}>{category} activities</Button>
         </div>
       </SectionHeader>
       {phase === "intro" && (
         <div className={styles.intro}>
           <p>{introduction}</p>
+          {introNotice && <p>{introNotice}</p>}
           <Button onClick={() => setPhase("playing")}>Start exercise</Button>
           {preview}
         </div>
@@ -83,7 +85,7 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
         </div>
       )}
       {phase === "complete" && (
-        <TherapeuticTakeaway heading="Something to remember" takeaway={takeaway} scene={finishedScene ?? completedPreview}
+        <TherapeuticTakeaway heading="Something to remember" takeaway={takeaway} scene={finishedScene ?? completedPreview} category={category} notice={completionNotice}
           takeawayRef={phaseHeading} onReplay={() => {
             setFinishedScene(undefined)
             setPhase("playing")
