@@ -36,6 +36,7 @@ type Action =
   | { type: "tick"; elapsed: number }
   | { type: "complete" }
   | { type: "clear" }
+  | { type: "restore"; slips: PaperSlip[] }
 
 const durations: Record<ContainerOperation["kind"], number> = { add: 2.2, retrieve: 2, return: 2.2, open: 1.45, close: 1.45 }
 
@@ -49,6 +50,7 @@ function completeOperation(state: ContainerState): ContainerState {
 
 export function containerReducer(state: ContainerState, action: Action): ContainerState {
   if (action.type === "clear") return initialContainer()
+  if (action.type === "restore") return { ...initialContainer(), slips: action.slips, open: false, nextId: Math.max(0, ...action.slips.map((slip) => slip.id)) + 1 }
   if (action.type === "pause") return { ...state, paused: !state.paused }
   if (action.type === "complete") return completeOperation(state)
   if (action.type === "tick") {

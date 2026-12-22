@@ -95,14 +95,14 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
   )
 }
 
-export function MetaphorControls({ paused, togglePause, restart, finish }: {
-  paused: boolean; togglePause: () => void; restart: () => void; finish?: () => void
+export function MetaphorControls({ paused, togglePause, restart, finish, disabled = false }: {
+  paused: boolean; togglePause: () => void; restart: () => void; finish?: () => void; disabled?: boolean
 }) {
   return (
     <div className={styles.controls}>
       <Button variant="outline" onClick={togglePause}>{paused ? "Resume animation" : "Pause animation"}</Button>
-      <Button variant="ghost" onClick={restart}>Restart exercise</Button>
-      {finish && <Button onClick={() => finish()}>Finish exercise</Button>}
+      <Button variant="ghost" disabled={disabled} onClick={restart}>Restart exercise</Button>
+      {finish && <Button disabled={disabled} onClick={() => finish()}>Finish exercise</Button>}
     </div>
   )
 }

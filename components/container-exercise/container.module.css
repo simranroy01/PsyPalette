@@ -3,7 +3,9 @@
 .scene [role="button"]:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 .scene [data-container-slip][role="button"]:hover { filter: brightness(1.06) drop-shadow(0 0 3px #718766); }
 .exerciseArea { container-type: inline-size; }
-.layout { display: grid; align-items: start; gap: var(--space-3); }
+.layout { display: grid; grid-template-areas: "scene" "panel" "saved"; align-items: start; gap: var(--space-3); }
+.layout > .scene { grid-area: scene; }
+.layout > .panel { grid-area: panel; }
 .panel { display: grid; align-content: start; gap: var(--space-3); min-inline-size: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border-radius: var(--radius-3xl); border: 1px solid var(--border); background: var(--surface-sage); }
 .panel h2 { font-family: var(--heading-font); font-size: clamp(1.4rem, 2.3vw, 1.8rem); font-weight: 900; line-height: 1.15; }
 .panel h3 { font-size: 1rem; font-weight: 800; }
@@ -38,11 +40,20 @@
 .small, .privacy { font-size: .78rem; color: var(--muted-foreground); }
 .privacy { display: grid; gap: .35rem; border-block-start: 1px solid var(--border); padding-block-start: var(--space-2); }
 .privacy p:first-child { font-weight: 700; }
+.savedJars { grid-area: saved; display: grid; gap: .45rem; padding: var(--space-3); min-inline-size: 0; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--surface-sage); }
+.savedJars h3 { font-weight: 800; font-size: 1rem; }
+.savedJars > button { white-space: normal; min-block-size: var(--control-size); block-size: auto; justify-self: start; }
+.savedList { display: grid; gap: .45rem; max-block-size: 16rem; overflow-y: auto; padding: 2px; }
+.savedList li { display: grid; gap: .4rem; padding: .6rem; border-radius: var(--radius-lg); background: var(--card); }
+.savedList li > div:first-child { display: grid; font-size: .8rem; overflow-wrap: anywhere; }
+.savedList small { color: var(--muted-foreground); }
+.savedActions { display: flex; flex-wrap: wrap; gap: .25rem; }
+.savedActions button { flex: 1 1 auto; min-height: 2.75rem; white-space: normal; }
 .finalScene { display: grid; justify-items: center; }
 .finalScene .scene { max-inline-size: clamp(24rem, calc((100dvh - 27rem) * 1.5), 47rem); }
 
 @container (width >= 47rem) {
-  .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, .47fr); }
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, .47fr); grid-template-areas: "scene panel" "saved panel"; grid-template-rows: auto 1fr; }
   .panel { align-self: stretch; }
 }
 @container (width < 35rem) {

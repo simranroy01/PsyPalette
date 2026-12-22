@@ -1,14 +1,26 @@
-# Container Exercise — future secure saving
+# Container Exercise — optional saved demo jars
 
-The demonstration keeps written slips in component memory for the current exercise only. Completion retains an illustration made from slip identifiers, positions and colours, without written content. The activity library may record which activity was opened using its existing metadata-only behavior.
+Each exercise starts with temporary slips. An authenticated user may explicitly save a jar containing fictional or neutral examples, reopen it in a later session, save changes, or delete it. Saved jars open with the lid closed. The list displays only the save date and number of slips. A user may start a new exercise to create an additional jar. Unsubmitted drafts and unsaved changes are cleared when the exercise ends, restarts, or the page is left or reloaded.
 
-Before offering optional cross-session saving or client-specific retrieval:
+## Enable saved jars in Supabase
 
-- Complete and verify the Supabase authentication rollout, then establish verified therapist identity and client-specific authorization.
-- Enforce server-side, client-specific authorization for every read, write, export and deletion. Apply tenant isolation and least privilege.
-- Obtain clear consent for optional saving, explain access and retention, and allow the exercise to remain temporary.
-- Encrypt stored content and transport, manage keys separately, and exclude written slips from analytics, telemetry and application logs.
-- Establish retention periods, deletion and backup-rotation procedures, retrieval and export controls, and appropriately scoped audit records.
-- Complete a privacy and clinical governance review, including threat modeling, incident response and applicable data protection requirements, before enabling the feature.
+1. Complete the [authentication setup](supabase-authentication.md).
+2. Open Supabase Dashboard > SQL Editor > New query and run [20261222010000_saved_containers.sql](../supabase/migrations/20261222010000_saved_containers.sql) once. It adds the saved-container table, owner index, revision trigger and individual RLS policies. The application uses the existing publishable key and authenticated session.
+3. Set a stable, private server-only `CONTAINER_ENCRYPTION_KEY` containing 64 hexadecimal characters. A key can be generated using `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. The local environment already has its own key. For a protected Vercel preview, store the corresponding key in Project Settings > Environment Variables, scoped to the intended environment. Use different keys and databases for development and production. Keep the encryption key available across deployments and backups; losing it means the saved ciphertext cannot be decrypted. Do not put it in a NEXT_PUBLIC variable, commit it, or share it.
+4. Restart the development server after adding environment variables. Open the Container Exercise with an authorized fictional test account, add a neutral example, select Save jar, and confirm. Reload the exercise, open the saved jar, then open the lid and select the envelope. Save changes and test permanent deletion. Confirm a second authorized test account cannot access that saved jar.
 
-The temporary reducer and its typed slip records are the integration boundary for a future authorized persistence service. No saving controls or backend are implemented in the demo.
+## Data and access boundaries
+
+The database stores account UUID, jar UUID, timestamps, revision, slip count and authenticated AES-256-GCM ciphertext. The server binds the ciphertext to the account, jar and revision, verifies the signed-in user's identity on each operation and scopes database queries to that account. RLS provides an independent database access boundary. Saved slip contents are decrypted only when the owner requests that particular jar. No slip content is included in the saved-list response, analytics or activity metadata. No browser storage is used for slip contents.
+
+Saving is optional and requires explicit confirmation. Updates compare the record revision before writing, so stale tabs cannot overwrite newer saves. Deletion deletes the database record, with recovery from provider backups subject to the provider's backup retention. Unsaved changes are discarded when restarting or leaving; saved jars persist until explicitly deleted or the owning account is deleted.
+
+## Validation
+
+The migration was executed in an isolated PostgreSQL runtime with two fictional authenticated identities. Owner-only reads and writes, anonymous denial, revision conflicts, deletion and account-deletion cascade passed. Encryption round trips, modified ciphertext rejection, account/jar/revision binding and slip shape validation passed. A production-mode browser test against a fictional local Supabase backend verified explicit save, encrypted payload persistence, reload, closed-lid restoration, selection and reading, updates, mobile layout, account switching and deletion. Repeat the workflow on the configured Supabase project after applying the migration.
+
+## Clinical-data boundary
+
+This is account-level demonstration saving for neutral or fictional examples. Real clinical information remains outside the scope of the current prototype. Before using this feature for actual patients, establish client-specific access, verified therapist identity, appropriate consent and retention policies, key management and rotation, backup and deletion procedures, and a clinical privacy/security review. Authentication alone does not establish therapist authorization to access a particular client's record.
+
+[Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)

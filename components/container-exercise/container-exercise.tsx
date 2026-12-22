@@ -4,7 +4,9 @@ import { useEffect, useLayoutEffect, useReducer, useRef, useState, type ReactNod
 import { Button } from "@/components/ui/button"
 import { containerContent as content, paperColours } from "@/lib/container-content"
 import { Metaphor, MetaphorControls } from "@/components/act-metaphors/metaphor"
+import { useAccount } from "@/components/account/account-session"
 import { JarIllustration } from "./container-illustration"
+import { SavedJarsPanel, useSavedJars } from "./saved-jars"
 import { containerReducer, initialContainer, MAX_SLIPS, MAX_TEXT, paperVisuals, type ContainerOperation, type PaperVisual } from "./container-state"
 import styles from "./container.module.css"
 
@@ -32,7 +34,7 @@ function useDiscardWarning(dirty: boolean) {
       if (!link || link.target === "_blank" || link.hasAttribute("download")) return
       const destination = new URL(link.href, window.location.href)
       if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return
-      if (!window.confirm("Leave this demo and discard all written slips?")) {
+      if (!window.confirm("Leave this exercise and discard the unsaved changes in your jar?")) {
         event.preventDefault()
         event.stopPropagation()
       }
@@ -48,11 +50,14 @@ function useDiscardWarning(dirty: boolean) {
 
 function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene?: ReactNode) => void }) {
   const [state, dispatch] = useReducer(containerReducer, undefined, initialContainer)
+  const { profile } = useAccount()
+  const storage = useSavedJars(profile.id, state.slips, (slips) => dispatch({ type: "restore", slips }))
+  const clearSavedState = storage.clearCurrent
   const [writing, setWriting] = useState(false)
   const selected = state.slips.find((slip) => slip.id === state.selectedId)
-  const busy = state.operation !== null
+  const busy = state.operation !== null || storage.pending
   const full = state.slips.length >= MAX_SLIPS
-  const dirty = state.slips.length > 0 || state.draft.length > 0
+  const dirty = storage.changed || state.draft.length > 0
   const paperColour = paperColours.find((colour) => colour.id === state.colour) ?? paperColours[0]
   const selectionHeading = useRef<HTMLHeadingElement>(null)
   const editor = useRef<HTMLTextAreaElement>(null)
@@ -63,10 +68,10 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
   useDiscardWarning(dirty)
 
   useLayoutEffect(() => {
-    const clear = () => { dispatch({ type: "clear" }); setWriting(false) }
+    const clear = () => { dispatch({ type: "clear" }); setWriting(false); clearSavedState() }
     window.addEventListener("pagehide", clear)
     return () => window.removeEventListener("pagehide", clear)
-  }, [])
+  }, [clearSavedState])
 
   useLayoutEffect(() => {
     if (!operationKind) return
@@ -108,14 +113,15 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
   const status = state.paused && busy ? "Animation paused. Resume to continue." : operationKind === "add" || operationKind === "return" ? "Folding and placing the slip inside." : operationKind === "retrieve" ? "Lifting and unfolding the selected slip." : operationKind === "close" ? "Closing the container." : operationKind === "open" ? "Opening the container." : selected ? "The selected slip is open for reading." : state.open ? `${state.slips.length} ${state.slips.length === 1 ? "slip" : "slips"} in the open container.` : "Your container is closed."
 
   function finishRun() {
-    if (dirty && !window.confirm("Finish this demo and clear all written slips?")) return
+    if (storage.pending) return
+    if (dirty && !window.confirm("Finish this exercise and discard any unsaved changes? Saved jars will remain in your account.")) return
     finish(<div className={styles.finalScene}><ContainerScene open={false} slips={paperVisuals(state.slips)} /></div>)
   }
 
   return <>
     <div className={styles.exerciseArea}>
       <div className={styles.layout}>
-        <ContainerScene slips={paperVisuals(state.slips)} open={state.open} operation={state.operation} selectedId={state.selectedId} onSelect={writing ? undefined : (id) => dispatch({ type: "retrieve", id })}>
+        <ContainerScene slips={paperVisuals(state.slips)} open={state.open} operation={state.operation} selectedId={state.selectedId} onSelect={writing || storage.pending ? undefined : (id) => dispatch({ type: "retrieve", id })}>
           {writing && <div className={styles.paperLayer}>
             <form className={`${styles.paperSheet} ${styles.writeSheet}`} style={{ background: paperColour.value }} onSubmit={(event) => { event.preventDefault(); dispatch({ type: "add" }); setWriting(false) }}>
               <label htmlFor="container-slip-text">{content.writingLabel}</label>
@@ -161,11 +167,12 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
               </button></li>)}
             </ul></> : <p className={styles.small}>Your container is empty.</p>}
           </div>
-          <div className={styles.privacy} id="container-demo-privacy"><p>{content.demoNotice}</p><p>{content.privacy}</p><p>{content.future}</p></div>
+          <div className={styles.privacy} id="container-demo-privacy"><p>{content.demoNotice}</p><p>{content.privacy}</p><p>{content.saving}</p></div>
         </section>
+        <SavedJarsPanel storage={storage} blocked={busy || writing || selected !== undefined} dirty={dirty} />
       </div>
     </div>
-    <MetaphorControls paused={state.paused} togglePause={() => dispatch({ type: "pause" })} restart={restart} finish={finishRun} />
+    <MetaphorControls paused={state.paused} togglePause={() => dispatch({ type: "pause" })} restart={restart} finish={finishRun} disabled={storage.pending} />
   </>
 }
 

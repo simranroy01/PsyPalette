@@ -6,9 +6,9 @@ export const containerContent = {
   writingLabel: "Write a thought, feeling or memory (optional)",
   writingPlaceholder: "Write a fictional or neutral example, or leave the slip blank…",
   demoNotice: "Demonstration only. Use fictional or neutral example text, or leave a slip blank. Avoid personal or patient information.",
-  privacy: "Slips exist only during this demo and are cleared when you finish, restart, leave or reload.",
-  future: "Optional saving and reopening in future therapy sessions is planned, with privacy protections and authorized client-specific access.",
-  completionNotice: "The illustration is symbolic. Your written slips have been cleared.",
+  privacy: "Slips stay temporary unless you explicitly save your jar. Unsaved slips are cleared when you finish, restart, leave or reload.",
+  saving: "Saved jars are encrypted and linked to your account until you delete them. Use fictional or neutral examples only.",
+  completionNotice: "Your current exercise has ended. Unsaved slips have been cleared. Any saved jars remain in your account.",
   takeaway: "You can set this aside for now and return to it when you're ready.",
 } as const
 
