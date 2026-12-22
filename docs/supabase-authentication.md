@@ -23,27 +23,9 @@ Only add the actual protected preview origin once it is assigned. When productio
 
 In Authentication > Providers > Email, enable email/password authentication and enable Confirm email. Restrict new accounts to the authorized tester workflow during preview testing, for example using invite-only registration once tester accounts are created or Vercel Deployment Protection. This application has no clinical records or administrator roles. Configure the project password minimum to at least 12 characters so direct API requests follow the same requirement as the UI.
 
-In Authentication > Email Templates, configure the following templates. Preserve the subject and any desired branded prose. `RedirectTo` is the exact `/auth/confirm` URL supplied by the app for recovery and validated by Supabase's redirect allowlist.
+Keep Supabase's default Confirm signup and Reset password email templates for development. Signup and password recovery both supply the exact `/auth/confirm` redirect URL. Open the latest email link in the same browser that requested it. Both `/auth/confirm` and `/auth/callback` support PKCE confirmation; the application also accepts provider-verified token hashes for future template customization. The server signs the browser's recovery verifier at request time and checks it before exchanging a recovery code. After recovery, a signed HttpOnly 15-minute cookie is bound to the verified session. A normal sign-in session alone cannot load the password-reset form.
 
-**Confirm signup (email OTP)**
-
-```html
-<h2>Confirm your PsyPalette email</h2>
-<p>Enter this verification code in PsyPalette:</p>
-<p style="font-size: 24px; font-weight: bold; letter-spacing: 4px;">{{ .Token }}</p>
-```
-
-**Reset password**
-
-```html
-<a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=recovery">Reset your PsyPalette password</a>
-```
-
-Replace the entire old signup link template with the code template above. The signup form then asks the user to enter the emailed code and verifies it with Supabase before entering the workspace. The resend flow requests a fresh code. Supabase controls code expiration and rate limits.
-
-For reset emails, the token-hash template above allows a link to work even when opened in another browser. The default Supabase reset template using `{{ .ConfirmationURL }}` is also supported when the latest link is opened in the same browser as the recovery request. Both `/auth/confirm` and `/auth/callback` process recovery codes. The server signs the browser's recovery verifier at request time and checks it before exchanging a PKCE code. After a successful recovery, the server issues a signed, HttpOnly, 15-minute cookie bound to the verified session. A normal sign-in session alone cannot load the password-reset form. Request a new reset email after updating the application or templates. Links are single-use; check email link rewriting or security scanners with the chosen mail provider before production.
-
-Configure custom SMTP under Authentication > SMTP Settings when needed. Supabase's built-in email service is restricted and rate-limited. Use an authorized sender/domain and provider credentials stored only in Supabase. Verify deliveries and template links with authorized fictional accounts.
+Custom SMTP, branded emails, and signup OTP entry are deferred until PsyPalette has a verified sending domain. Supabase's built-in email service is restricted and rate-limited. Use authorized tester inboxes during development. Keep the default email templates until the custom sender and OTP workflow are ready. Request a fresh email after changing the application or redirect settings.
 
 ## Database migration
 
@@ -78,7 +60,7 @@ Use two authorized fictional test accounts with email inboxes controlled by test
 - The migration was executed against a separate, isolated PostgreSQL runtime with simulated `auth.users` and `auth.uid()` identities. Profile creation and backfill, known-resource foreign keys, duplicate prevention, column grants, anonymous denial and cross-account SELECT/INSERT/UPDATE/DELETE protection passed. This test verifies the SQL policies locally. Repeat the two-account checks on the configured Supabase project after applying the migration.
 - A production-build browser test verified a live rejected credential request, invalid email and mismatched password validation, show/hide password, protected-route redirects, ignoring the old browser demo flag, direct invalid reset and confirmation links, fixed redirects, and desktop/tablet/mobile authentication layouts.
 - A separate HTTP test supplied a fabricated Supabase JWT and verified that the dashboard, activities, account routes and protected flashcard artwork redirected to sign-in with private, no-store cache control.
-- The updated OTP interface was tested with simulated provider responses for successful signup initiation, an invalid code, and resend. A real recovery request for an intentionally nonexistent fictional address verified that the server created the signed HttpOnly recovery intent and PKCE verifier. Successful email delivery, OTP verification and reset of an authorized account still require a tester inbox and the email template changes.
+- A real recovery request for an intentionally nonexistent fictional address verified that the server created the signed HttpOnly recovery intent and PKCE verifier. Successful email confirmation and reset of an authorized account still require a tester inbox.
 - Real registration, verification email delivery, password recovery and authenticated account lifecycle require authorized tester inboxes and the dashboard configuration above.
 
 ## Data boundaries

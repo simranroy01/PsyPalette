@@ -10,7 +10,7 @@ const copy = {
   signup: { title: "Create your account", intro: "Get to know the PsyPalette workspace." },
   recovery: { title: "Forgot your password?", intro: "We'll send a link to securely reset your password." },
   reset: { title: "Choose a new password", intro: "Create a new password for your PsyPalette account." },
-  resend: { title: "Verify your email", intro: "Request another email verification code." },
+  resend: { title: "Verify your email", intro: "Request another email verification link." },
 }
 
 export function AuthScreen({ mode, children, title, intro }: { mode: AuthMode; children?: ReactNode; title?: string; intro?: string }) {
@@ -32,7 +32,7 @@ export function AuthScreen({ mode, children, title, intro }: { mode: AuthMode; c
             {mode === "login" ? <>
               <Link href="/forgot-password">Forgot password?</Link>
               <Link href="/signup">Create an account</Link>
-              <Link href="/auth/resend">Resend verification code</Link>
+              <Link href="/auth/resend">Resend verification email</Link>
             </> : <Link href="/login">Back to sign in</Link>}
           </div>
         </section>

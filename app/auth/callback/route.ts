@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server"
-import { confirmRecovery } from "@/lib/supabase/confirm-recovery"
+import { confirmAuthLink } from "@/lib/supabase/confirm-link"
 
 export function GET(request: NextRequest) {
-  return confirmRecovery(request)
+  return confirmAuthLink(request)
 }
