@@ -1,7 +1,9 @@
 "use client"
 
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
+import { useConfirmation } from "@/components/ui/confirmation-dialog"
 import { containerContent as content, paperColours } from "@/lib/container-content"
 import { Metaphor, MetaphorControls } from "@/components/act-metaphors/metaphor"
 import { useAccount } from "@/components/account/account-session"
@@ -25,31 +27,34 @@ function ContainerScene({ slips = [], open = true, operation = null, selectedId 
 }
 
 function useDiscardWarning(dirty: boolean) {
+  const router = useRouter()
+  const { registerLeaveGuard, confirmLeave } = useConfirmation()
   useEffect(() => {
     if (!dirty) return
-    const beforeUnload = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = "" }
+    const unregister = registerLeaveGuard({ title: "Leave this exercise?", description: "Unsaved changes to your current jar will be discarded. Your saved jar will remain in your account.", confirmLabel: "Leave exercise", destructive: true })
     const beforeNavigate = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null
       if (!link || link.target === "_blank" || link.hasAttribute("download")) return
       const destination = new URL(link.href, window.location.href)
       if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return
-      if (!window.confirm("Leave this exercise and discard the unsaved changes in your jar?")) {
-        event.preventDefault()
-        event.stopPropagation()
-      }
+      event.preventDefault()
+      event.stopPropagation()
+      void confirmLeave().then((accepted) => {
+        if (accepted) router.push(`${destination.pathname}${destination.search}${destination.hash}`)
+      })
     }
-    window.addEventListener("beforeunload", beforeUnload)
     document.addEventListener("click", beforeNavigate, true)
     return () => {
-      window.removeEventListener("beforeunload", beforeUnload)
+      unregister()
       document.removeEventListener("click", beforeNavigate, true)
     }
-  }, [dirty])
+  }, [dirty, registerLeaveGuard, confirmLeave, router])
 }
 
 function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene?: ReactNode) => void }) {
   const [state, dispatch] = useReducer(containerReducer, undefined, initialContainer)
+  const { confirm } = useConfirmation()
   const { profile } = useAccount()
   const restore = useCallback((slips: PaperSlip[]) => dispatch({ type: "restore", slips }), [])
   const storage = useSavedJar(profile.id, state.slips, restore)
@@ -113,9 +118,9 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
 
   const status = state.paused && busy ? "Animation paused. Resume to continue." : operationKind === "add" || operationKind === "return" ? "Folding and placing the slip inside." : operationKind === "retrieve" ? "Lifting and unfolding the selected slip." : operationKind === "close" ? "Closing the container." : operationKind === "open" ? "Opening the container." : selected ? "The selected slip is open for reading." : state.open ? `${state.slips.length} ${state.slips.length === 1 ? "slip" : "slips"} in the open container.` : "Your container is closed."
 
-  function finishRun() {
+  async function finishRun() {
     if (storage.pending) return
-    if (dirty && !window.confirm("Finish this exercise and discard any unsaved changes? Your saved jar will remain in your account.")) return
+    if (dirty && !await confirm({ title: "Finish this exercise?", description: "Any unsaved changes will be discarded. Your saved jar will remain in your account.", confirmLabel: "Finish exercise", destructive: true })) return
     finish(<div className={styles.finalScene}><ContainerScene open={false} slips={paperVisuals(state.slips)} /></div>)
   }
 
@@ -140,7 +145,9 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
               <h3 id="opened-slip-title" tabIndex={-1} ref={selectionHeading}>Slip {selected.id}</h3>
               <div className={styles.readPaper} tabIndex={0}>{selected.text || "Blank slip"}</div>
               <div className={styles.paperActions}>
-                <Button variant="outline" onClick={() => { if (window.confirm("Remove this slip from the current demo?")) { dispatch({ type: "remove", id: selected.id }) } }}>Remove slip</Button>
+                <Button variant="outline" onClick={async () => {
+                  if (await confirm({ title: "Remove this slip?", description: "This slip will be removed from your current jar. Save your changes if you want the removal to be remembered.", confirmLabel: "Remove slip", destructive: true })) dispatch({ type: "remove", id: selected.id })
+                }}>Remove slip</Button>
                 <Button onClick={() => dispatch({ type: "return" })}>Return to jar</Button>
               </div>
             </section>

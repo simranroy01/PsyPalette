@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { useConfirmation } from "@/components/ui/confirmation-dialog"
 import { deleteSavedContainer, getSavedContainer, saveContainer } from "@/lib/supabase/container-actions"
 import type { LegacyContainer, SavedContainer } from "@/lib/saved-container-data"
 import type { PaperSlip } from "./container-state"
 import styles from "./container.module.css"
 
 export function useSavedJar(accountId: string, slips: PaperSlip[], restore: (slips: PaperSlip[]) => void) {
+  const { confirm } = useConfirmation()
   const [active, setActive] = useState<SavedContainer | null>(null)
   const [savedSlips, setSavedSlips] = useState<PaperSlip[] | null>(null)
   const [legacy, setLegacy] = useState<LegacyContainer[]>([])
@@ -43,7 +45,11 @@ export function useSavedJar(accountId: string, slips: PaperSlip[], restore: (sli
 
   async function save() {
     if (!ready || loading || requestRunning.current || !canSave) return
-    if (!window.confirm("Save the envelopes in your jar to your account? The saved contents are encrypted and retained until you delete them. Only save fictional or neutral examples, without personal or patient information.")) return
+    if (!await confirm({
+      title: "Save your jar?",
+      description: "Your saved envelopes are encrypted and remain in your account until you delete them. Save fictional or neutral examples only, without personal or patient information.",
+      confirmLabel: "Save jar",
+    })) return
     requestRunning.current = true
     setPending(true)
     setStatus("")
@@ -62,7 +68,7 @@ export function useSavedJar(accountId: string, slips: PaperSlip[], restore: (sli
 
   async function reload(dirty: boolean) {
     if (loading || requestRunning.current) return
-    if (dirty && !window.confirm("Reload your saved jar and discard any unsaved changes?")) return
+    if (dirty && !await confirm({ title: "Reload your saved jar?", description: "Any unsaved changes to your current jar will be discarded.", confirmLabel: "Reload jar", destructive: true })) return
     requestRunning.current = true
     setPending(true)
     setStatus("")
@@ -90,7 +96,8 @@ export function useSavedJar(accountId: string, slips: PaperSlip[], restore: (sli
   }
 
   async function remove() {
-    if (!active || legacy.length || remainingLegacy || loading || requestRunning.current || !window.confirm("Permanently delete the saved envelopes from your account? The current jar will remain temporary until you finish or leave.")) return
+    if (!active || legacy.length || remainingLegacy || loading || requestRunning.current) return
+    if (!await confirm({ title: "Delete your saved jar?", description: "The saved envelopes will be permanently deleted from your account. The current jar will remain temporary until you finish or leave.", confirmLabel: "Delete saved jar", destructive: true })) return
     requestRunning.current = true
     setPending(true)
     setStatus("")

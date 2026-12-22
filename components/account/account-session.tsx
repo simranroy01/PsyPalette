@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createBrowserSupabase } from "@/lib/supabase/browser"
 import { updateDisplayName } from "@/lib/supabase/account-actions"
 import type { AccountProfile } from "@/lib/supabase/account-types"
+import { useConfirmation } from "@/components/ui/confirmation-dialog"
 
 type AccountSession = {
   profile: AccountProfile
@@ -22,6 +23,7 @@ export function useAccount() {
 }
 
 export function AccountProvider({ initialProfile, children }: { initialProfile: AccountProfile; children: ReactNode }) {
+  const { allowDocumentExit, confirmLeave } = useConfirmation()
   const [profile, setProfile] = useState(initialProfile)
   const [signingOut, setSigningOut] = useState(false)
   const [logoutError, setLogoutError] = useState("")
@@ -30,9 +32,10 @@ export function AccountProvider({ initialProfile, children }: { initialProfile: 
   const exit = useCallback(() => {
     if (leaving.current) return
     leaving.current = true
+    allowDocumentExit()
     // A document navigation discards all temporary exercise and account state.
     window.location.replace("/login")
-  }, [])
+  }, [allowDocumentExit])
 
   useEffect(() => {
     const supabase = createBrowserSupabase()
@@ -68,6 +71,7 @@ export function AccountProvider({ initialProfile, children }: { initialProfile: 
 
   async function logout() {
     if (signingOut || leaving.current) return
+    if (!await confirmLeave({ title: "Sign out?", confirmLabel: "Sign out" })) return
     setSigningOut(true)
     setLogoutError("")
     try {

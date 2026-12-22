@@ -4,6 +4,7 @@ import { verifiedAccount } from "@/lib/supabase/server"
 import { AccountProvider } from "@/components/account/account-session"
 import { AppShell } from "@/components/studio/app-shell"
 import { getActivity } from "@/lib/activity-catalog"
+import { ConfirmationProvider } from "@/components/ui/confirmation-dialog"
 
 async function AuthenticatedWorkspace({ children }: { children: ReactNode }) {
   const { supabase, user } = await verifiedAccount()
@@ -20,9 +21,9 @@ async function AuthenticatedWorkspace({ children }: { children: ReactNode }) {
     recent: (recentResult.data ?? []).map((row) => row.resource_id as string).filter((id) => Boolean(getActivity(id))),
     ready: !favouriteResult.error && !recentResult.error,
   }
-  return <AccountProvider key={user.id} initialProfile={profile}>
+  return <ConfirmationProvider key={user.id}><AccountProvider initialProfile={profile}>
     <AppShell preferences={preferences}>{children}</AppShell>
-  </AccountProvider>
+  </AccountProvider></ConfirmationProvider>
 }
 
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {

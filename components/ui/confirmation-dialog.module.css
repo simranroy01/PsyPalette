@@ -1,0 +1,33 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(29rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-raised);
+}
+
+.dialog::backdrop { background: rgb(55 62 49 / .48); }
+
+.content { display: grid; gap: var(--space-3); padding: clamp(1.25rem, 4vw, 2rem); }
+.content h2 { font-family: var(--heading-font); font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 900; line-height: 1.2; }
+.content p { color: var(--muted-foreground); line-height: 1.55; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+.actions button { min-height: var(--control-size); height: auto; white-space: normal; padding-inline: var(--space-4); }
+.actions .destructive { background: var(--surface-peach); color: #754a3e; border-color: color-mix(in srgb, #754a3e 24%, var(--surface-peach)); }
+.actions .destructive:hover { background: color-mix(in srgb, var(--surface-peach) 84%, #754a3e 16%); }
+.dialog[open] .content { animation: appear var(--motion-gentle) var(--ease-soft) both; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 420px) { .actions button { flex: 1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .dialog[open] .content { animation: none; } }

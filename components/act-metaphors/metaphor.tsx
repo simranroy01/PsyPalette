@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
+import { useConfirmation } from "@/components/ui/confirmation-dialog"
 import { SectionHeader } from "@/components/ui/section-header"
 import { useActivityState } from "@/components/studio/activity-state"
 import { useSessionView } from "@/components/studio/use-session-view"
@@ -25,6 +26,7 @@ type MetaphorProps = {
 
 export function Metaphor({ id, title, introduction, takeaway, preview, completedPreview = preview, category = "ACT", introNotice, completionNotice, children }: MetaphorProps) {
   const { recordOpened } = useActivityState()
+  const { confirm } = useConfirmation()
   const { sectionRef, sessionView, toggleSessionView } = useSessionView()
   const [phase, setPhase] = useState<"intro" | "playing" | "complete">("intro")
   const [run, setRun] = useState(0)
@@ -51,8 +53,8 @@ export function Metaphor({ id, title, introduction, takeaway, preview, completed
     if (phase !== "intro") phaseHeading.current?.focus()
   }, [phase, run])
 
-  function restart() {
-    if (window.confirm("Restart this exercise and clear this run?")) {
+  async function restart() {
+    if (await confirm({ title: "Restart this exercise?", description: "Your current exercise will be cleared and you can begin again.", confirmLabel: "Restart exercise", destructive: true })) {
       setRun((previous) => previous + 1)
     }
   }
