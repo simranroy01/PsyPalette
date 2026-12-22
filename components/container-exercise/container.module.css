@@ -43,10 +43,8 @@
 .savedJars { grid-area: saved; display: grid; gap: .45rem; padding: var(--space-3); min-inline-size: 0; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--surface-sage); }
 .savedJars h3 { font-weight: 800; font-size: 1rem; }
 .savedJars > button { white-space: normal; min-block-size: var(--control-size); block-size: auto; justify-self: start; }
-.savedList { display: grid; gap: .45rem; max-block-size: 16rem; overflow-y: auto; padding: 2px; }
-.savedList li { display: grid; gap: .4rem; padding: .6rem; border-radius: var(--radius-lg); background: var(--card); }
-.savedList li > div:first-child { display: grid; font-size: .8rem; overflow-wrap: anywhere; }
-.savedList small { color: var(--muted-foreground); }
+.savedSummary { display: grid; gap: .2rem; padding: .6rem; border-radius: var(--radius-lg); background: var(--card); }
+.savedSummary strong { font-size: .9rem; }
 .savedActions { display: flex; flex-wrap: wrap; gap: .25rem; }
 .savedActions button { flex: 1 1 auto; min-height: 2.75rem; white-space: normal; }
 .finalScene { display: grid; justify-items: center; }

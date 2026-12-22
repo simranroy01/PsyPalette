@@ -1,13 +1,13 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { containerContent as content, paperColours } from "@/lib/container-content"
 import { Metaphor, MetaphorControls } from "@/components/act-metaphors/metaphor"
 import { useAccount } from "@/components/account/account-session"
 import { JarIllustration } from "./container-illustration"
-import { SavedJarsPanel, useSavedJars } from "./saved-jars"
-import { containerReducer, initialContainer, MAX_SLIPS, MAX_TEXT, paperVisuals, type ContainerOperation, type PaperVisual } from "./container-state"
+import { SavedJarPanel, useSavedJar } from "./saved-jars"
+import { containerReducer, initialContainer, MAX_SLIPS, MAX_TEXT, paperVisuals, type ContainerOperation, type PaperSlip, type PaperVisual } from "./container-state"
 import styles from "./container.module.css"
 
 function ContainerScene({ slips = [], open = true, operation = null, selectedId = null, onSelect, children }: {
@@ -51,7 +51,8 @@ function useDiscardWarning(dirty: boolean) {
 function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene?: ReactNode) => void }) {
   const [state, dispatch] = useReducer(containerReducer, undefined, initialContainer)
   const { profile } = useAccount()
-  const storage = useSavedJars(profile.id, state.slips, (slips) => dispatch({ type: "restore", slips }))
+  const restore = useCallback((slips: PaperSlip[]) => dispatch({ type: "restore", slips }), [])
+  const storage = useSavedJar(profile.id, state.slips, restore)
   const clearSavedState = storage.clearCurrent
   const [writing, setWriting] = useState(false)
   const selected = state.slips.find((slip) => slip.id === state.selectedId)
@@ -114,7 +115,7 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
 
   function finishRun() {
     if (storage.pending) return
-    if (dirty && !window.confirm("Finish this exercise and discard any unsaved changes? Saved jars will remain in your account.")) return
+    if (dirty && !window.confirm("Finish this exercise and discard any unsaved changes? Your saved jar will remain in your account.")) return
     finish(<div className={styles.finalScene}><ContainerScene open={false} slips={paperVisuals(state.slips)} /></div>)
   }
 
@@ -169,7 +170,7 @@ function ContainerRun({ restart, finish }: { restart: () => void; finish: (scene
           </div>
           <div className={styles.privacy} id="container-demo-privacy"><p>{content.demoNotice}</p><p>{content.privacy}</p><p>{content.saving}</p></div>
         </section>
-        <SavedJarsPanel storage={storage} blocked={busy || writing || selected !== undefined} dirty={dirty} />
+        <SavedJarPanel storage={storage} blocked={busy || writing || selected !== undefined} dirty={dirty} />
       </div>
     </div>
     <MetaphorControls paused={state.paused} togglePause={() => dispatch({ type: "pause" })} restart={restart} finish={finishRun} disabled={storage.pending} />

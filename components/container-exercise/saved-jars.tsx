@@ -2,131 +2,134 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { deleteSavedContainer, listSavedContainers, openSavedContainer, saveContainer } from "@/lib/supabase/container-actions"
-import type { SavedContainer } from "@/lib/saved-container-data"
+import { deleteSavedContainer, getSavedContainer, saveContainer } from "@/lib/supabase/container-actions"
+import type { LegacyContainer, SavedContainer } from "@/lib/saved-container-data"
 import type { PaperSlip } from "./container-state"
 import styles from "./container.module.css"
 
-export function useSavedJars(accountId: string, slips: PaperSlip[], restore: (slips: PaperSlip[]) => void) {
-  const [jars, setJars] = useState<SavedContainer[]>([])
+export function useSavedJar(accountId: string, slips: PaperSlip[], restore: (slips: PaperSlip[]) => void) {
   const [active, setActive] = useState<SavedContainer | null>(null)
   const [savedSlips, setSavedSlips] = useState<PaperSlip[] | null>(null)
+  const [legacy, setLegacy] = useState<LegacyContainer[]>([])
+  const [remainingLegacy, setRemainingLegacy] = useState(0)
   const [ready, setReady] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [pending, setPending] = useState(false)
-  const [status, setStatus] = useState("Loading saved jars…")
+  const [status, setStatus] = useState("Checking your saved jar...")
   const requestRunning = useRef(false)
   const newId = useRef<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    void listSavedContainers(accountId).then((result) => {
+    void getSavedContainer(accountId).then((result) => {
       if (cancelled) return
-      if (result.containers) { setJars(result.containers); setReady(true); setStatus("") }
-      else setStatus(result.error ?? "Saved jars could not be loaded.")
-    }).catch(() => { if (!cancelled) setStatus("Saved jars could not be loaded.") })
+      if (result.error) { setStatus(result.error); return }
+      if (result.container && result.slips) {
+        restore(result.slips)
+        setSavedSlips(result.slips)
+        setActive(result.container)
+        setLegacy(result.legacy ?? [])
+        setRemainingLegacy(result.remainingLegacy ?? 0)
+        setStatus("Your saved jar is ready. Open the lid whenever you're ready.")
+      } else setStatus("")
+      setReady(true)
+    }).catch(() => { if (!cancelled) setStatus("Your saved jar could not be loaded.") })
+      .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
-  }, [accountId])
+  }, [accountId, restore])
 
   const changed = active ? slips !== savedSlips : slips.length > 0
-
-  function updateList(container: SavedContainer) {
-    setJars((previous) => [container, ...previous.filter((jar) => jar.id !== container.id)])
-  }
+  const canSave = changed || legacy.length > 0
 
   async function save() {
-    if (!ready || requestRunning.current || !changed) return
-    if (!window.confirm("Save this jar to your account? Its slips will be encrypted and retained until you delete the saved jar. Only save fictional or neutral examples, without personal or patient information.")) return
+    if (!ready || loading || requestRunning.current || !canSave) return
+    if (!window.confirm("Save the envelopes in your jar to your account? The saved contents are encrypted and retained until you delete them. Only save fictional or neutral examples, without personal or patient information.")) return
     requestRunning.current = true
     setPending(true)
     setStatus("")
     try {
       const id = active?.id ?? (newId.current ??= window.crypto.randomUUID())
-      const result = await saveContainer(accountId, id, active?.revision ?? null, slips, true)
-      if (!result.container) { setStatus(result.error ?? "This jar could not be saved."); return }
+      const result = await saveContainer(accountId, id, active?.revision ?? null, slips, true, legacy)
+      if (!result.container) { setStatus(result.error ?? "Your jar could not be saved."); return }
       setActive(result.container)
       setSavedSlips(slips)
-      updateList(result.container)
+      setLegacy([])
       newId.current = null
-      setStatus("Your jar is saved. You can revisit it later.")
-    } catch { setStatus("This jar could not be saved. Please try again.") }
+      setStatus("Your jar is saved. You can add more envelopes and save changes whenever you like.")
+    } catch { setStatus("Your jar could not be saved. Please try again.") }
     finally { requestRunning.current = false; setPending(false) }
   }
 
-  async function open(jar: SavedContainer, dirty: boolean) {
-    if (requestRunning.current) return
-    if (dirty && !window.confirm("Open this saved jar and discard the unsaved changes in your current jar?")) return
+  async function reload(dirty: boolean) {
+    if (loading || requestRunning.current) return
+    if (dirty && !window.confirm("Reload your saved jar and discard any unsaved changes?")) return
     requestRunning.current = true
     setPending(true)
     setStatus("")
     try {
-      const result = await openSavedContainer(accountId, jar.id)
-      if (!result.container || !result.slips) { setStatus(result.error ?? "This jar could not be opened."); return }
-      restore(result.slips)
-      setSavedSlips(result.slips)
-      setActive(result.container)
-      updateList(result.container)
+      const result = await getSavedContainer(accountId)
+      if (result.error) { setStatus(result.error); return }
+      if (result.container && result.slips) {
+        restore(result.slips)
+        setSavedSlips(result.slips)
+        setActive(result.container)
+        setLegacy(result.legacy ?? [])
+        setRemainingLegacy(result.remainingLegacy ?? 0)
+        setStatus("Your saved jar is ready. Open the lid whenever you're ready.")
+      } else {
+        setActive(null)
+        setSavedSlips(null)
+        setLegacy([])
+        setRemainingLegacy(0)
+        setStatus("You don't have a saved jar yet.")
+      }
       newId.current = null
-      setStatus("Saved jar loaded. Open the lid whenever you are ready.")
-    } catch { setStatus("This jar could not be opened. Please try again.") }
-    finally { requestRunning.current = false; setPending(false) }
-  }
-
-  async function remove(jar: SavedContainer) {
-    if (requestRunning.current || !window.confirm("Permanently delete this saved jar from your account? An open copy will remain temporary until you finish or leave.")) return
-    requestRunning.current = true
-    setPending(true)
-    setStatus("")
-    try {
-      const result = await deleteSavedContainer(accountId, jar.id, jar.revision)
-      if (!result.success) { setStatus(result.error ?? "This jar could not be deleted."); return }
-      setJars((previous) => previous.filter((item) => item.id !== jar.id))
-      if (active?.id === jar.id) { setActive(null); setSavedSlips(null); newId.current = null }
-      setStatus("Saved jar deleted.")
-    } catch { setStatus("This jar could not be deleted. Please try again.") }
-    finally { requestRunning.current = false; setPending(false) }
-  }
-
-  async function refresh() {
-    if (requestRunning.current) return
-    requestRunning.current = true
-    setPending(true)
-    try {
-      const result = await listSavedContainers(accountId)
-      if (!result.containers) { setStatus(result.error ?? "Saved jars could not be loaded."); return }
-      setJars(result.containers)
       setReady(true)
-      setStatus("Saved jars refreshed.")
-    } catch { setStatus("Saved jars could not be loaded.") }
+    } catch { setStatus("Your saved jar could not be loaded. Please try again.") }
+    finally { requestRunning.current = false; setPending(false) }
+  }
+
+  async function remove() {
+    if (!active || legacy.length || remainingLegacy || loading || requestRunning.current || !window.confirm("Permanently delete the saved envelopes from your account? The current jar will remain temporary until you finish or leave.")) return
+    requestRunning.current = true
+    setPending(true)
+    setStatus("")
+    try {
+      const result = await deleteSavedContainer(accountId, active.id, active.revision)
+      if (!result.success) { setStatus(result.error ?? "Your saved jar could not be deleted."); return }
+      setActive(null)
+      setSavedSlips(null)
+      newId.current = null
+      setStatus("The saved copy of your jar was deleted.")
+    } catch { setStatus("Your saved jar could not be deleted. Please try again.") }
     finally { requestRunning.current = false; setPending(false) }
   }
 
   const clearCurrent = useCallback(() => {
     setActive(null)
     setSavedSlips(null)
+    setLegacy([])
+    setRemainingLegacy(0)
     newId.current = null
   }, [])
 
-  return { jars, active, changed, ready, pending, status, save, open, remove, refresh, clearCurrent }
+  return { active, changed, canSave, legacy, remainingLegacy, ready, pending: loading || pending, status, save, reload, remove, clearCurrent }
 }
 
-export function SavedJarsPanel({ storage, blocked, dirty }: { storage: ReturnType<typeof useSavedJars>; blocked: boolean; dirty: boolean }) {
+export function SavedJarPanel({ storage, blocked, dirty }: { storage: ReturnType<typeof useSavedJar>; blocked: boolean; dirty: boolean }) {
   const disabled = blocked || storage.pending
-  const formatDate = (value: string) => new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value))
-  return <section className={styles.savedJars} aria-labelledby="saved-jars-heading">
-    <h3 id="saved-jars-heading">Saved jars</h3>
-    <Button variant="outline" disabled={disabled || !storage.ready || !storage.changed} onClick={() => void storage.save()}>{storage.active ? "Save changes" : "Save jar"}</Button>
-    {storage.active && <p className={styles.small}>{storage.changed ? "Your current jar has unsaved changes." : "Your current jar is saved."}</p>}
-    {storage.ready && storage.jars.length === 0 && <p className={styles.small}>You have no saved jars yet.</p>}
-    {storage.jars.length > 0 && <ul className={styles.savedList} aria-label="Saved jars">
-      {storage.jars.map((jar) => <li key={jar.id}>
-        <div><strong>{formatDate(jar.updatedAt)}</strong><small>{jar.slipCount} {jar.slipCount === 1 ? "slip" : "slips"}{storage.active?.id === jar.id ? " · Current jar" : ""}</small></div>
-        <div className={styles.savedActions}>
-          <Button variant="outline" size="sm" disabled={disabled} onClick={() => void storage.open(jar, dirty)} aria-label={`Open saved jar from ${formatDate(jar.updatedAt)}`}>Open jar</Button>
-          <Button variant="ghost" size="sm" disabled={disabled} onClick={() => void storage.remove(jar)} aria-label={`Delete saved jar from ${formatDate(jar.updatedAt)}`}>Delete</Button>
-        </div>
-      </li>)}
-    </ul>}
-    <Button variant="ghost" size="sm" disabled={disabled} onClick={() => void storage.refresh()}>Refresh saved jars</Button>
-    <p className={styles.small} role="status">{storage.pending ? "Working with saved jars…" : storage.status}</p>
+  return <section className={styles.savedJars} aria-labelledby="saved-jar-heading">
+    <h3 id="saved-jar-heading">Your saved jar</h3>
+    {storage.active ? <div className={styles.savedSummary}>
+      <strong>{storage.active.slipCount} saved {storage.active.slipCount === 1 ? "envelope" : "envelopes"}</strong>
+      <p className={styles.small}>{storage.legacy.length ? "Older envelopes are ready to combine. Save changes to keep them together." : storage.changed ? "Your jar has unsaved changes." : "Your jar is saved."}</p>
+      {storage.remainingLegacy > 0 && <p className={styles.small}>{storage.remainingLegacy} older {storage.remainingLegacy === 1 ? "envelope is" : "envelopes are"} preserved separately until there is space in your jar. Save changes and reload when you have room.</p>}
+    </div> : storage.ready ? <p className={styles.small}>Add envelopes and save your jar to revisit it later.</p> : null}
+    <div className={styles.savedActions}>
+      <Button disabled={disabled || !storage.ready || !storage.canSave} onClick={() => void storage.save()}>{storage.active ? "Save changes" : "Save jar"}</Button>
+      {(storage.active || !storage.ready) && <Button variant="outline" disabled={disabled} onClick={() => void storage.reload(dirty)}>{storage.active ? "Reload saved jar" : "Check saved jar"}</Button>}
+      {storage.active && <Button variant="ghost" disabled={disabled || storage.legacy.length > 0 || storage.remainingLegacy > 0} onClick={() => void storage.remove()}>Delete saved jar</Button>}
+    </div>
+    <p className={styles.small} role="status">{storage.pending ? "Checking your jar..." : storage.status}</p>
   </section>
 }

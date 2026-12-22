@@ -9,6 +9,19 @@ export type SavedContainer = {
   updatedAt: string
 }
 
+export type LegacyContainer = Pick<SavedContainer, "id" | "revision" | "slipCount">
+
+export function appendSavedSlips(existing: PaperSlip[], incoming: PaperSlip[]): PaperSlip[] {
+  const slips = [...existing]
+  for (const slip of incoming) {
+    const slot = Array.from({ length: MAX_SLIPS }, (_, index) => index).find((index) => !slips.some((item) => item.slot === index))
+    const id = Array.from({ length: MAX_SLIPS }, (_, index) => index + 1).find((index) => !slips.some((item) => item.id === index))
+    if (slot === undefined || id === undefined) throw new Error("The saved jar is full.")
+    slips.push({ ...slip, id, slot })
+  }
+  return slips
+}
+
 export function validContainerId(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
 }

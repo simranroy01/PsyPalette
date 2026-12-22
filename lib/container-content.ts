@@ -7,8 +7,8 @@ export const containerContent = {
   writingPlaceholder: "Write a fictional or neutral example, or leave the slip blank…",
   demoNotice: "Demonstration only. Use fictional or neutral example text, or leave a slip blank. Avoid personal or patient information.",
   privacy: "Slips stay temporary unless you explicitly save your jar. Unsaved slips are cleared when you finish, restart, leave or reload.",
-  saving: "Saved jars are encrypted and linked to your account until you delete them. Use fictional or neutral examples only.",
-  completionNotice: "Your current exercise has ended. Unsaved slips have been cleared. Any saved jars remain in your account.",
+  saving: "Your saved jar belongs to your account. The saved envelopes are encrypted and remain available until you delete them. Use fictional or neutral examples only.",
+  completionNotice: "Your current exercise has ended. Unsaved slips have been cleared. Your saved jar remains in your account.",
   takeaway: "You can set this aside for now and return to it when you're ready.",
 } as const
 
