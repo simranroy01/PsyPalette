@@ -6,6 +6,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--surface-butter);
+  font-weight: 900;
 }
 
 .avatar svg { inline-size: 78%; block-size: 78%; }

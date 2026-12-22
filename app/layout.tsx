@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { DemoSessionGate } from "@/components/account/demo-session";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cn("h-full antialiased", nunito.variable, zenMaru.variable)}>
       <body className="min-h-full font-sans">
-        <DemoSessionGate>{children}</DemoSessionGate>
+        {children}
       </body>
     </html>
   );

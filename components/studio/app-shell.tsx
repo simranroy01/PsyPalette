@@ -4,10 +4,11 @@ import { StudioNavigation } from "./studio-navigation"
 import { ActivityStateProvider } from "./activity-state"
 import { AccountMenu } from "@/components/account/account-menu"
 import styles from "@/app/studio.module.css"
+import type { AccountPreferences } from "@/lib/supabase/account-types"
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, preferences }: { children: ReactNode; preferences: AccountPreferences }) {
   return (
-    <ActivityStateProvider>
+    <ActivityStateProvider initialPreferences={preferences}>
       <div className={styles.shell} data-studio-shell="">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <aside className={styles.sidebar}>

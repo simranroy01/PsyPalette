@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, complete the [Supabase authentication setup](docs/supabase-authentication.md), including local environment variables and the account migration. Then run the development server:
 
 ```bash
 npm run dev
@@ -16,7 +16,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the authenticated homepage by modifying `app/(workspace)/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
@@ -31,7 +31,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-For a hosted therapist review, enable deployment-level access protection and set `NEXT_PUBLIC_PSYPALETTE_TRAUMA_PREVIEW=true` before building. This enables the draft Trauma Responses collection and its card artwork in Flashcards. Leave the setting unset on public deployments. The in-app demo sign-in is for navigation and does not provide access control.
+For a hosted therapist review, enable deployment-level access protection and set `NEXT_PUBLIC_PSYPALETTE_TRAUMA_PREVIEW=true` before building. This enables the draft Trauma Responses collection and its card artwork in Flashcards. Leave the setting unset on public deployments. Configure Supabase authentication and apply the account migration using [the authentication setup guide](docs/supabase-authentication.md) before sharing a protected preview.
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 

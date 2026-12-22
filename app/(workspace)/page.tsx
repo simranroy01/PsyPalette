@@ -6,7 +6,7 @@ import { WorkspaceWelcome } from "@/components/studio/workspace-welcome"
 import { BrowseMascot } from "@/components/studio/browse-mascot"
 import { SectionHeader } from "@/components/ui/section-header"
 import { libraryHref, resourceTypes } from "@/lib/resource-library"
-import styles from "./studio.module.css"
+import styles from "@/app/studio.module.css"
 
 export default function Home() {
   return (

@@ -8,7 +8,7 @@ export default function ProfilePage() {
   return (
     <div className={styles.page}>
       <SectionHeader id="profile-heading" title="My Profile" as="h1" />
-      <p className={styles.intro}>This is a preview account. Use fictional details for any edits.</p>
+      <p className={styles.intro}>Manage the name shown in your workspace.</p>
       <ProfileForm />
     </div>
   )

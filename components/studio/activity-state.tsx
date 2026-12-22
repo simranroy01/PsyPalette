@@ -1,63 +1,10 @@
 "use client"
 
-import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react"
-import { flashcards, getActivity, traumaResponses } from "@/lib/activity-catalog"
-
-const favouritesKey = "psypalette:favourites"
-const emptyFavourites = "[]"
-const favouritesListeners = new Set<() => void>()
-// Keeps favourites usable for this visit if browser storage is blocked or full.
-let fallbackFavourites: string | undefined
-
-function readFavourites() {
-  try {
-    return fallbackFavourites ?? localStorage.getItem(favouritesKey) ?? emptyFavourites
-  } catch {
-    return fallbackFavourites ?? emptyFavourites
-  }
-}
-
-function parseFavourites(snapshot: string | null): string[] {
-  try {
-    const ids: unknown = JSON.parse(snapshot ?? emptyFavourites)
-    if (Array.isArray(ids)) {
-      const activityIds = ids.map((id: unknown) => id === traumaResponses.id ? flashcards.id : id)
-      return [...new Set(activityIds.filter((id): id is string => typeof id === "string" && Boolean(getActivity(id))))]
-    }
-  } catch {
-    // Ignore malformed browser storage.
-  }
-  return []
-}
-
-function subscribeFavourites(listener: () => void) {
-  function onStorage(event: StorageEvent) {
-    if (event.key === favouritesKey || event.key === null) {
-      listener()
-    }
-  }
-
-  favouritesListeners.add(listener)
-  window.addEventListener("storage", onStorage)
-  return () => {
-    favouritesListeners.delete(listener)
-    window.removeEventListener("storage", onStorage)
-  }
-}
-
-function toggleFavourite(id: string) {
-  if (!getActivity(id)) return
-
-  const current = parseFavourites(readFavourites())
-  const updated = JSON.stringify(current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
-  try {
-    localStorage.setItem(favouritesKey, updated)
-    fallbackFavourites = undefined
-  } catch {
-    fallbackFavourites = updated
-  }
-  favouritesListeners.forEach((listener) => listener())
-}
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react"
+import { getActivity } from "@/lib/activity-catalog"
+import { recordRecent, setFavourite } from "@/lib/supabase/account-actions"
+import type { AccountPreferences } from "@/lib/supabase/account-types"
+import { useAccount } from "@/components/account/account-session"
 
 type ActivityState = {
   favourites: string[]
@@ -69,21 +16,53 @@ type ActivityState = {
 
 const ActivityContext = createContext<ActivityState | null>(null)
 
-export function ActivityStateProvider({ children }: { children: ReactNode }) {
-  const snapshot = useSyncExternalStore(subscribeFavourites, readFavourites, () => null)
-  const favourites = useMemo(() => parseFavourites(snapshot), [snapshot])
-  const [recent, setRecent] = useState<string[]>([])
+export function ActivityStateProvider({ children, initialPreferences }: { children: ReactNode; initialPreferences: AccountPreferences }) {
+  const { profile } = useAccount()
+  const [favourites, setFavourites] = useState(initialPreferences.favourites)
+  const [recent, setRecent] = useState(initialPreferences.recent)
+  const [status, setStatus] = useState(initialPreferences.ready ? "" : "Account preferences are temporarily unavailable. You can still explore resources.")
+  const pending = useRef(new Set<string>())
+  const currentFavourites = useRef(initialPreferences.favourites)
+  const recentQueue = useRef<Promise<void>>(Promise.resolve())
+
+  function updateFavourite(id: string, saved: boolean) {
+    const updated = saved ? [...new Set([...currentFavourites.current, id])] : currentFavourites.current.filter((item) => item !== id)
+    currentFavourites.current = updated
+    setFavourites(updated)
+  }
+
+  async function toggleFavourite(id: string) {
+    if (!initialPreferences.ready || !getActivity(id) || pending.current.has(id)) return
+    pending.current.add(id)
+    const saved = !currentFavourites.current.includes(id)
+    updateFavourite(id, saved)
+    try {
+      if (!await setFavourite(profile.id, id, saved)) throw new Error("Preference update failed")
+      setStatus("")
+    } catch {
+      updateFavourite(id, !saved)
+      setStatus("Your favourite could not be saved. Please try again.")
+    } finally {
+      pending.current.delete(id)
+    }
+  }
+
   const recordOpened = useCallback((id: string) => {
-    if (getActivity(id)?.availability !== "available") return
+    if (!initialPreferences.ready || getActivity(id)?.availability !== "available") return
+    recentQueue.current = recentQueue.current.then(async () => {
+      try {
+        if (!await recordRecent(profile.id, id)) throw new Error("Recent resource update failed")
+        setRecent((previous) => [id, ...previous.filter((item) => item !== id)])
+      } catch {
+        setStatus("Recently used resources could not be saved. Please try again later.")
+      }
+    })
+  }, [profile.id, initialPreferences.ready])
 
-    setRecent((previous) => previous[0] === id ? previous : [id, ...previous.filter((item) => item !== id)])
-  }, [])
-
-  return (
-    <ActivityContext.Provider value={{ favourites, favouritesReady: snapshot !== null, toggleFavourite, recent, recordOpened }}>
-      {children}
-    </ActivityContext.Provider>
-  )
+  return <ActivityContext.Provider value={{ favourites, favouritesReady: initialPreferences.ready, toggleFavourite, recent, recordOpened }}>
+    {status && <p className="p-3 text-center" role="status">{status}</p>}
+    {children}
+  </ActivityContext.Provider>
 }
 
 export function useActivityState() {

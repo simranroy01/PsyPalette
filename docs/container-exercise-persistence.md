@@ -4,7 +4,7 @@ The demonstration keeps written slips in component memory for the current exerci
 
 Before offering optional cross-session saving or client-specific retrieval:
 
-- Replace demo authentication with production authentication and verified therapist identity.
+- Complete and verify the Supabase authentication rollout, then establish verified therapist identity and client-specific authorization.
 - Enforce server-side, client-specific authorization for every read, write, export and deletion. Apply tenant isolation and least privilege.
 - Obtain clear consent for optional saving, explain access and retention, and allow the exercise to remain temporary.
 - Encrypt stored content and transport, manage keys separately, and exclude written slips from analytics, telemetry and application logs.

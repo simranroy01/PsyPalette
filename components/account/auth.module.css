@@ -116,6 +116,10 @@
 
 .status { color: var(--muted-foreground); }
 .status:empty { margin-block-start: calc(-1 * var(--space-3)); }
+.requirements { font-size: var(--text-sm); color: var(--muted-foreground); }
+.confirmation { margin-block: var(--space-4); display: grid; gap: var(--space-3); padding: var(--space-3); background: var(--surface-sage); border-radius: var(--radius-2xl); }
+.confirmation h2 { font-size: var(--text-lg); font-weight: 900; }
+.otp { text-align: center; letter-spacing: .32em; font-size: 1.35rem !important; font-weight: 800; }
 
 .links {
   display: flex;

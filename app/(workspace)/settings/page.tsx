@@ -1,7 +1,6 @@
-import Link from "next/link"
 import { SectionHeader } from "@/components/ui/section-header"
-import { LogoutButton } from "@/components/account/settings-actions"
-import { Button } from "@/components/ui/button"
+import { ChangePasswordButton, LogoutButton } from "@/components/account/settings-actions"
+import { ProfileForm } from "@/components/account/profile-form"
 import styles from "@/components/account/account.module.css"
 
 export const metadata = { title: "Settings | PsyPalette" }
@@ -10,11 +9,12 @@ export default function SettingsPage() {
   return (
     <div className={styles.page}>
       <SectionHeader id="settings-heading" title="Settings" as="h1" />
+      <ProfileForm />
       <section className={styles.settingsCard} aria-labelledby="session-heading">
-        <h2 id="session-heading">Demo account</h2>
-        <p>Profile edits last for this visit. Signing out clears any temporary activity inputs in this tab.</p>
+        <h2 id="session-heading">Account security</h2>
+        <p>Change your password using a secure email link. Signing out clears temporary activity inputs.</p>
         <div className={styles.actions}>
-          <Button variant="ghost" nativeButton={false} render={<Link href="/profile" />}>My Profile</Button>
+          <ChangePasswordButton />
           <LogoutButton />
         </div>
       </section>

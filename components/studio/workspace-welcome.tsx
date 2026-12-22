@@ -1,7 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { useDemoSession } from "@/components/account/demo-session"
+import { useAccount } from "@/components/account/account-session"
 import { quoteForLocalDate } from "@/lib/welcome-quotes"
 import styles from "./workspace-welcome.module.css"
 
@@ -36,7 +36,7 @@ function readServerQuote() {
 }
 
 export function WorkspaceWelcome() {
-  const { profile } = useDemoSession()
+  const { profile } = useAccount()
   const firstName = profile.name.trim().split(/\s+/, 1)[0]
   const quote = useSyncExternalStore<string | null>(subscribeToLocalDate, readQuote, readServerQuote)
 
