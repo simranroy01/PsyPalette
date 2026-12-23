@@ -20,16 +20,6 @@ export const wheelThumbnails = {
     { count: 10, colours: ["#b5d6d3", "#cce3df", "#dcece9"] },
     { count: 10, colours: ["#ded8ad", "#e9e3c6", "#f1edda"] },
   ]),
-  "emotion-wheel": thumbnail("emotion-thumbnail", -90, [93, 226, 331, 480], 2, [
-    { count: 6, colours: ["#eda29f", "#f2b5b1", "#f5c5c2"] },
-    { count: 6, colours: ["#edbd91", "#f4cda8", "#f7dabb"] },
-    { count: 6, colours: ["#e4d08b", "#ebdca0", "#f0e3b9"] },
-    { count: 6, colours: ["#b8d7a2", "#c8dfb7", "#d5e8c5"] },
-    { count: 6, colours: ["#b4a5d6", "#c6b8e0", "#d4c9e8"] },
-    { count: 6, colours: ["#92ced0", "#a7dadd", "#bce5e7"] },
-    { count: 6, colours: ["#b7c9e3", "#c6d5eb", "#d4dff0"] },
-    { count: 6, colours: ["#dda6c6", "#e7b9d3", "#efd0e2"] },
-  ]),
   "dbt-wheel": thumbnail("dbt-thumbnail", -90, [100, 244, 350, 480], 1, [
     { count: 8, colours: ["#e5b095", "#f0c2a7", "#f5d1ba"] },
     { count: 7, colours: ["#a8bcb6", "#bdcec9", "#d1dfdb"] },

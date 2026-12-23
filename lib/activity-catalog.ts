@@ -12,7 +12,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "emotion-wheel" | "ifs-wheel" | "dbt-wheel" | "schema-wheel"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "ifs-wheel" | "dbt-wheel" | "schema-wheel"
   featured: boolean
   demonstration: boolean
 } & (
@@ -47,7 +47,7 @@ export const emotionExplorer = {
   demonstration: true,
   description: "Discover your feelings.",
   resourceType: "interactive-tools",
-  mascot: showWheelDraft ? "emotion-wheel" : "rabbit",
+  mascot: "rabbit",
 } as const satisfies Activity
 
 export const flashcards = {

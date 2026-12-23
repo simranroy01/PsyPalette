@@ -25,7 +25,7 @@ function NavigationGroup({ id, label, children }: { id: string; label: string; c
       {label}
       <HugeiconsIcon icon={ArrowDown01Icon} size={16} aria-hidden="true" />
     </button>
-    <ul id={`${id}-links`} className={styles.navigation} hidden={!open}>{children}</ul>
+    <ul id={`${id}-links`} className={`${styles.navigation} ${styles.nestedNavigation}`} hidden={!open}>{children}</ul>
   </div>
 }
 

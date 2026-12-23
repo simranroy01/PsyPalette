@@ -18,8 +18,7 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "emotion-wheel" | "ifs-wheel" | "dbt-wheel" | "schema-wheel" }) {
-  if (mascot === "emotion-wheel") return <WheelArtwork wheel={wheelThumbnails["emotion-wheel"]} />
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "ifs-wheel" | "dbt-wheel" | "schema-wheel" }) {
   if (mascot === "ifs-wheel") return <WheelArtwork wheel={wheelThumbnails["ifs-wheel"]} />
   if (mascot === "dbt-wheel") return <WheelArtwork wheel={wheelThumbnails["dbt-wheel"]} />
   if (mascot === "schema-wheel") return <WheelArtwork wheel={wheelThumbnails["schema-wheel"]} />

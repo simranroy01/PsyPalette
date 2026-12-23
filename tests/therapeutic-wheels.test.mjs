@@ -75,7 +75,7 @@ test("source-specific ordering and repeated labels", () => {
 
 test("resource thumbnails reproduce wheel geometry without clinical text", () => {
   const { wheelThumbnails } = loadTs("lib/therapeutic-wheels/thumbnails.ts")
-  const shapes = [wheelThumbnails["ifs-wheel"], wheelThumbnails["emotion-wheel"], wheelThumbnails["dbt-wheel"], wheelThumbnails["schema-wheel"]]
+  const shapes = [[ifsWheel, wheelThumbnails["ifs-wheel"]], [dbtWheel, wheelThumbnails["dbt-wheel"]], [schemaWheel, wheelThumbnails["schema-wheel"]]]
   const geometry = wheel => layoutWheel(wheel).map(segment => [sectorPath(segment), segment.node.colour])
-  cases.forEach(([wheel], index) => assert.deepEqual(geometry(shapes[index]), geometry(wheel)))
+  shapes.forEach(([wheel, shape]) => assert.deepEqual(geometry(shape), geometry(wheel)))
 })

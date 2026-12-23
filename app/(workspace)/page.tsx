@@ -30,7 +30,6 @@ export default function Home() {
           </ul>
         </section>
         <ModalityTabs />
-        <ActivityCollection kind="recent" preview />
         <ActivityCollection kind="favourites" preview />
       </WorkspaceBrowse>
     </>
