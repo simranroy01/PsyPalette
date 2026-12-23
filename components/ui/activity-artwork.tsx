@@ -1,3 +1,5 @@
+import { WheelArtwork } from "@/components/therapeutic-wheels/wheel-artwork"
+import { wheelThumbnails } from "@/lib/therapeutic-wheels/thumbnails"
 import { MetaphorArtwork } from "@/components/act-metaphors/metaphor-artwork"
 import { PaletteMascot } from "@/components/ui/palette-mascot"
 import { BusArtwork } from "@/components/act-metaphors/bus/bus-illustration"
@@ -16,7 +18,11 @@ const props = {
   fox: "map",
 } as const
 
-export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" }) {
+export function ActivityArtwork({ mascot }: { mascot: keyof typeof props | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "emotion-wheel" | "ifs-wheel" | "dbt-wheel" | "schema-wheel" }) {
+  if (mascot === "emotion-wheel") return <WheelArtwork wheel={wheelThumbnails["emotion-wheel"]} />
+  if (mascot === "ifs-wheel") return <WheelArtwork wheel={wheelThumbnails["ifs-wheel"]} />
+  if (mascot === "dbt-wheel") return <WheelArtwork wheel={wheelThumbnails["dbt-wheel"]} />
+  if (mascot === "schema-wheel") return <WheelArtwork wheel={wheelThumbnails["schema-wheel"]} />
   if (mascot === "container") return <ContainerArtwork />
   if (mascot === "chessboard") return <ChessboardArtwork />
   if (mascot === "finger-trap") return <FingerTrapArtwork />

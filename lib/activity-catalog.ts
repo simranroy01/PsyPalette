@@ -1,3 +1,4 @@
+import { showWheelDraft } from "./therapeutic-wheels/preview"
 import { anchorContent, busContent, chessboardContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
 import { containerContent } from "./container-content"
 import type { IllustrationTone } from "@/components/ui/illustration"
@@ -11,7 +12,7 @@ export type Activity = {
   tone: IllustrationTone | "peach"
   description: string
   resourceType: ResourceType
-  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container"
+  mascot: "rabbit" | "cat" | "bear" | "frog" | "fox" | "stream" | "monster" | "bus" | "anchor" | "quicksand" | "unwelcome-guest" | "finger-trap" | "chessboard" | "container" | "emotion-wheel" | "ifs-wheel" | "dbt-wheel" | "schema-wheel"
   featured: boolean
   demonstration: boolean
 } & (
@@ -46,7 +47,7 @@ export const emotionExplorer = {
   demonstration: true,
   description: "Discover your feelings.",
   resourceType: "interactive-tools",
-  mascot: "rabbit",
+  mascot: showWheelDraft ? "emotion-wheel" : "rabbit",
 } as const satisfies Activity
 
 export const flashcards = {
@@ -240,6 +241,50 @@ export const containerExercise = {
   mascot: "container",
 } as const satisfies Activity
 
+export const ifsWheelActivity = {
+  id: "ifs-parts-mapping-wheel",
+  title: "IFS Parts Mapping Wheel",
+  category: "IFS",
+  format: "Interactive wheel",
+  tone: "blue",
+  availability: "available",
+  route: "/activities/ifs-parts-mapping-wheel",
+  featured: false,
+  demonstration: true,
+  description: "Explore parts and their inner dialogue.",
+  resourceType: "interactive-tools",
+  mascot: "ifs-wheel",
+} as const satisfies Activity
+
+export const dbtWheelActivity = {
+  id: "dbt-skills-wheel",
+  title: "DBT Skills Wheel",
+  category: "DBT",
+  format: "Interactive wheel",
+  tone: "peach",
+  availability: "available",
+  route: "/activities/dbt-skills-wheel",
+  featured: false,
+  demonstration: true,
+  description: "Explore the four DBT skill categories.",
+  resourceType: "interactive-tools",
+  mascot: "dbt-wheel",
+} as const satisfies Activity
+
+export const schemaWheelActivity = {
+  id: "schema-modes-wheel",
+  title: "Schema Modes Wheel",
+  category: "Schema Therapy",
+  format: "Interactive wheel",
+  tone: "butter",
+  availability: "available",
+  route: "/activities/schema-modes-wheel",
+  featured: false,
+  demonstration: true,
+  description: "Explore modes, beliefs and associated experiences.",
+  resourceType: "interactive-tools",
+  mascot: "schema-wheel",
+} as const satisfies Activity
 // Add therapeutic content only after client approval.
 export const activities: readonly Activity[] = [
   emotionExplorer,
@@ -256,6 +301,7 @@ export const activities: readonly Activity[] = [
   chineseFingerTrap,
   chessboard,
   containerExercise,
+  ...(showWheelDraft ? [ifsWheelActivity, dbtWheelActivity, schemaWheelActivity] : []),
 ]
 
 export function getActivity(id: string) {

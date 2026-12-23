@@ -1,0 +1,58 @@
+.notice, .privacy { color: var(--muted-foreground); font-size: var(--text-sm); margin-block: var(--space-2) var(--space-4); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr); gap: var(--space-4); align-items: start; }
+.visualPanel, .panel, .map { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-3xl); background: var(--card); padding: clamp(.8rem, 2vw, 1.25rem); }
+.visualPanel { display: grid; gap: var(--space-3); justify-items: center; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; width: 100%; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.actions button { min-height: 2.5rem; padding-inline: .75rem; }
+.zoom { min-width: 2.8rem; text-align: center; font-weight: 800; font-size: .82rem; }
+.viewport { width: 100%; min-width: 0; overflow: auto; max-height: min(85dvh, 58rem); border-radius: var(--radius-2xl); background: #faf7ef; overscroll-behavior: contain; scrollbar-color: #a7b39a transparent; scrollbar-width: thin; }
+.wheelScale { margin: auto; min-width: 0; animation: wheel-appear 240ms var(--ease-soft) both; }
+.wheel { display: block; width: 100%; height: auto; overflow: visible; }
+.segment { cursor: pointer; transition: opacity var(--motion-gentle) var(--ease-soft); outline: none; }
+.segmentShape { stroke: #fffdf7; stroke-width: 1.6; stroke-linejoin: round; transition: stroke-width var(--motion-fast); }
+.segment[data-muted="true"] { opacity: .61; }
+.segment[data-related="true"] .segmentShape { stroke: #738367; stroke-width: 2.6; }
+.segment[data-selected="true"] .segmentShape, .segment:focus-visible .segmentShape { stroke: #49463e; stroke-width: 5; }
+.segment:hover .segmentShape { stroke: #68775d; stroke-width: 3.5; }
+.label { fill: #49463e; font-family: var(--studio-font); }
+.centre { font-family: var(--heading-font); font-weight: 900; fill: #49463e; }
+.panel { display: grid; gap: var(--space-3); background: #f2f3e9; }
+.panelHeader { display: grid; grid-template-columns: minmax(0, 1fr) 4.4rem; align-items: center; gap: .6rem; }
+.panelHeader h2 { font-family: var(--heading-font); font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 900; line-height: 1.18; overflow-wrap: anywhere; }
+.breadcrumb { font-size: .78rem; color: var(--muted-foreground); font-weight: 800; overflow-wrap: anywhere; margin-bottom: .35rem; }
+.portrait { display: grid; place-items: center; width: 4.4rem; aspect-ratio: 1; border-radius: 50%; background: var(--surface-butter); }
+.portrait svg { width: 90%; height: 90%; }
+.hint { font-size: var(--text-sm); color: var(--muted-foreground); }
+.detail { display: grid; gap: .35rem; background: var(--card); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+.detail h3, .related h3, .search label { font-size: var(--text-sm); font-weight: 850; }
+.detail p { white-space: pre-line; line-height: 1.55; overflow-wrap: anywhere; font-size: var(--text-body); }
+.detail .detail { border: 0; border-top: 1px solid var(--border); padding: .65rem 0 0; border-radius: 0; }
+.related, .search { display: grid; gap: var(--space-2); min-width: 0; }
+.related > div, .listNavigator fieldset > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .4rem; }
+.nodeButton { border: 1px solid var(--border); border-radius: var(--radius-lg); min-height: var(--control-size); display: flex; align-items: center; gap: .5rem; padding: .5rem .65rem; background: var(--card); text-align: start; font-size: .85rem; font-weight: 750; overflow-wrap: anywhere; }
+.nodeButton:hover, .nodeButton[aria-pressed="true"] { background: var(--surface-sage); border-color: var(--ring); }
+.nodeDot { flex: 0 0 .8rem; width: .8rem; height: .8rem; border-radius: 50%; border: 1px solid #9c9488; }
+.check { margin-left: auto; font-weight: 900; }
+.search { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.search input { min-height: var(--control-size); background: var(--card); }
+.results { max-height: 16rem; overflow-y: auto; display: grid; gap: .35rem; }
+.results button { display: grid; text-align: start; padding: .65rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--card); min-height: var(--control-size); }
+.results button:hover { background: var(--surface-sage); }
+.results small { color: var(--muted-foreground); overflow-wrap: anywhere; }
+.intensity { display: grid; gap: .45rem; padding: .65rem; background: var(--card); border-radius: var(--radius-lg); }
+.intensity label { display: flex; justify-content: space-between; font-weight: 800; }
+.intensity input { width: 100%; accent-color: var(--action); min-height: 2rem; }
+.listNavigator { width: 100%; display: grid; gap: var(--space-4); }
+.listNavigator fieldset { border: 0; padding: 0; min-width: 0; }
+.listNavigator legend { font-weight: 900; margin-bottom: .5rem; }
+.map { margin-top: var(--space-4); }
+.map h2 { font-size: var(--text-lg); font-family: var(--heading-font); font-weight: 900; }
+.map ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+.map li { padding: .75rem; border-radius: var(--radius-xl); display: flex; justify-content: space-between; align-items: center; gap: .35rem; }
+.map li > div { display: grid; }
+.map li strong { font-weight: 900; }
+@keyframes wheel-appear { from { opacity: .65; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 1080px) { .workspace { grid-template-columns: minmax(0, 1fr); } .visualPanel { max-width: 54rem; width: 100%; justify-self: center; } .panel { width: 100%; } .viewport { max-height: none; } }
+@media (max-width: 480px) { .toolbar { justify-content: center; } .actions { justify-content: center; } .actions button { padding-inline: .55rem; min-height: var(--control-size); font-size: .79rem; } .visualPanel, .panel { padding: .65rem; } .viewport { border-radius: var(--radius-xl); } .related > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .wheelScale { animation: none; } .segment, .segmentShape { transition: none; } }
