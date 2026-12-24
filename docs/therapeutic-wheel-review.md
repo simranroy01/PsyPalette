@@ -19,26 +19,22 @@ the surrounding design uses the existing PsyPalette palette. The outer ring
 uses abbreviated visual labels where space is constrained, with complete text
 in the information panel and accessible segment names.
 
-## Items to confirm with the client
+## Source wording and review notes
 
-- Confirm permission for the digital adaptation and its ScienceBasedHealings attribution before publication.
 - The DBT PLEASE entry prints both "sleep" and "Sleep" and the unusual capitalization "Physical iLlness". These are retained pending confirmation.
 - The Schema wheel repeats the same core belief for Healthy Adult and Happy Child. Both are retained.
 - The source uses the singular category heading "Dysfunctional Parent Mode". This is retained.
 - The Schema source spellings and mode-specific headings are retained.
-- Review the clinical and age-appropriate suitability of the DBT descriptions, IFS inner dialogue, schema beliefs, and the expanded emotion vocabulary. The wheel is an educational, therapist-guided preview. No treatment recommendations or diagnostic interpretation are generated.
-- The IFS My Parts Map, intensity control, and new preview interface copy are available for client review.
+- Review the clinical and age-appropriate suitability of the DBT descriptions, IFS inner dialogue, schema beliefs, and the expanded emotion vocabulary. The wheel is an educational, therapist-guided tool. No treatment recommendations or diagnostic interpretation are generated.
+- The IFS My Parts Map, intensity control, and interface copy are available for client review.
 
-## Preview and account integration
+## Workspace and account integration
 
-The four-wheel experience is available in development. A separately authorized
-protected preview build can set `NEXT_PUBLIC_PSYPALETTE_WHEELS_PREVIEW=true`.
-Without that flag, production retains the existing Emotion Explorer and the
-three new routes are unavailable. The existing Emotion Explorer resource ID is
-preserved.
+The four wheels are available in the signed-in workspace in all environments.
+The existing Emotion Explorer resource ID is preserved.
 
 Apply `supabase/migrations/20261224000000_therapeutic_wheel_resources.sql` to the
-intended Supabase project before previewing the three new resource identifiers
+intended Supabase project to support the three new resource identifiers
 with live account favourites and recent resources. This migration registers
 resource IDs only. The wheel selections, map, search terms and intensity remain
 in component state, with no clinical persistence.
@@ -53,8 +49,8 @@ focused category coverage and flagged duplicate source wording.
 ## Browser verification
 
 The protected preview was exercised in Chrome using a fictional local account.
-All four wheels were captured at 1600 × 1000 desktop, 1024 × 1366 iPad portrait,
-1366 × 1024 iPad landscape and 390 × 844 mobile. Each wheel also has selected
+All four wheels were captured at 1600 Ã— 1000 desktop, 1024 Ã— 1366 iPad portrait,
+1366 Ã— 1024 iPad landscape and 390 Ã— 844 mobile. Each wheel also has selected
 and focused-state screenshots in the local, ignored `out/wheel-review/` folder.
 
 The browser checks passed segment activation via keyboard, category and item

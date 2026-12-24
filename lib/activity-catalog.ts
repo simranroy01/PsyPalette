@@ -1,4 +1,3 @@
-import { showWheelDraft } from "./therapeutic-wheels/preview"
 import { anchorContent, busContent, chessboardContent, fingerTrapContent, leavesContent, quicksandContent, tugContent, unwelcomeGuestContent } from "./act-metaphor-data"
 import { containerContent } from "./container-content"
 import type { IllustrationTone } from "@/components/ui/illustration"
@@ -44,7 +43,7 @@ export const emotionExplorer = {
   availability: "available",
   route: "/activities/emotion-explorer",
   featured: true,
-  demonstration: true,
+  demonstration: false,
   description: "Discover your feelings.",
   resourceType: "interactive-tools",
   mascot: "rabbit",
@@ -250,7 +249,7 @@ export const ifsWheelActivity = {
   availability: "available",
   route: "/activities/ifs-parts-mapping-wheel",
   featured: false,
-  demonstration: true,
+  demonstration: false,
   description: "Explore parts and their inner dialogue.",
   resourceType: "interactive-tools",
   mascot: "ifs-wheel",
@@ -265,7 +264,7 @@ export const dbtWheelActivity = {
   availability: "available",
   route: "/activities/dbt-skills-wheel",
   featured: false,
-  demonstration: true,
+  demonstration: false,
   description: "Explore the four DBT skill categories.",
   resourceType: "interactive-tools",
   mascot: "dbt-wheel",
@@ -280,7 +279,7 @@ export const schemaWheelActivity = {
   availability: "available",
   route: "/activities/schema-modes-wheel",
   featured: false,
-  demonstration: true,
+  demonstration: false,
   description: "Explore modes, beliefs and associated experiences.",
   resourceType: "interactive-tools",
   mascot: "schema-wheel",
@@ -301,7 +300,9 @@ export const activities: readonly Activity[] = [
   chineseFingerTrap,
   chessboard,
   containerExercise,
-  ...(showWheelDraft ? [ifsWheelActivity, dbtWheelActivity, schemaWheelActivity] : []),
+  ifsWheelActivity,
+  dbtWheelActivity,
+  schemaWheelActivity,
 ]
 
 export function getActivity(id: string) {

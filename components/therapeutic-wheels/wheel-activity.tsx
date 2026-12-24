@@ -83,7 +83,7 @@ export function WheelActivity({ wheel, category }: { wheel: WheelDefinition; cat
       <div className={styles.actions}><Button variant="outline" aria-pressed={sessionView} onClick={toggleSessionView}>{sessionView ? "Exit session view" : "Session view"}</Button>
         <Button variant="ghost" nativeButton={false} render={<Link href={libraryHref({ category })} />}>{category === "General Tools" ? "All resources" : `${category} activities`}</Button></div>
     </SectionHeader>
-    <p className={styles.notice}>Client reference preview · Therapist-guided exploration · ScienceBasedHealings</p>
+    <p className={styles.notice}>Therapist-guided exploration · ScienceBasedHealings</p>
     <div className={styles.workspace}>
       <div className={styles.visualPanel}>
         <div className={styles.toolbar}>
