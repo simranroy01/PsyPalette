@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react"
+import { io } from "next/cache"
 import { redirect } from "next/navigation"
 import { verifiedAccount } from "@/lib/supabase/server"
 import { AccountProvider } from "@/components/account/account-session"
@@ -7,6 +8,7 @@ import { getActivity } from "@/lib/activity-catalog"
 import { ConfirmationProvider } from "@/components/ui/confirmation-dialog"
 
 async function AuthenticatedWorkspace({ children }: { children: ReactNode }) {
+  await io()
   const { supabase, user } = await verifiedAccount()
   if (!user) redirect("/login")
   const [profileResult, favouriteResult, recentResult] = await Promise.all([
